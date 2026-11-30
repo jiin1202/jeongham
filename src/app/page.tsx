@@ -54,12 +54,15 @@ export default function Home() {
             루틴은 정함.
           </h1>
           <p className="mt-6 max-w-md text-[17px] leading-8 text-steel">
-            질문 8개만 답해주세요. 올리브영 인기템 {products.length}개 성분표는
+            질문 8개에 답하거나 얼굴 사진 한 장이면 돼요. 올리브영 인기템 {products.length}개 성분표는
             저희가 미리 다 읽어놨어요.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <Link href="/check" className="btn-primary h-14 px-7 text-[16px]">
               1분 진단 시작
+            </Link>
+            <Link href="/check?scan=1" className="btn-ghost h-14 px-6">
+              사진으로 피부 스캔
             </Link>
             <Link href="/mine" className="btn-ghost h-14 px-6">
               지금 쓰는 제품 검사

@@ -1,4 +1,5 @@
 "use client";
+import { SIGNAL_LABEL } from "@/lib/scan";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import ProductThumb from "@/components/ProductThumb";
@@ -107,7 +108,7 @@ function ResultInner() {
   };
 
   const share = async () => {
-    const url = `${location.origin}/result/?d=${encodeAnswers({ ...answers, mine: undefined })}`; // 지금 쓰는 제품은 공유하지 않음
+    const url = `${location.origin}/result/?d=${encodeAnswers({ ...answers, mine: undefined, scan: undefined })}`; // 지금 쓰는 제품·사진 스캔 결과는 공유하지 않음
     const text = `내 피부는 ${skinTypeLabel[routine.skin]}, 정함이 정해준 루틴 보기`;
     try {
       track("share");
@@ -149,6 +150,26 @@ function ResultInner() {
           예산 {budget >= 999999 ? "제한 없음" : `${budget / 10000}만 원 이하`}
         </span>
       </div>
+
+      {answers.scan?.ok && (
+        <section className="mt-6 rounded-2xl border border-line p-5" aria-labelledby="scan-sum-h">
+          <h2 id="scan-sum-h" className="text-[15px] font-bold">사진 스캔으로 본 피부 <span className="text-[12.5px] font-normal text-mist">({answers.scan.at} · AI 추정, 참고용)</span></h2>
+          <p className="mt-2 text-[14px]">
+            겉보기 {answers.scan.ageRange}, <b>{skinTypeLabel[answers.scan.skinType]}</b> 쪽으로 보여요.
+            {" "}
+            {(Object.entries(answers.scan.signals) as [keyof typeof SIGNAL_LABEL, number][])
+              .filter(([, v]) => v >= 2)
+              .sort((x, y) => y[1] - x[1])
+              .slice(0, 3)
+              .map(([k]) => SIGNAL_LABEL[k])
+              .join(", ") || "뚜렷하게 보이는 고민은 없어요"}
+            {Object.values(answers.scan.signals).some((v) => v >= 2) ? "이 눈에 띄어요." : "."}
+          </p>
+          {skinTypeLabel[answers.scan.skinType] !== skinTypeLabel[routine.skin] && (
+            <p className="mt-1.5 text-[13px] text-steel">질문에서 {skinTypeLabel[routine.skin]}로 답해서, 루틴은 답한 쪽 기준으로 정했어요.</p>
+          )}
+        </section>
+      )}
 
       <p className="mt-6 border-l-2 border-lemon-deep pl-4 text-[14px] leading-6 text-steel">
         전성분을 분석한 제품 {products.length}개 중 이 루틴 단계에 해당하는 {routine.candidates}개를 비교했고,

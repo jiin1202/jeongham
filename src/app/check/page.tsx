@@ -6,6 +6,8 @@ import { saveAnswers } from "@/lib/store";
 import { track } from "@/lib/track";
 import type { Concern } from "@/lib/model";
 import MineStep from "./MineStep";
+import ScanStep from "./ScanStep";
+import { scanToAnswers, type ScanResult } from "@/lib/scan";
 
 export default function CheckPage() {
   const router = useRouter();
@@ -14,6 +16,18 @@ export default function CheckPage() {
   const [warn, setWarn] = useState("");
   // '지금 몇 개 바르고 있어요?'에 '안 발라요'가 아니면, 다음 질문 전에 지금 제품·순서를 묻는다
   const [mineStage, setMineStage] = useState(false);
+  // 시작 방법: 사진 스캔(선택) 또는 바로 질문. ?scan=1이면 스캔부터
+  const [start, setStart] = useState<"choose" | "scan" | "quiz">("choose");
+  const [prefilled, setPrefilled] = useState(false);
+  useEffect(() => {
+    if (new URLSearchParams(location.search).get("scan") === "1") setStart("scan");
+  }, []);
+  const fromScan = (r: ScanResult) => {
+    setA(scanToAnswers(r, a));
+    setPrefilled(true);
+    setStart("quiz");
+    track("scan_used", { skin: r.skinType });
+  };
   const q = questions[i];
   const last = i === questions.length - 1;
 
@@ -24,7 +38,7 @@ export default function CheckPage() {
   useEffect(() => {
     setWarn("");
     window.scrollTo({ top: 0 });
-  }, [i, mineStage]);
+  }, [i, mineStage, start]);
 
   const finish = (next: Answers) => {
     saveAnswers(next);
@@ -82,24 +96,44 @@ export default function CheckPage() {
       <div className="flex items-center justify-between text-[14px]">
         <button
           type="button"
-          onClick={() => (mineStage ? setMineStage(false) : i === 0 ? router.push("/") : setI(i - 1))}
+          onClick={() => (start !== "quiz" ? (start === "scan" ? setStart("choose") : router.push("/")) : mineStage ? setMineStage(false) : i === 0 ? setStart("choose") : setI(i - 1))}
           className="rounded-lg px-2 py-1 text-steel hover:text-ink"
         >
           이전
         </button>
-        <span className="tabular-nums text-steel">
+        {start === "quiz" && <span className="tabular-nums text-steel">
           <b className="text-ink">{i + 1}</b> / {questions.length}
-        </span>
+        </span>}
       </div>
-      <div className="mt-3 h-1 rounded-full bg-fog" role="progressbar" aria-valuenow={i + 1} aria-valuemin={1} aria-valuemax={questions.length}>
+      <div className={`${start === "quiz" ? "" : "invisible "}mt-3 h-1 rounded-full bg-fog`} role="progressbar" aria-valuenow={i + 1} aria-valuemin={1} aria-valuemax={questions.length}>
         <div className="h-1 rounded-full bg-lemon-deep transition-[width] duration-300" style={{ width: `${((i + 1) / questions.length) * 100}%` }} />
       </div>
 
-      {mineStage ? (
+      {start === "choose" ? (
+        <div className="mt-10">
+          <h1 className="text-[28px] font-extrabold leading-snug tracking-[-0.035em] sm:text-[34px]">어떻게 시작할까요?</h1>
+          <p className="mt-2 text-[15px] text-steel">어느 쪽이든 마지막엔 같은 질문으로 확인하고 루틴을 정해요.</p>
+          <div className="mt-8 grid gap-3">
+            <button type="button" onClick={() => setStart("scan")} className="rounded-2xl border-2 border-lemon-deep bg-lemon-wash px-5 py-5 text-left hover:border-ink">
+              <span className="block text-[18px] font-bold">사진으로 빠르게</span>
+              <span className="mt-1 block text-[14px] text-steel">얼굴 사진 한 장으로 피부 타입·고민을 먼저 추정하고, 질문은 확인만 해요. 사진은 저장하지 않아요.</span>
+            </button>
+            <button type="button" onClick={() => { setStart("quiz"); track("start_quiz_only"); }} className="rounded-2xl border border-line bg-white px-5 py-5 text-left hover:border-ink">
+              <span className="block text-[18px] font-bold">질문으로 1분 진단</span>
+              <span className="mt-1 block text-[14px] text-steel">사진 없이 8개 질문에 답해요.</span>
+            </button>
+          </div>
+        </div>
+      ) : start === "scan" ? (
+        <ScanStep onDone={fromScan} onSkip={() => setStart("quiz")} />
+      ) : mineStage ? (
         <MineStep initial={a.mine ?? []} onDone={(items) => afterMine(items)} onSkip={() => afterMine(null)} />
       ) : (
       <>
-      <h1 className="mt-10 text-[28px] font-extrabold leading-snug tracking-[-0.035em] sm:text-[34px]">{q.title}</h1>
+      {prefilled && i < 2 && (
+        <p className="mt-8 rounded-xl bg-lemon-wash px-4 py-3 text-[14px]">사진 분석으로 미리 골라 뒀어요. 맞으면 그대로, 다르면 바꿔 주세요.</p>
+      )}
+      <h1 className={`${prefilled && i < 2 ? "mt-6" : "mt-10"} text-[28px] font-extrabold leading-snug tracking-[-0.035em] sm:text-[34px]`}>{q.title}</h1>
       {q.sub && <p className="mt-2 text-[15px] text-steel">{q.sub}</p>}
 
       <div className="mt-8 grid gap-2.5" role={q.type === "multi" ? "group" : "radiogroup"} aria-label={q.title}>
@@ -140,6 +174,12 @@ export default function CheckPage() {
         <p role="alert" className="mt-4 text-[14px] font-medium text-rose">
           {warn}
         </p>
+      )}
+
+      {q.type === "single" && selected((a as Record<string, unknown>)[q.key]) && (a as Record<string, unknown>)[q.key] !== undefined && (
+        <button type="button" onClick={() => pickSingle((a as Record<string, unknown>)[q.key])} className="btn-primary mt-8 w-full">
+          이대로 다음
+        </button>
       )}
 
       {q.type === "multi" && (

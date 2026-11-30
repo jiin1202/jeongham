@@ -1,0 +1,92 @@
+// 얼굴 사진 스캔 API: 사진을 받아 AI(비전 모델)로 보이는 특징만 추정해 돌려준다.
+// 사진은 저장·기록하지 않는다(메모리에서 OpenAI로 보내고 끝). 진단·질병명은 내지 않는다.
+import { NextResponse } from "next/server";
+import type { ScanResult } from "@/lib/scan";
+
+export const dynamic = "force-dynamic";
+export const maxDuration = 60;
+
+const MODELS = [process.env.OPENAI_VISION_MODEL, process.env.OPENAI_MODEL, "gpt-5.4-mini", "gpt-4.1-mini"].filter(Boolean) as string[];
+const BASE = (process.env.OPENAI_BASE_URL || "https://api.openai.com/v1").replace(/\/$/, "");
+
+const SYSTEM = `너는 남성 스킨케어 서비스의 사진 분석 도우미야. 얼굴 사진에서 '눈에 보이는 피부 특징'만 추정한다.
+규칙:
+- 의학적 진단·질병명(여드름 등급, 지루성 피부염, 주사, 아토피 등)을 말하지 않는다. "보이는 특징"으로만 쓴다.
+- 사람이 누구인지 식별하거나 인종·외모 평가를 하지 않는다.
+- 사진 품질이 나쁘면 ok=false와 issue를 준다: no_face(얼굴 없음), multiple_faces, too_dark, blurry, makeup_or_filter(뷰티 필터·보정·메이크업), not_frontal.
+- signals는 0(안 보임)~3(뚜렷함) 정수. shine=얼굴 전체 번들거림, tzoneShine=이마·코 번들거림, redness=붉은기, blemishes=올라온 트러블, pores=모공, dryness=건조·각질, darkSpots=트러블 흔적·잡티.
+- skinType: 볼까지 번들거리면 oily, 이마·코만이면 combo, 각질·당김이 보이면 dry, 어느 쪽도 뚜렷하지 않으면 normal.
+- ageRange: 겉보기 나이대 추정(10대 후반/20대 초반/20대 중후반/30대 이상/알 수 없음). 확신이 없으면 '알 수 없음'.
+- notes: 사진에서 본 것을 근거로 한 짧은 관찰 최대 3개(존댓말, 각 40자 이내, 예: "이마와 코에 유분이 보여요"). 조명·각도 한계도 말해도 된다.
+- confidence: 사진 품질과 보이는 정도에 따라 low/medium/high.
+JSON만 출력.`;
+
+const SCHEMA = {
+  name: "scan",
+  strict: true,
+  schema: {
+    type: "object",
+    additionalProperties: false,
+    required: ["ok", "issue", "ageRange", "skinType", "signals", "notes", "confidence"],
+    properties: {
+      ok: { type: "boolean" },
+      issue: { type: "string", enum: ["none", "no_face", "multiple_faces", "too_dark", "blurry", "makeup_or_filter", "not_frontal"] },
+      ageRange: { type: "string", enum: ["10대 후반", "20대 초반", "20대 중후반", "30대 이상", "알 수 없음"] },
+      skinType: { type: "string", enum: ["dry", "oily", "combo", "normal"] },
+      signals: {
+        type: "object",
+        additionalProperties: false,
+        required: ["shine", "tzoneShine", "redness", "blemishes", "pores", "dryness", "darkSpots"],
+        properties: Object.fromEntries(["shine", "tzoneShine", "redness", "blemishes", "pores", "dryness", "darkSpots"].map((k) => [k, { type: "integer", minimum: 0, maximum: 3 }])),
+      },
+      notes: { type: "array", items: { type: "string" }, maxItems: 3 },
+      confidence: { type: "string", enum: ["low", "medium", "high"] },
+    },
+  },
+};
+
+const BANNED = /진단|질환|질병|피부염|주사|아토피|여드름\s?\d|등급|치료|처방|병원/;
+
+export async function POST(req: Request) {
+  const key = (process.env.OPENAI_API_KEY ?? "").trim();
+  if (!key) return NextResponse.json({ error: "지금은 사진 스캔을 쓸 수 없어요." }, { status: 503 });
+  const body = await req.json().catch(() => ({}));
+  const image = String(body.image ?? "");
+  if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(image) || image.length > 3_000_000) {
+    return NextResponse.json({ error: "사진 형식이 맞지 않아요. 다시 찍어 주세요." }, { status: 400 });
+  }
+  const t0 = Date.now();
+  let lastErr = "";
+  for (const model of MODELS) {
+    const r = await fetch(`${BASE}/chat/completions`, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
+      body: JSON.stringify({
+        model,
+        response_format: { type: "json_schema", json_schema: SCHEMA },
+        messages: [
+          { role: "system", content: SYSTEM },
+          { role: "user", content: [{ type: "text", text: "이 사진의 피부 특징을 추정해 줘." }, { type: "image_url", image_url: { url: image, detail: "high" } }] },
+        ],
+      }),
+      signal: AbortSignal.timeout(50000),
+    }).catch((e) => ({ ok: false, status: 0, json: async () => ({ error: { message: String(e) } }) }) as unknown as Response);
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      lastErr = `${model} ${r.status}`;
+      continue;
+    }
+    let s: ScanResult;
+    try {
+      s = JSON.parse(j.choices?.[0]?.message?.content ?? "");
+    } catch {
+      lastErr = `${model} format`;
+      continue;
+    }
+    // 정책 검사: 진단·질병 표현이 든 관찰은 버리고, 품질 문제면 추정값을 쓰지 않게 표시
+    s.notes = (s.notes ?? []).filter((n) => !BANNED.test(n)).map((n) => n.slice(0, 60)).slice(0, 3);
+    if (s.issue !== "none") s.ok = false;
+    return NextResponse.json({ result: s, model, ms: Date.now() - t0, usage: j.usage ? { input: j.usage.prompt_tokens, output: j.usage.completion_tokens } : null });
+  }
+  return NextResponse.json({ error: "사진을 분석하지 못했어요. 잠시 뒤 다시 시도하거나 질문으로 진단해 주세요.", detail: lastErr }, { status: 502 });
+}

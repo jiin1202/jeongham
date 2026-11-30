@@ -1,4 +1,5 @@
 import type { Category, Concern, SkinType } from "./model";
+import type { ScanResult } from "./scan";
 
 /** 지금 쓰는 제품 하나. DB에 있으면 id, 없으면 종류(cat)와 이름만. 배열 순서 = 바르는 순서 */
 export type MineItem = { id?: string; cat: Category; label?: string };
@@ -14,6 +15,8 @@ export type Answers = {
   budget?: 50000 | 80000 | 120000 | 999999;
   /** 지금 쓰는 제품과 바르는 순서(선택) */
   mine?: MineItem[];
+  /** 얼굴 사진 스캔 결과(선택). 사진 자체는 저장하지 않고 추정값만 */
+  scan?: ScanResult;
 };
 
 export type Option<V> = { value: V; label: string; hint?: string };
