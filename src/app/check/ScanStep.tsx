@@ -29,7 +29,9 @@ async function shrink(file: File): Promise<string> {
   }
 }
 
-export default function ScanStep({ onDone, onSkip }: { onDone: (r: ScanResult) => void; onSkip: () => void }) {
+type Props = { onDone: (r: ScanResult) => void; onSkip: () => void; mode?: "check" | "rescan"; last?: string };
+
+export default function ScanStep({ onDone, onSkip, mode = "check", last }: Props) {
   const [agree, setAgree] = useState(false);
   const [preview, setPreview] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -78,13 +80,18 @@ export default function ScanStep({ onDone, onSkip }: { onDone: (r: ScanResult) =
 
   return (
     <div className="mt-10">
-      <h1 className="text-[28px] font-extrabold leading-snug tracking-[-0.035em] sm:text-[34px]">사진으로 피부 먼저 볼게요</h1>
-      <p className="mt-2 text-[15px] leading-7 text-steel">AI가 사진에서 번들거림·붉은기·트러블 같은 보이는 특징을 추정해서 다음 질문의 답을 미리 골라 둬요. 진단이 아니라 참고값이고, 질문에서 직접 고칠 수 있어요.</p>
+      <h1 className="text-[28px] font-extrabold leading-snug tracking-[-0.035em] sm:text-[34px]">{mode === "rescan" ? "다시 찍어서 비교할게요" : "사진으로 피부 먼저 볼게요"}</h1>
+      <p className="mt-2 text-[15px] leading-7 text-steel">
+        {mode === "rescan"
+          ? `지난 스캔${last ? `(${last})` : ""}과 같은 특징을 다시 추정해서 무엇이 줄었는지 보여드려요. 사진은 이번에도 저장하지 않아요.`
+          : "AI가 사진에서 번들거림·붉은기·트러블 같은 보이는 특징을 추정해서 다음 질문의 답을 미리 골라 둬요. 진단이 아니라 참고값이고, 질문에서 직접 고칠 수 있어요."}
+      </p>
 
       <ul className="mt-5 grid gap-1.5 rounded-2xl bg-fog px-5 py-4 text-[14px] text-steel">
         <li>· 맨얼굴, 정면, 밝은 곳(창가 자연광이 가장 좋아요)</li>
         <li>· 뷰티 필터·보정 앱 말고 기본 카메라</li>
         <li>· 모자·안경은 벗고, 이마가 보이게</li>
+        {mode === "rescan" && <li className="font-semibold text-ink">· 처음과 같은 장소·조명·시간대에서 찍어야 비교가 정확해요</li>}
       </ul>
 
       <label className="mt-5 flex items-start gap-3 rounded-2xl border border-line p-4 text-[14px] leading-6">
@@ -100,7 +107,7 @@ export default function ScanStep({ onDone, onSkip }: { onDone: (r: ScanResult) =
       {!preview ? (
         <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
           <button type="button" disabled={!agree} onClick={() => input.current?.click()} className="btn-primary h-14 text-[16px] disabled:opacity-40">사진 찍기·고르기</button>
-          <button type="button" onClick={onSkip} className="btn h-14 text-[15px]">사진 없이 질문으로 할게요</button>
+          <button type="button" onClick={onSkip} className="btn h-14 text-[15px]">{mode === "rescan" ? "다음에 할게요" : "사진 없이 질문으로 할게요"}</button>
         </div>
       ) : (
         <div className="mt-5">
@@ -151,7 +158,7 @@ export default function ScanStep({ onDone, onSkip }: { onDone: (r: ScanResult) =
               )}
               <p className="mt-3 text-[12.5px] text-mist">조명·각도·면도 직후 여부에 따라 달라질 수 있어요. 진단이 아니라 질문 답을 미리 채우는 참고값이에요.</p>
               <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
-                <button type="button" onClick={() => onDone(res)} className="btn-primary h-13 py-3.5 text-[16px]">이 결과로 진단 이어가기</button>
+                <button type="button" onClick={() => onDone(res)} className="btn-primary h-13 py-3.5 text-[16px]">{mode === "rescan" ? "기록하고 변화 보기" : "이 결과로 진단 이어가기"}</button>
                 <button type="button" onClick={retake} className="btn h-13 py-3.5 text-[15px]">다시 찍기</button>
               </div>
             </section>

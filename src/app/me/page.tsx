@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import ProductThumb from "@/components/ProductThumb";
 import FitLine from "@/components/FitLine";
-import { loadSaved, loadFeedback, loadLogs, loadCounselNote, saveCounselNote, today, type CounselNote, type Saved, type Feedback, type SkinLog, type Review } from "@/lib/store";
+import { loadSaved, loadFeedback, loadLogs, loadCounselNote, saveCounselNote, loadScans, today, type CounselNote, type ScanRecord, type Saved, type Feedback, type SkinLog, type Review } from "@/lib/store";
 import { clearSaved, saveSaved, saveFeedback, submitReview } from "@/lib/sync";
 import { daysToEmpty, specialCare } from "@/lib/engine";
 import { buildPlan } from "@/lib/plan";
@@ -14,6 +14,7 @@ import { useAuth } from "@/lib/auth";
 import { cloudEnabled } from "@/lib/supabase";
 import { track } from "@/lib/track";
 import Reminders from "@/components/Reminders";
+import ScanCompare from "@/components/ScanCompare";
 
 const DAY = 86400000;
 const parse = (s: string) => new Date(s + "T00:00:00");
@@ -61,6 +62,7 @@ export default function MePage() {
   const [ready, setReady] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const [note, setNote] = useState<CounselNote | null>(null);
+  const [scans, setScans] = useState<ScanRecord[]>([]);
 
   useEffect(() => {
     const load = () => {
@@ -68,6 +70,7 @@ export default function MePage() {
       setFb(loadFeedback());
       setLogs(loadLogs());
       setNote(loadCounselNote());
+      setScans(loadScans());
     };
     load();
     setReady(true);
@@ -226,6 +229,8 @@ export default function MePage() {
           </div>
         </section>
       )}
+
+      {scans.length > 0 && <div className="mt-8"><ScanCompare scans={scans} compact /></div>}
 
       <Coach s={s} logs={logs} fb={fb} today={t} update={update} />
 

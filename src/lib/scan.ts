@@ -56,3 +56,11 @@ export function scanToAnswers(s: ScanResult, base: Answers): Answers {
   for (const r of ranked) if (!concerns.includes(r.c) && concerns.length < 2) concerns.push(r.c);
   return { ...base, feel: FEEL[s.skinType], concerns: concerns.length ? concerns : base.concerns, scan: { ...s, at: new Date().toISOString().slice(0, 10) } };
 }
+
+/** 첫 스캔과 최근 스캔 비교. 모든 특징은 낮을수록 좋다(번들거림·붉은기·트러블 등) */
+export type ScanDelta = { key: keyof ScanSignals; from: number; to: number; diff: number };
+export function compareScans(first: { signals: ScanSignals }, last: { signals: ScanSignals }): ScanDelta[] {
+  return (Object.keys(first.signals) as (keyof ScanSignals)[])
+    .map((key) => ({ key, from: first.signals[key], to: last.signals[key], diff: last.signals[key] - first.signals[key] }))
+    .sort((a, b) => a.diff - b.diff || b.from - a.from);
+}

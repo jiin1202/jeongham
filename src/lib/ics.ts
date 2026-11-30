@@ -55,8 +55,8 @@ export function buildEvents(items: Product[], startKey: string, todayKey: string
   const milestone = (day: number, title: string, detail: string) =>
     addDays(start, day) >= today && evs.push({ uid: `day${day}`, title, date: addDays(start, day), time: at, minutes: 15, detail: `${detail}\n\n${link}` });
   milestone(6, "정함 · 첫 주 피부 기록", "첫 주 끝. 피부 상태를 한 번 기록해 두면 4주 뒤 비교할 수 있어요.");
-  milestone(13, "정함 · 2주 점검", "따갑거나 붉어진 제품이 있었는지, 트러블이 늘었는지 기록하고 코치에게 물어보세요.");
-  milestone(27, "정함 · 4주 후기", "4주 동안 고민이 나아졌는지 남기고, 계속 쓸 제품과 바꿀 제품을 정해요.");
+  milestone(13, "정함 · 2주 점검", "따갑거나 붉어진 제품이 있었는지 기록하고, 첫날과 같은 곳에서 피부를 다시 스캔해 변화를 비교해 보세요.");
+  milestone(27, "정함 · 4주 후기", "다시 스캔해서 4주 변화를 보고, 계속 쓸 제품과 바꿀 제품을 정해요.");
   for (const p of items) {
     const d = daysToEmpty(p) - 5;
     if (d < 7 || d > 120 || addDays(start, d) < today) continue;

@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { questions, type Answers, type MineItem } from "@/lib/quiz";
-import { saveAnswers } from "@/lib/store";
+import { addScan, saveAnswers } from "@/lib/store";
 import { track } from "@/lib/track";
 import type { Concern } from "@/lib/model";
 import MineStep from "./MineStep";
@@ -23,6 +23,7 @@ export default function CheckPage() {
     if (new URLSearchParams(location.search).get("scan") === "1") setStart("scan");
   }, []);
   const fromScan = (r: ScanResult) => {
+    addScan(r);
     setA(scanToAnswers(r, a));
     setPrefilled(true);
     setStart("quiz");
