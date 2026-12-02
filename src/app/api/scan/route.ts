@@ -14,7 +14,7 @@ const SYSTEM = `너는 남성 스킨케어 서비스의 사진 분석 도우미�
 - 의학적 진단·질병명(여드름 등급, 지루성 피부염, 주사, 아토피 등)을 말하지 않는다. "보이는 특징"으로만 쓴다.
 - 사람이 누구인지 식별하거나 인종·외모 평가를 하지 않는다.
 - 사진 품질이 나쁘면 ok=false와 issue를 준다: no_face(얼굴 없음), multiple_faces, too_dark, blurry, makeup_or_filter(뷰티 필터·보정·메이크업), not_frontal.
-- signals는 0(안 보임)~3(뚜렷함) 정수. shine=얼굴 전체 번들거림, tzoneShine=이마·코 번들거림, redness=붉은기, blemishes=올라온 트러블, pores=모공, dryness=건조·각질, darkSpots=트러블 흔적·잡티.
+- signals는 0~100 정수(5 단위). 100은 '이 특징이 가장 심한 얼굴'을 기준으로 한 최대치다. 0=안 보임, 25=아주 약하게 보임, 50=보통, 75=뚜렷함, 100=매우 심함. 뚜렷하지 않으면 높게 주지 말고, 조명 때문에 판단이 어려운 부분은 낮은 확신도로 표시한다. 사진 한 장 전체를 보고 한 번에 점수를 낸다. shine=얼굴 전체 번들거림, tzoneShine=이마·코 번들거림, redness=붉은기, blemishes=올라온 트러블, pores=모공, dryness=건조·각질, darkSpots=트러블 흔적·잡티.
 - skinType: 볼까지 번들거리면 oily, 이마·코만이면 combo, 각질·당김이 보이면 dry, 어느 쪽도 뚜렷하지 않으면 normal.
 - ageRange: 겉보기 나이대 추정(10대 후반/20대 초반/20대 중후반/30대 이상/알 수 없음). 확신이 없으면 '알 수 없음'.
 - notes: 사진에서 본 것을 근거로 한 짧은 관찰 최대 3개(존댓말, 각 40자 이내, 예: "이마와 코에 유분이 보여요"). 조명·각도 한계도 말해도 된다.
@@ -37,7 +37,7 @@ const SCHEMA = {
         type: "object",
         additionalProperties: false,
         required: ["shine", "tzoneShine", "redness", "blemishes", "pores", "dryness", "darkSpots"],
-        properties: Object.fromEntries(["shine", "tzoneShine", "redness", "blemishes", "pores", "dryness", "darkSpots"].map((k) => [k, { type: "integer", minimum: 0, maximum: 3 }])),
+        properties: Object.fromEntries(["shine", "tzoneShine", "redness", "blemishes", "pores", "dryness", "darkSpots"].map((k) => [k, { type: "integer", minimum: 0, maximum: 100 }])),
       },
       notes: { type: "array", items: { type: "string" }, maxItems: 3 },
       confidence: { type: "string", enum: ["low", "medium", "high"] },
@@ -85,6 +85,8 @@ export async function POST(req: Request) {
     }
     // 정책 검사: 진단·질병 표현이 든 관찰은 버리고, 품질 문제면 추정값을 쓰지 않게 표시
     s.notes = (s.notes ?? []).filter((n) => !BANNED.test(n)).map((n) => n.slice(0, 60)).slice(0, 3);
+    s.v = 2;
+    for (const k of Object.keys(s.signals) as (keyof ScanResult["signals"])[]) s.signals[k] = Math.max(0, Math.min(100, Math.round(s.signals[k] / 5) * 5));
     if (s.issue !== "none") s.ok = false;
     return NextResponse.json({ result: s, model, ms: Date.now() - t0, usage: j.usage ? { input: j.usage.prompt_tokens, output: j.usage.completion_tokens } : null });
   }

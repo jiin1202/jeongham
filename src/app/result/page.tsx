@@ -1,5 +1,6 @@
 "use client";
-import { SIGNAL_LABEL } from "@/lib/scan";
+import ScanSummary from "@/components/ScanSummary";
+import { NOTICE_PCT, SIGNAL_LABEL, toPct } from "@/lib/scan";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import ProductThumb from "@/components/ProductThumb";
@@ -157,17 +158,18 @@ function ResultInner() {
           <p className="mt-2 text-[14px]">
             겉보기 {answers.scan.ageRange}, <b>{skinTypeLabel[answers.scan.skinType]}</b> 쪽으로 보여요.
             {" "}
-            {(Object.entries(answers.scan.signals) as [keyof typeof SIGNAL_LABEL, number][])
-              .filter(([, v]) => v >= 2)
+            {(Object.entries(toPct(answers.scan.signals, answers.scan.v)) as [keyof typeof SIGNAL_LABEL, number][])
+              .filter(([, v]) => v >= NOTICE_PCT)
               .sort((x, y) => y[1] - x[1])
               .slice(0, 3)
-              .map(([k]) => SIGNAL_LABEL[k])
+              .map(([k, v]) => `${SIGNAL_LABEL[k]} ${v}%`)
               .join(", ") || "뚜렷하게 보이는 고민은 없어요"}
-            {Object.values(answers.scan.signals).some((v) => v >= 2) ? "이 눈에 띄어요." : "."}
+            {Object.values(toPct(answers.scan.signals, answers.scan.v)).some((v) => v >= NOTICE_PCT) ? "가 눈에 띄어요." : "."}
           </p>
           {skinTypeLabel[answers.scan.skinType] !== skinTypeLabel[routine.skin] && (
             <p className="mt-1.5 text-[13px] text-steel">질문에서 {skinTypeLabel[routine.skin]}로 답해서, 루틴은 답한 쪽 기준으로 정했어요.</p>
           )}
+          <ScanSummary signals={answers.scan.signals} v={answers.scan.v} skinType={answers.scan.skinType} />
         </section>
       )}
 

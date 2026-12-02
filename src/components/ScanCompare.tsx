@@ -1,11 +1,10 @@
 "use client";
 // 첫 스캔 vs 최근 스캔: 특징별로 줄었는지/그대로인지/늘었는지. 사진 없이 점수만 비교한다.
 import Link from "next/link";
-import { SIGNAL_LABEL, compareScans } from "@/lib/scan";
+import { CHANGE_PCT, SIGNAL_LABEL, compareScans, overallScore } from "@/lib/scan";
 import type { ScanRecord } from "@/lib/store";
 import { skinTypeLabel } from "@/lib/quiz";
 
-const LEVEL = ["안 보임", "조금", "보통", "뚜렷"];
 const DAY = 86400000;
 
 export default function ScanCompare({ scans, compact }: { scans: ScanRecord[]; compact?: boolean }) {
@@ -25,7 +24,7 @@ export default function ScanCompare({ scans, compact }: { scans: ScanRecord[]; c
   }
 
   const d = compareScans(first, last);
-  const better = d.filter((x) => x.diff < 0), worse = d.filter((x) => x.diff > 0);
+  const better = d.filter((x) => x.diff <= -CHANGE_PCT), worse = d.filter((x) => x.diff >= CHANGE_PCT);
   return (
     <div className="rounded-2xl border border-line p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -36,21 +35,24 @@ export default function ScanCompare({ scans, compact }: { scans: ScanRecord[]; c
         {better.length ? <>줄어든 것 <b className="text-lemon-ink">{better.map((x) => SIGNAL_LABEL[x.key]).join(", ")}</b></> : "뚜렷하게 줄어든 건 아직 없어요"}
         {worse.length > 0 && <>, 늘어난 것 <b className="text-amber">{worse.map((x) => SIGNAL_LABEL[x.key]).join(", ")}</b></>}
       </p>
+      <p className="mt-2 text-[14px] text-steel">
+        종합 피부 점수 <b className="tabular-nums text-ink">{overallScore(first.signals, first.v)}</b> → <b className="tabular-nums text-ink">{overallScore(last.signals, last.v)}</b>
+      </p>
       {!compact && (
         <ul className="mt-4 space-y-2">
           {d.map((x) => (
             <li key={x.key} className="grid grid-cols-[minmax(0,1fr)_auto_auto_auto] items-center gap-3 text-[14px]">
               <span className="text-steel">{SIGNAL_LABEL[x.key]}</span>
-              <span className="tabular-nums text-mist">{LEVEL[x.from]}</span>
+              <span className="tabular-nums text-mist">{x.from}%</span>
               <span aria-hidden="true">→</span>
-              <span className={`w-20 font-semibold ${x.diff < 0 ? "text-lemon-ink" : x.diff > 0 ? "text-amber" : "text-steel"}`}>
-                {LEVEL[x.to]} {x.diff < 0 ? "↓" : x.diff > 0 ? "↑" : ""}
+              <span className={`w-24 font-semibold tabular-nums ${x.diff <= -CHANGE_PCT ? "text-lemon-ink" : x.diff >= CHANGE_PCT ? "text-amber" : "text-steel"}`}>
+                {x.to}% {x.diff <= -CHANGE_PCT ? `↓${-x.diff}` : x.diff >= CHANGE_PCT ? `↑${x.diff}` : ""}
               </span>
             </li>
           ))}
         </ul>
       )}
-      <p className="mt-3 text-[12.5px] text-mist">AI 추정 점수 비교예요. 조명·면도 직후 여부에 따라 1단계쯤은 오르내릴 수 있어서, 2번 이상 같은 방향으로 바뀔 때 믿을 만해요.</p>
+      <p className="mt-3 text-[12.5px] text-mist">AI 추정 점수 비교예요. 조명·면도 직후 여부에 따라 10%p쯤은 오르내릴 수 있어서(그래서 10%p 이상 차이만 변했다고 봐요), 2번 이상 같은 방향으로 바뀔 때 믿을 만해요.</p>
     </div>
   );
 }

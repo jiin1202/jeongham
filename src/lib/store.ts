@@ -136,12 +136,12 @@ export const saveCompare = (ids: string[]) => write(CK2, ids.slice(0, COMPARE_MA
 
 // ── 사진 스캔 기록(사진 없이 추정값만, 이 기기에 저장). 재스캔 비교용 ──
 import type { ScanResult } from "./scan";
-export type ScanRecord = Pick<ScanResult, "skinType" | "signals" | "ageRange" | "confidence"> & { at: string };
+export type ScanRecord = Pick<ScanResult, "skinType" | "signals" | "ageRange" | "confidence" | "v"> & { at: string };
 const SK = "jh.scans";
 export const loadScans = () => read<ScanRecord[]>(SK) ?? [];
 export function addScan(r: ScanResult) {
   if (!r.ok) return;
-  const rec: ScanRecord = { at: new Date().toISOString().slice(0, 10), skinType: r.skinType, signals: r.signals, ageRange: r.ageRange, confidence: r.confidence };
+  const rec: ScanRecord = { at: new Date().toISOString().slice(0, 10), skinType: r.skinType, signals: r.signals, ageRange: r.ageRange, confidence: r.confidence, v: r.v };
   // 같은 날 여러 번 찍으면 마지막 것만 남긴다
   const list = loadScans().filter((x) => x.at !== rec.at);
   write(SK, [...list, rec].slice(-20));
