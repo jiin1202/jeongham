@@ -89,6 +89,17 @@ export default function ScanStep({ onDone, onSkip, mode = "check", last }: Props
     setCam(false);
   };
   useEffect(() => () => stream.current?.getTracks().forEach((t) => t.stop()), []);
+  // 영상 칸이 화면에 생긴 뒤에 카메라를 연결한다(iOS Safari는 muted·playsInline 설정 뒤 재생해야 영상이 나온다)
+  useEffect(() => {
+    const v = video.current;
+    if (!cam || !v || !stream.current) return;
+    v.muted = true;
+    v.setAttribute("playsinline", "true");
+    v.srcObject = stream.current;
+    const go = () => v.play().catch(() => setErr("카메라 화면을 띄우지 못했어요. '취소' 후 '앨범에서 고르기'를 써 주세요."));
+    v.onloadedmetadata = go;
+    go();
+  }, [cam]);
 
   const startCam = async () => {
     setErr(null);
@@ -97,13 +108,6 @@ export default function ScanStep({ onDone, onSkip, mode = "check", last }: Props
       const st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 1280 } }, audio: false });
       stream.current = st;
       setCam(true);
-      // video 요소는 다음 렌더에 생기므로 한 틱 뒤에 연결
-      setTimeout(() => {
-        if (video.current) {
-          video.current.srcObject = st;
-          video.current.play().catch(() => {});
-        }
-      }, 0);
     } catch {
       setErr("카메라를 켜지 못했어요. 브라우저 주소창의 카메라 허용을 확인하거나, '앨범에서 고르기'를 눌러 주세요.");
     }
