@@ -343,7 +343,7 @@ export default function MePage() {
               <div className="mt-3 flex flex-wrap items-center gap-2 text-[13.5px]">
                 <span className="mr-auto text-steel">예상 {fmt(end)}</span>
                 <button type="button" onClick={() => downloadIcs(p, new Date(end.getTime() - 3 * DAY))} className="rounded-lg border border-line px-3 py-1.5 font-medium hover:border-ink">캘린더에 알림 추가</button>
-                <a href={buyUrl(p.goodsNo)} target="_blank" rel="noopener noreferrer sponsored" onClick={() => { track("repurchase", { id: p.id }); update({ ...s, start: { ...s.start, [p.id]: t } }); }} className="rounded-lg bg-lemon px-3 py-1.5 font-medium text-ink hover:bg-lemon-deep">
+                <a href={buyUrl(p.goodsNo)} target="_blank" rel="noopener noreferrer" onClick={() => { track("repurchase", { id: p.id }); update({ ...s, start: { ...s.start, [p.id]: t } }); }} className="rounded-lg bg-lemon px-3 py-1.5 font-medium text-ink hover:bg-lemon-deep">
                   다 썼어요, 재구매
                 </a>
               </div>

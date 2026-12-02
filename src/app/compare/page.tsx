@@ -117,7 +117,7 @@ export default function ComparePage() {
               <th />
               {items.map((p) => (
                 <td key={p.id} className="px-3 pt-4">
-                  <a href={buyUrl(p.goodsNo)} target="_blank" rel="noopener noreferrer sponsored" onClick={() => track("click_buy", { id: p.id, from: "compare" })} className="btn-primary h-10 w-full px-3 text-[13px]">올리브영에서 보기</a>
+                  <a href={buyUrl(p.goodsNo)} target="_blank" rel="noopener noreferrer" onClick={() => track("click_buy", { id: p.id, from: "compare" })} className="btn-primary h-10 w-full px-3 text-[13px]">올리브영에서 보기</a>
                 </td>
               ))}
             </tr>

@@ -173,9 +173,8 @@ export const textureLabel: Record<Product["texture"], string> = { light: "가벼
 export const dailyUse: Record<Category, number> = { cleanser: 2, toner: 3, serum: 0.6, moisturizer: 1, allinone: 2, sun: 1, pad: 3 / 7, sheet: 2 / 7, pack: 1.2, patch: 2 / 7 };
 
 export const oliveyoungUrl = (goodsNo: string) => `https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=${goodsNo}`;
-// 제휴 링크 승인 후 NEXT_PUBLIC_AFFILIATE_PREFIX를 설정하면 구매 링크를 감싸서 내보냄(추천 점수와 무관)
-const AFF = process.env.NEXT_PUBLIC_AFFILIATE_PREFIX ?? "";
-export const buyUrl = (goodsNo: string) => (AFF ? AFF + encodeURIComponent(oliveyoungUrl(goodsNo)) : oliveyoungUrl(goodsNo));
+// 제휴 링크는 쓰지 않는다(수수료 무관, 판매처 중립). 구매 버튼은 올리브영 상세로 바로 연결
+export const buyUrl = oliveyoungUrl;
 
 export const concernLabel: Record<Concern, string> = {
   trouble: "트러블",

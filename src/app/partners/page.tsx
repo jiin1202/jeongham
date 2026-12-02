@@ -5,12 +5,6 @@ export const metadata: Metadata = { title: "브랜드·제휴 안내 | 정함", 
 
 const PLANS = [
   {
-    t: "구매 제휴 링크",
-    now: "준비됨",
-    d: "추천 결과·비교·재구매 알림의 구매 버튼을 제휴 링크로 바꿔요. 환경변수 하나로 켜지게 만들어 뒀어요.",
-    rule: "제휴 여부는 추천 점수에 넣지 않아요. 수수료가 높은 제품을 위로 올리지 않아요.",
-  },
-  {
     t: "남성 체험단 매칭",
     now: "향후 계획",
     d: "브랜드가 신제품을 맡기면, 피부 타입·고민이 맞는 정함 사용자에게만 체험을 제안해요. 체험 후기는 4주 후기와 같은 양식으로 받아요.",
@@ -34,13 +28,13 @@ export default function PartnersPage() {
   return (
     <div className="page max-w-[760px] pb-16 pt-10 sm:pt-14">
       <h1 className="text-[32px] font-extrabold leading-tight tracking-[-0.04em] sm:text-[38px]">브랜드·제휴 안내</h1>
-      <p className="mt-3 text-[16px] leading-7 text-steel">정함은 판매처와 브랜드에서 중립적인 추천을 지키면서 수익을 내려고 해요. 아래는 지금 준비된 것과 앞으로의 계획이에요.</p>
+      <p className="mt-3 text-[16px] leading-7 text-steel">정함은 판매처와 브랜드에서 중립적인 추천을 지키면서 수익을 내려고 해요. 아래는 앞으로의 계획이에요. 구매 링크에 제휴 수수료는 붙이지 않아요.</p>
       <ul className="mt-8 space-y-4">
         {PLANS.map((x) => (
           <li key={x.t} className="rounded-2xl border border-line p-5">
             <div className="flex items-baseline justify-between gap-3">
               <h2 className="text-[18px] font-bold">{x.t}</h2>
-              <span className={`rounded-full px-2.5 py-0.5 text-[12px] font-semibold ${x.now === "준비됨" ? "bg-lemon text-ink" : "bg-fog text-steel"}`}>{x.now}</span>
+              <span className="rounded-full bg-fog px-2.5 py-0.5 text-[12px] font-semibold text-steel">{x.now}</span>
             </div>
             <p className="mt-2 text-[15px] leading-7">{x.d}</p>
             <p className="mt-2 text-[13.5px] text-steel">원칙: {x.rule}</p>

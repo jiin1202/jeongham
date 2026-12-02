@@ -264,7 +264,7 @@ function ResultInner() {
                     <Link href={`/p/${p.id}/`} className="rounded-lg border border-line px-3 py-2 font-medium hover:border-ink">
                       성분 보기
                     </Link>
-                    <a onClick={() => track("click_buy", { id: p.id })} href={buyUrl(p.goodsNo)} target="_blank" rel="noopener noreferrer sponsored" className="rounded-lg bg-lemon px-3 py-2 font-medium text-ink hover:bg-lemon-deep">
+                    <a onClick={() => track("click_buy", { id: p.id })} href={buyUrl(p.goodsNo)} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-lemon px-3 py-2 font-medium text-ink hover:bg-lemon-deep">
                       올리브영에서 보기
                     </a>
                     <button type="button" onClick={() => setOpen(open === idx ? null : idx)} aria-expanded={open === idx} className="rounded-lg px-3 py-2 font-medium text-steel hover:text-ink">

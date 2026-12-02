@@ -55,7 +55,7 @@ export default function ProductActions({ id, goodsNo, fit }: { id: string; goods
       {rating && rating.n >= 3 && (
         <p className="text-[13px] text-steel">써본 정함 사용자 {rating.n}명 만족도 <b className="text-ink">{rating.avg.toFixed(1)}</b>/5</p>
       )}
-      <a href={buyUrl(goodsNo)} target="_blank" rel="noopener noreferrer sponsored" onClick={() => track("click_buy", { id, from: "product" })} className="btn-primary h-11 w-full text-[14px]">
+      <a href={buyUrl(goodsNo)} target="_blank" rel="noopener noreferrer" onClick={() => track("click_buy", { id, from: "product" })} className="btn-primary h-11 w-full text-[14px]">
         올리브영에서 보기
       </a>
       <button

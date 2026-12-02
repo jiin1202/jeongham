@@ -17,7 +17,7 @@ export default function StandardPage() {
     <div className="page max-w-[760px] pb-10 pt-10 sm:pt-14">
       <h1 className="text-[34px] font-extrabold tracking-[-0.04em] sm:text-[42px]">정함은 이렇게 골라요</h1>
       <p className="mt-4 text-[16px] leading-8 text-steel">
-        광고비를 받고 순위를 바꾸지 않아요. 구매 링크에 제휴 수수료가 붙더라도 점수 계산에는 들어가지 않아요. 아래 다섯 가지 기준과, 써본 사람들이 남긴 만족도만으로 점수를 매겨요.
+        광고비를 받고 순위를 바꾸지 않아요. 구매 링크에도 제휴 수수료를 붙이지 않아요. 아래 다섯 가지 기준과, 써본 사람들이 남긴 만족도만으로 점수를 매겨요.
       </p>
 
       <ol className="mt-10 space-y-6">
