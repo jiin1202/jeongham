@@ -36,3 +36,6 @@ yarn-error.log*
 next-env.d.ts
 scripts/raw_min.json
 __pycache__/
+
+# 친구 사진(측정용, 커밋 금지)
+/친구사진/
