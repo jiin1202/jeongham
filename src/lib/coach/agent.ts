@@ -29,7 +29,7 @@ const SYSTEM = `너는 '정함 코치'라는 스킨케어 습관 코치 에이�
 - 중요한 날까지 7일 이하이면 새 제품 교체(swap_product)를 하지 말고 freeze_new를 쓴다.
 - 루틴 변경(pause_product, swap_product)은 제안일 뿐이고 사용자가 승인한다는 전제로 이유를 한 문장으로 쓴다.
 - declined에 있는 제안은 다시 하지 않는다.
-- 메시지는 친구처럼 짧고 자연스러운 존댓말(~요). 과장·이모지·느낌표 남발 금지. 80자 이내.`;
+- 메시지는 짧고 또렷한 합쇼체(~습니다, ~입니다). 과장·이모지·느낌표 남발 금지. 80자 이내.`;
 
 const TOOLS = [
   { type: "function", function: { name: "get_product", description: "제품 상세(종류, 가격, 고민, 센 성분, 자극 가능 성분, 다 쓰는 데 걸리는 일수)", parameters: { type: "object", properties: { id: { type: "string" } }, required: ["id"] } } },
@@ -96,7 +96,7 @@ function sanitize(raw: Record<string, unknown>[], s: Snapshot, sig: ReturnType<t
             // "세안-토너-보습-선크림"처럼 단계 나열 속에 있을 때만 그 항목을 빼고, 아니면 기본 문구로
             const listed = /[-·,]\s*(선크림|자외선 ?차단제?)/.test(text);
             const cleaned = text.replace(/[-·,]\s*(선크림|자외선 ?차단제?)/g, "").trim();
-            text = listed && !/선크림|자외선/.test(cleaned) ? cleaned : "오늘 밤은 세안하고 보습제까지만 발라요.";
+            text = listed && !/선크림|자외선/.test(cleaned) ? cleaned : "오늘 밤은 세안하고 보습제까지만 바릅니다.";
           }
           out.push({ type: "reminder", when, text });
         }
@@ -115,16 +115,16 @@ function sanitize(raw: Record<string, unknown>[], s: Snapshot, sig: ReturnType<t
   }
   // 필수 행동 보장: 신호가 있는데 LLM이 빠뜨린 안전·핵심 행동은 코드가 채운다
   if (sig.irritation && sig.irritation.level >= 3 && !out.some((a) => a.type === "see_doctor"))
-    out.unshift({ type: "see_doctor", reason: "따가움·붉어짐이 심하게 기록됐어요. 멈춰도 계속되면 피부과에서 확인받는 게 안전해요." });
+    out.unshift({ type: "see_doctor", reason: "따가움·붉어짐이 심하게 기록됐습니다. 멈춰도 계속되면 피부과에서 확인받는 게 안전합니다." });
   const soon = sig.goalDaysLeft !== null && sig.goalDaysLeft >= 0 && sig.goalDaysLeft <= 7;
   if (soon && !out.some((a) => a.type === "freeze_new"))
-    out.push({ type: "freeze_new", reason: `${s.goal?.label ?? "중요한 날"}까지 ${sig.goalDaysLeft}일. 지금부터는 새 제품 없이 쓰던 그대로 가요.` });
+    out.push({ type: "freeze_new", reason: `${s.goal?.label ?? "중요한 날"}까지 ${sig.goalDaysLeft}일. 지금부터는 새 제품 없이 쓰던 그대로 갑니다.` });
   if (!soon) for (let i = out.length - 1; i >= 0; i--) if (out[i].type === "freeze_new") out.splice(i, 1);
   for (const id of sig.needsReview.slice(0, 2)) if (out.filter((a) => a.type === "ask_review").length < 2 && !out.some((a) => a.type === "ask_review" && a.productId === id)) out.push({ type: "ask_review", productId: id });
-  for (const r of sig.runningOut) if (!out.some((a) => a.type === "reorder" && a.productId === r.id)) out.push({ type: "reorder", productId: r.id, reason: `${Math.max(0, r.daysLeft)}일쯤 남았어요.` });
+  for (const r of sig.runningOut) if (!out.some((a) => a.type === "reorder" && a.productId === r.id)) out.push({ type: "reorder", productId: r.id, reason: `${Math.max(0, r.daysLeft)}일쯤 남았습니다.` });
   // 2일 이상 빠졌는데 알림이 없으면 오늘 밤 가벼운 알림 하나를 넣는다(다시 시작하게 하는 것이 목적)
   if (sig.missedDays >= 2 && !out.some((a) => a.type === "reminder"))
-    out.push({ type: "reminder", when: "tonight", text: "오늘 밤은 세안하고 보습제까지만 발라요." });
+    out.push({ type: "reminder", when: "tonight", text: "오늘 밤은 세안하고 보습제까지만 바릅니다." });
   return out;
 }
 
@@ -180,28 +180,28 @@ export async function runLLM(s: Snapshot, key: string): Promise<CoachResult> {
       try { args = JSON.parse(call.function.arguments || "{}"); } catch { /* 빈 인자로 처리 */ }
       if (call.function.name === "finish" && !usedTool && issues.some((i) => /irritation|running_out|duplicate/.test(i))) {
         usedTool = true;
-        messages.push({ role: "tool", tool_call_id: call.id, content: JSON.stringify({ error: "제품을 다루는 문제가 있어요. 먼저 get_product 또는 find_alternative로 확인한 뒤 finish 하세요." }) });
+        messages.push({ role: "tool", tool_call_id: call.id, content: JSON.stringify({ error: "제품을 다루는 문제가 있습니다. 먼저 get_product 또는 find_alternative로 확인한 뒤 finish 하십시오." }) });
         continue;
       }
       if (call.function.name === "finish") {
         const actions = sanitize((args.actions as Record<string, unknown>[]) ?? [], s, sig, dup);
         const dropped = ((args.actions as unknown[]) ?? []).length - actions.length;
         if (dropped !== 0) steps.push({ kind: "think", title: dropped > 0 ? `정책 검사: 근거 없는 행동 ${dropped}개 제외` : `정책 검사: 빠진 필수 행동 ${-dropped}개 보완` });
-        let text = (String(args.message ?? "").replace(/\b\d{8}\b/g, (m) => byId.get(m)?.name ?? "그 제품").slice(0, 120)) || "오늘도 체크 하나만 남겨요.";
+        let text = (String(args.message ?? "").replace(/\b\d{8}\b/g, (m) => byId.get(m)?.name ?? "그 제품").slice(0, 120)) || "오늘도 체크 하나만 남깁니다.";
         // 메시지와 행동이 어긋나지 않게: 정책 계층이 쉬기·교체를 뺐는데 메시지가 여전히 멈추라/빼라/바꾸라고 하면 문구를 바꾼다
         const rawTypes: string[] = ((args.actions as { type?: string }[]) ?? []).map((a) => String(a.type));
         const finalTypes: string[] = actions.map((a) => a.type);
         const changeDropped = ["pause_product", "swap_product"].some((t) => rawTypes.includes(t) && !finalTypes.includes(t));
-        // '새 제품 추가는 멈춰요'처럼 새 제품 금지를 말하는 경우는 제외
-        const talksChange = /(멈추|멈춰|중단|빼|쉬어|쉬고|쉬는|쉬세요|쉬자|바꾸|바꿔|교체)/.test(text.replace(/새 제품[^.]*?(멈|쉬|중단)\S*/g, ""));
+        // '새 제품 추가는 멈춥니다'처럼 새 제품 금지를 말하는 경우는 제외
+        const talksChange = /(멈추|멈춰|중단|빼|쉬어|쉬고|쉬는|쉬세요|쉬십시오|쉬시|쉬자|바꾸|바꿔|교체)/.test(text.replace(/새 제품[^.]*?(멈|쉬|중단)\S*/g, ""));
         if (changeDropped && talksChange) {
           // 대신 쓸 문구는 오늘 가장 중요한 이유에 맞춘다
           const soonGoal = sig.goalDaysLeft !== null && sig.goalDaysLeft >= 0 && sig.goalDaysLeft <= 7;
-          text = sig.missedDays >= 2 ? `${sig.missedDays}일 쉬었으니 오늘은 세안하고 보습까지만 해요.`
-            : soonGoal ? `${s.goal?.label ?? "중요한 날"}까지 ${sig.goalDaysLeft}일, 새 제품 없이 지금 루틴 그대로 가요.`
-            : sig.runningOut.length ? "다 떨어져 가는 제품이 있어요. 끊기기 전에 미리 챙겨요."
-            : sig.needsReview.length ? "3주 넘게 써봤네요. 써본 느낌을 30초만 남겨주면 다음 사람에게 큰 도움이 돼요."
-            : "지금 루틴 그대로 오늘도 이어가요.";
+          text = sig.missedDays >= 2 ? `${sig.missedDays}일 쉬었으니 오늘은 세안하고 보습까지만 합니다.`
+            : soonGoal ? `${s.goal?.label ?? "중요한 날"}까지 ${sig.goalDaysLeft}일, 새 제품 없이 지금 루틴 그대로 갑니다.`
+            : sig.runningOut.length ? "다 떨어져 가는 제품이 있습니다. 끊기기 전에 미리 챙깁니다."
+            : sig.needsReview.length ? "3주 넘게 써 보셨습니다. 써본 느낌을 30초만 남겨주면 다음 사람에게 큰 도움이 됩니다."
+            : "지금 루틴 그대로 오늘도 이어갑니다.";
           steps.push({ kind: "think", title: "정책 검사: 뺀 행동을 말하는 메시지를 바꿈" });
         }
         steps.push({ kind: "act", title: `행동 ${actions.length + 1}개 결정` });
@@ -235,7 +235,7 @@ export async function decide(s: Snapshot): Promise<CoachResult> {
       return await runLLM(s, key);
     } catch (e) {
       const r = planByRules(s, computeSignals(s));
-      r.steps.unshift({ kind: "think", title: "AI 판단 실패, 규칙으로 대신 판단했어요", detail: String((e as Error).message).slice(0, 60) });
+      r.steps.unshift({ kind: "think", title: "AI 판단 실패, 규칙으로 대신 판단했습니다", detail: String((e as Error).message).slice(0, 60) });
       return r;
     }
   }

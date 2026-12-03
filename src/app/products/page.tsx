@@ -6,7 +6,10 @@ import FitLine from "@/components/FitLine";
 import PickButtons from "@/components/PickButtons";
 import { GROUPS, type IngGroup } from "@/data/ingredients";
 import { categoryLabel, concernLabel, keyBenefits, products, textureLabel, type Category, type Concern, type Product, type SkinType } from "@/lib/model";
-import { skinTypeLabel } from "@/lib/quiz";
+import { skinTypeLabel, type Answers } from "@/lib/quiz";
+import { scoreProduct } from "@/lib/engine";
+import FilterGroup from "@/components/FilterGroup";
+import { CONCERN_HUE, HUE, SKIN_HUE } from "@/lib/tone";
 
 const cats: (Category | "all")[] = ["all", "cleanser", "toner", "serum", "moisturizer", "allinone", "sun", "pad", "sheet", "pack", "patch"];
 const concerns = Object.keys(concernLabel) as Concern[];
@@ -28,7 +31,18 @@ const SUN = [
   { v: "hybrid", label: "혼합자차" },
 ] as const;
 
-type Sort = "rank" | "price" | "unit" | "gentle";
+type Sort = "rank" | "price" | "unit" | "gentle" | "skin-oily" | "skin-dry" | "skin-combo" | "skin-normal" | "skin-sensitive";
+type SkinKey = "oily" | "dry" | "combo" | "normal" | "sensitive";
+// 피부 타입 추천순: 정함 추천 엔진의 점수(성분·제형·제조사 표기 기준)로 정렬합니다
+const SKIN_ANSWERS: Record<SkinKey, Answers> = {
+  oily: { feel: "allshine", concerns: [] },
+  dry: { feel: "tight", concerns: [] },
+  combo: { feel: "tzone", concerns: [] },
+  normal: { feel: "fine", concerns: [] },
+  sensitive: { feel: "fine", concerns: [], sensitive: "often" },
+};
+const SKIN_LABEL: Record<SkinKey, string> = { oily: "지성", dry: "건성", combo: "복합성", normal: "중성", sensitive: "민감" };
+const SKIN_KEYS: SkinKey[] = ["oily", "dry", "combo", "normal", "sensitive"];
 const sorts: { v: Sort; label: string }[] = [
   { v: "rank", label: "인기순" },
   { v: "price", label: "낮은 가격순" },
@@ -80,15 +94,7 @@ function toggle<T>(arr: T[], v: T) {
   return arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v];
 }
 
-function Group({ title, children, hint }: { title: string; children: React.ReactNode; hint?: string }) {
-  return (
-    <fieldset>
-      <legend className="text-[13px] font-bold">{title}</legend>
-      {hint && <p className="mt-0.5 text-[12px] text-mist">{hint}</p>}
-      <div className="mt-2 flex flex-wrap gap-1.5">{children}</div>
-    </fieldset>
-  );
-}
+const isFunctional = (p: Product) => !!p.functional && !/해당\s*없음|해당사항\s*없음|없음/.test(p.functional);
 
 export default function ProductsPage() {
   const [q, setQ] = useState("");
@@ -107,11 +113,25 @@ export default function ProductsPage() {
   const [open, setOpen] = useState(false);
   const [page, setPage] = useState(1);
   const topRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    const c = new URLSearchParams(location.search).get("c") as Category | null;
+    const sp = new URLSearchParams(location.search);
+    const c = sp.get("c") as Category | null;
     if (c && cats.includes(c)) setCat(c);
+    const s = sp.get("skin") as SkinKey | null;
+    if (s && SKIN_KEYS.includes(s)) setSort(`skin-${s}` as Sort);
   }, []);
+
+  const skinKey = sort.startsWith("skin-") ? (sort.slice(5) as SkinKey) : null;
+  // 피부 타입 추천순 점수(고른 피부 타입일 때만 계산)
+  const scores = useMemo(() => {
+    if (!skinKey) return null;
+    const a = SKIN_ANSWERS[skinKey];
+    const m = new Map<string, number>();
+    for (const p of products) m.set(p.id, scoreProduct(p, a)?.score ?? -1e9);
+    return m;
+  }, [skinKey]);
 
   const list = useMemo(() => {
     const k = q.trim().replace(/\s/g, "").toLowerCase();
@@ -126,18 +146,19 @@ export default function ProductsPage() {
         avoid.every((g) => !hasAvoid(p, g)) &&
         (sun.length === 0 || (p.category === "sun" && !!p.sunFilter && sun.includes(p.sunFilter))) &&
         (!gentle || (p.irritation === 0 && p.activeStrong.length === 0)) &&
-        (!functional || (!!p.functional && !/해당\s*없음|해당사항\s*없음|없음/.test(p.functional))) &&
+        (!functional || isFunctional(p)) &&
         (!men || p.forMen) &&
         (!k || (p.brand + p.name + p.ingredients).replace(/\s/g, "").toLowerCase().includes(k))
     );
-    const by: Record<Sort, (a: Product, b: Product) => number> = {
+    const by: Record<string, (a: Product, b: Product) => number> = {
       rank: (a, b) => a.rank - b.rank,
       price: (a, b) => priceOf(a) - priceOf(b),
       unit: (a, b) => unit(a) - unit(b),
       gentle: (a, b) => a.irritation - b.irritation || a.rank - b.rank,
     };
-    return out.sort(by[sort]);
-  }, [q, cat, con, skin, tex, price, want, avoid, sun, gentle, functional, men, sort]);
+    const f = scores ? (a: Product, b: Product) => (scores.get(b.id) ?? 0) - (scores.get(a.id) ?? 0) || a.rank - b.rank : by[sort];
+    return out.sort(f);
+  }, [q, cat, con, skin, tex, price, want, avoid, sun, gentle, functional, men, sort, scores]);
 
   // 필터·정렬이 바뀌면 첫 페이지로
   useEffect(() => setPage(1), [list]);
@@ -149,7 +170,7 @@ export default function ProductsPage() {
   };
 
   const active = con.length + (skin ? 1 : 0) + tex.length + price.length + want.length + avoid.length + sun.length + (gentle ? 1 : 0) + (functional ? 1 : 0) + (men ? 1 : 0);
-  const chip = (on: boolean) => `rounded-full px-3 py-1.5 text-[13px] font-medium ${on ? "bg-lemon text-ink" : "bg-fog text-steel hover:text-ink"}`;
+  const chip = (on: boolean) => `rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors ${on ? "bg-ink text-white" : "bg-fog text-steel hover:text-ink"}`;
   const reset = () => {
     setQ("");
     setCat("all");
@@ -165,100 +186,143 @@ export default function ProductsPage() {
     setMen(false);
   };
 
-  return (
-    <div className="page pb-10 pt-10 sm:pt-14">
-      <h1 className="text-[34px] font-extrabold tracking-[-0.04em] sm:text-[40px]">제품 {products.length}개, 전성분까지 열어봤어요</h1>
-      <p className="mt-3 max-w-xl text-[15px] leading-7 text-steel">제형, 가격, 넣고 싶은 성분과 빼고 싶은 성분으로 좁혀 보세요. 성분 이름으로도 찾을 수 있어요.</p>
+  // 지금 걸린 필터를 지울 수 있는 칩으로 모아 보여 줍니다
+  const applied: { key: string; label: string; off: () => void }[] = [
+    ...con.map((c) => ({ key: `c-${c}`, label: concernLabel[c], off: () => setCon(toggle(con, c)) })),
+    ...(skin ? [{ key: "skin", label: `${skinTypeLabel[skin]} 표기`, off: () => setSkin(null) }] : []),
+    ...tex.map((t) => ({ key: `t-${t}`, label: textureLabel[t].replace(" 제형", ""), off: () => setTex(toggle(tex, t)) })),
+    ...price.map((v) => ({ key: `p-${v}`, label: prices.find((r) => r.v === v)!.label, off: () => setPrice(toggle(price, v)) })),
+    ...want.map((g) => ({ key: `w-${g}`, label: `${GROUPS[g].label} 포함`, off: () => setWant(toggle(want, g)) })),
+    ...avoid.map((g) => ({ key: `a-${g}`, label: `${GROUPS[g].label} 제외`, off: () => setAvoid(toggle(avoid, g)) })),
+    ...sun.map((v) => ({ key: `s-${v}`, label: SUN_LABEL[v], off: () => setSun(toggle(sun, v)) })),
+    ...(gentle ? [{ key: "g", label: "순한 제품만", off: () => setGentle(false) }] : []),
+    ...(functional ? [{ key: "f", label: "기능성만", off: () => setFunctional(false) }] : []),
+    ...(men ? [{ key: "m", label: "남성 전용만", off: () => setMen(false) }] : []),
+  ];
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[260px_1fr]">
-        <aside aria-label="필터">
-          <div>
-            <label htmlFor="pq" className="text-[13px] font-bold">검색</label>
-            <input id="pq" value={q} onChange={(e) => setQ(e.target.value)} placeholder="브랜드, 제품명, 성분" className="mt-2 h-11 w-full rounded-xl border border-line px-4 text-[15px] outline-none placeholder:text-mist focus:border-lemon-deep" />
-          </div>
-          <div className="mt-5">
-            <Group title="종류">
-              {cats.map((c) => (
-                <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)} className={chip(cat === c)}>
-                  {c === "all" ? "전체" : categoryLabel[c]}
-                </button>
-              ))}
-            </Group>
-          </div>
-
-          <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="mt-5 flex w-full items-center justify-between rounded-xl border border-line px-4 py-3 text-[14px] font-semibold lg:hidden">
-            상세 필터{active > 0 ? ` ${active}개 적용` : ""}
-            <span aria-hidden="true" className={`transition-transform ${open ? "rotate-180" : ""}`}>⌄</span>
+  const filters = (
+    <div className="rounded-2xl border border-line bg-white px-5">
+      <FilterGroup title="제형" count={tex.length} summary={tex.map((t) => textureLabel[t].replace(" 제형", "")).join(", ")}>
+        {textures.map((t) => (
+          <button key={t} type="button" aria-pressed={tex.includes(t)} onClick={() => setTex(toggle(tex, t))} className={chip(tex.includes(t))}>
+            {textureLabel[t].replace(" 제형", "")}
           </button>
+        ))}
+      </FilterGroup>
+      <FilterGroup title="가격대" hint="정가 기준" count={price.length} summary={price.map((v) => prices.find((r) => r.v === v)!.label).join(", ")}>
+        {prices.map((r) => (
+          <button key={r.v} type="button" aria-pressed={price.includes(r.v)} onClick={() => setPrice(toggle(price, r.v))} className={chip(price.includes(r.v))}>
+            {r.label}
+          </button>
+        ))}
+      </FilterGroup>
+      <FilterGroup title="피부 고민" count={con.length} summary={con.map((c) => concernLabel[c]).join(", ")}>
+        {concerns.map((c) => {
+          const on = con.includes(c);
+          return (
+            <button key={c} type="button" aria-pressed={on} onClick={() => setCon(toggle(con, c))} className={`rounded-full px-3 py-1.5 text-[13px] font-semibold transition-colors ${on ? HUE[CONCERN_HUE[c]].solid : `${HUE[CONCERN_HUE[c]].chip} opacity-80 hover:opacity-100`}`}>
+              {concernLabel[c]}
+            </button>
+          );
+        })}
+      </FilterGroup>
+      <FilterGroup title="제조사 표기 피부" count={skin ? 1 : 0} summary={skin ? skinTypeLabel[skin] : ""}>
+        {skins.map((s) => (
+          <button key={s} type="button" aria-pressed={skin === s} onClick={() => setSkin(skin === s ? null : s)} className={chip(skin === s)}>
+            {skinTypeLabel[s]}
+          </button>
+        ))}
+      </FilterGroup>
+      <FilterGroup title="들어 있으면 하는 성분" hint="성분표 앞쪽(25번째 안)에 있는 제품만 보여 드립니다" count={want.length} summary={want.map((g) => GROUPS[g].label).join(", ")}>
+        {WANT.map((g) => (
+          <button key={g} type="button" aria-pressed={want.includes(g)} onClick={() => setWant(toggle(want, g))} className={chip(want.includes(g))}>
+            {GROUPS[g].label}
+          </button>
+        ))}
+      </FilterGroup>
+      <FilterGroup title="빼고 싶은 성분" count={avoid.length} summary={avoid.map((g) => GROUPS[g].label).join(", ")}>
+        {AVOID.map((g) => (
+          <button key={g} type="button" aria-pressed={avoid.includes(g)} onClick={() => setAvoid(toggle(avoid, g))} className={chip(avoid.includes(g))}>
+            {GROUPS[g].label}
+          </button>
+        ))}
+      </FilterGroup>
+      {(cat === "all" || cat === "sun") && (
+        <FilterGroup title="자외선 차단 방식" count={sun.length} summary={sun.map((v) => SUN_LABEL[v]).join(", ")}>
+          {SUN.map((s) => (
+            <button key={s.v} type="button" aria-pressed={sun.includes(s.v)} onClick={() => setSun(toggle(sun, s.v))} className={chip(sun.includes(s.v))}>
+              {s.label}
+            </button>
+          ))}
+        </FilterGroup>
+      )}
+      <FilterGroup title="기타" count={(gentle ? 1 : 0) + (functional ? 1 : 0) + (men ? 1 : 0)} summary={[gentle && "순한 제품", functional && "기능성", men && "남성 전용"].filter(Boolean).join(", ")}>
+        <button type="button" aria-pressed={gentle} onClick={() => setGentle(!gentle)} className={chip(gentle)}>자극 성분 없는 순한 제품</button>
+        <button type="button" aria-pressed={functional} onClick={() => setFunctional(!functional)} className={chip(functional)}>기능성 화장품</button>
+        <button type="button" aria-pressed={men} onClick={() => setMen(!men)} className={chip(men)}>남성 전용</button>
+      </FilterGroup>
+    </div>
+  );
 
-          <div className={`mt-5 space-y-6 ${open ? "block" : "hidden"} lg:block`}>
-            <Group title="제형">
-              {textures.map((t) => (
-                <button key={t} type="button" aria-pressed={tex.includes(t)} onClick={() => setTex(toggle(tex, t))} className={chip(tex.includes(t))}>
-                  {textureLabel[t].replace(" 제형", "")}
-                </button>
-              ))}
-            </Group>
-            <Group title="가격대" hint="정가 기준">
-              {prices.map((r) => (
-                <button key={r.v} type="button" aria-pressed={price.includes(r.v)} onClick={() => setPrice(toggle(price, r.v))} className={chip(price.includes(r.v))}>
-                  {r.label}
-                </button>
-              ))}
-            </Group>
-            <Group title="피부 고민">
-              {concerns.map((c) => (
-                <button key={c} type="button" aria-pressed={con.includes(c)} onClick={() => setCon(toggle(con, c))} className={chip(con.includes(c))}>
-                  {concernLabel[c]}
-                </button>
-              ))}
-            </Group>
-            <Group title="제조사 표기 피부">
-              {skins.map((s) => (
-                <button key={s} type="button" aria-pressed={skin === s} onClick={() => setSkin(skin === s ? null : s)} className={chip(skin === s)}>
-                  {skinTypeLabel[s]}
-                </button>
-              ))}
-            </Group>
-            <Group title="들어 있으면 좋겠는 성분" hint="성분표 앞쪽(25번째 안)에 있는 제품만">
-              {WANT.map((g) => (
-                <button key={g} type="button" aria-pressed={want.includes(g)} onClick={() => setWant(toggle(want, g))} className={chip(want.includes(g))}>
-                  {GROUPS[g].label}
-                </button>
-              ))}
-            </Group>
-            <Group title="빼고 싶은 성분">
-              {AVOID.map((g) => (
-                <button key={g} type="button" aria-pressed={avoid.includes(g)} onClick={() => setAvoid(toggle(avoid, g))} className={chip(avoid.includes(g))}>
-                  {GROUPS[g].label}
-                </button>
-              ))}
-            </Group>
-            {(cat === "all" || cat === "sun") && (
-              <Group title="자외선 차단 방식">
-                {SUN.map((s) => (
-                  <button key={s.v} type="button" aria-pressed={sun.includes(s.v)} onClick={() => setSun(toggle(sun, s.v))} className={chip(sun.includes(s.v))}>
-                    {s.label}
-                  </button>
-                ))}
-              </Group>
-            )}
-            <div className="space-y-2.5 text-[14px]">
-              <label className="flex items-center gap-2">
-                <input type="checkbox" checked={gentle} onChange={(e) => setGentle(e.target.checked)} className="h-4 w-4 accent-lemon-deep" />
-                자극 가능 성분 없는 순한 제품만
-              </label>
-              <label className="flex items-center gap-2">
-                <input type="checkbox" checked={functional} onChange={(e) => setFunctional(e.target.checked)} className="h-4 w-4 accent-lemon-deep" />
-                기능성 화장품만
-              </label>
-              <label className="flex items-center gap-2">
-                <input type="checkbox" checked={men} onChange={(e) => setMen(e.target.checked)} className="h-4 w-4 accent-lemon-deep" />
-                남성 전용 제품만
-              </label>
-            </div>
+  return (
+    <div className="page pb-10 pt-8 sm:pt-12">
+      <h1 className="h1">제품 {products.length}개, 전성분까지 확인했습니다</h1>
+      <p className="mt-3 max-w-xl text-[15px] leading-7 text-steel">브랜드, 제품명, 성분 이름으로 검색하고 피부 타입에 맞는 순서로 볼 수 있습니다.</p>
+
+      {/* 검색 */}
+      <div className="relative mt-7">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-steel">
+          <path d="M11 4a7 7 0 105 12l4 4M11 4a7 7 0 110 14 7 7 0 010-14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+        <label htmlFor="pq" className="sr-only">제품 검색</label>
+        <input ref={searchRef} id="pq" value={q} onChange={(e) => setQ(e.target.value)} placeholder="브랜드, 제품명, 성분 검색" className="h-14 w-full rounded-[14px] border-2 border-line bg-white pl-12 pr-12 text-[16px] outline-none placeholder:text-mist focus:border-ink" />
+        {q && (
+          <button type="button" aria-label="검색어 지우기" onClick={() => { setQ(""); searchRef.current?.focus(); }} className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-steel hover:bg-fog">
+            ✕
+          </button>
+        )}
+      </div>
+
+      {/* 종류 */}
+      <div className="-mx-5 mt-4 overflow-x-auto px-5 sm:mx-0 sm:px-0" role="group" aria-label="제품 종류">
+        <div className="flex w-max gap-1.5 sm:w-auto sm:flex-wrap">
+          {cats.map((c) => (
+            <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)} className={`shrink-0 rounded-full px-4 py-2 text-[14px] font-semibold transition-colors ${cat === c ? "bg-ink text-white" : "bg-fog text-steel hover:text-ink"}`}>
+              {c === "all" ? "전체" : categoryLabel[c]}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* 피부 타입 추천 */}
+      <div className="mt-5 rounded-2xl bg-fog/70 px-4 py-3.5 sm:px-5">
+        <p className="text-[13px] font-bold">내 피부 타입으로 보기</p>
+        <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="피부 타입 추천순">
+          {SKIN_KEYS.map((k) => {
+            const on = skinKey === k;
+            return (
+              <button key={k} type="button" aria-pressed={on} onClick={() => setSort(on ? "rank" : (`skin-${k}` as Sort))} className={`flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13.5px] font-semibold transition-colors ${on ? HUE[SKIN_HUE[k]].solid : "bg-white text-ink ring-1 ring-line hover:ring-ink"}`}>
+                {!on && <span className={`h-2 w-2 rounded-full ${HUE[SKIN_HUE[k]].dot}`} aria-hidden="true" />}
+                {SKIN_LABEL[k]} 추천순
+              </button>
+            );
+          })}
+        </div>
+        {skinKey && <p className="mt-2 text-[12.5px] text-steel">{SKIN_LABEL[skinKey]} 피부에 맞는 순서입니다. 성분, 제형, 제조사 표기를 기준으로 계산한 참고값입니다.</p>}
+      </div>
+
+      <div className="mt-6 grid gap-6 lg:grid-cols-[280px_1fr] lg:gap-8">
+        <aside aria-label="필터">
+          <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex w-full items-center justify-between rounded-[14px] border-2 border-line px-4 py-3 text-[14.5px] font-bold lg:hidden">
+            <span>필터{active > 0 ? ` · ${active}개 적용` : ""}</span>
+            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" className={`transition-transform ${open ? "rotate-180" : ""}`}>
+              <path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+          <div className={`mt-3 lg:mt-0 ${open ? "block" : "hidden"} lg:block`}>
+            {filters}
             {active > 0 && (
-              <button type="button" onClick={reset} className="text-[13px] font-semibold text-lemon-ink underline underline-offset-4">
+              <button type="button" onClick={reset} className="mt-3 text-[13px] font-semibold underline underline-offset-4">
                 필터 모두 지우기
               </button>
             )}
@@ -271,16 +335,35 @@ export default function ProductsPage() {
               <b className="text-ink">{list.length}</b>개{pages > 1 && ` 중 ${(page - 1) * PER_PAGE + 1}~${Math.min(page * PER_PAGE, list.length)}`}
             </p>
             <label className="flex items-center gap-2 text-[14px]">
-              <span className="sr-only">정렬</span>
-              <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="h-10 rounded-xl border border-line px-3">
-                {sorts.map((s) => <option key={s.v} value={s.v}>{s.label}</option>)}
+              <span className="text-steel">정렬</span>
+              <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="h-10 rounded-xl border border-line bg-white px-3 font-semibold">
+                <optgroup label="기본">
+                  {sorts.map((x) => <option key={x.v} value={x.v}>{x.label}</option>)}
+                </optgroup>
+                <optgroup label="피부 타입 추천순">
+                  {SKIN_KEYS.map((k) => <option key={k} value={`skin-${k}`}>{SKIN_LABEL[k]} 피부 추천순</option>)}
+                </optgroup>
               </select>
             </label>
           </div>
+
+          {applied.length > 0 && (
+            <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="적용한 필터">
+              {applied.map((a) => (
+                <li key={a.key}>
+                  <button type="button" onClick={a.off} className="flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-[12.5px] font-semibold text-white" aria-label={`${a.label} 필터 해제`}>
+                    {a.label}
+                    <span aria-hidden="true" className="text-white/60">✕</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+
           {list.length === 0 ? (
             <div className="mt-4 rounded-2xl border border-dashed border-line px-6 py-14 text-center text-[15px] text-steel">
-              조건에 맞는 제품이 없어요. 필터를 몇 개 빼 보세요.{" "}
-              <button type="button" onClick={reset} className="font-semibold text-lemon-ink underline underline-offset-4">모두 지우기</button>
+              조건에 맞는 제품이 없습니다. 필터를 몇 개 빼 보십시오.{" "}
+              <button type="button" onClick={reset} className="font-semibold text-ink underline underline-offset-4">모두 지우기</button>
             </div>
           ) : (
             <>
@@ -296,7 +379,7 @@ export default function ProductsPage() {
                         <span className="absolute left-2.5 top-2.5 flex flex-wrap gap-1 text-[11px] font-semibold">
                           <span className="rounded-md bg-white px-1.5 py-0.5 text-ink ring-1 ring-line">{categoryLabel[p.category]}</span>
                           {p.forMen && <span className="rounded-md bg-ink px-1.5 py-0.5 text-white">남성용</span>}
-                          {!!p.functional && !/해당\s*없음|해당사항\s*없음|없음/.test(p.functional) && <span className="rounded-md bg-lemon px-1.5 py-0.5 text-ink">기능성</span>}
+                          {isFunctional(p) && <span className="rounded-md bg-lemon px-1.5 py-0.5 text-ink">기능성</span>}
                         </span>
                       </span>
                       <span className="flex flex-1 flex-col p-3.5 sm:p-4">
@@ -304,19 +387,21 @@ export default function ProductsPage() {
                         <span className="mt-0.5 line-clamp-2 min-h-[2.6em] text-[14.5px] font-semibold leading-[1.3]">{p.name}</span>
                         <FitLine p={p} className="mt-2 self-start" />
                         {p.concerns.length > 0 && (
-                          <span className="mt-2.5 block text-[12px] text-steel">
-                            <span className="font-semibold text-ink">효과</span> {p.concerns.slice(0, 3).map((c) => concernLabel[c]).join(" · ")}
+                          <span className="mt-2.5 flex flex-wrap gap-1">
+                            {p.concerns.slice(0, 3).map((c) => (
+                              <span key={c} className={`rounded px-1.5 py-0.5 text-[11.5px] font-semibold ${HUE[CONCERN_HUE[c]].chip}`}>{concernLabel[c]}</span>
+                            ))}
                           </span>
                         )}
                         {g.ings.length > 0 && (
-                          <span className="mt-1 block text-[12px] text-steel">
+                          <span className="mt-2 block text-[12px] text-steel">
                             <span className="font-semibold text-ink">핵심 성분</span> {g.ings.join(" · ")}
                           </span>
                         )}
                         <span className="mt-2 flex flex-wrap gap-1 text-[11.5px] font-medium">
                           <span className="rounded bg-fog px-1.5 py-0.5 text-steel">{textureLabel[p.texture]}</span>
                           {g.flags.map((f) => (
-                            <span key={f.t} className={`rounded px-1.5 py-0.5 ${f.tone === "good" ? "bg-lemon-wash text-lemon-ink" : f.tone === "warn" ? "bg-amber-wash text-amber" : "bg-fog text-steel"}`}>{f.t}</span>
+                            <span key={f.t} className={`rounded px-1.5 py-0.5 ${f.tone === "good" ? "bg-tag-green-bg text-tag-green-fg" : f.tone === "warn" ? "bg-amber-wash text-amber" : "bg-fog text-steel"}`}>{f.t}</span>
                           ))}
                         </span>
                         <span className="mt-auto flex items-baseline justify-between gap-2 pt-3">

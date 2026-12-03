@@ -7,8 +7,8 @@ export const dynamic = "force-dynamic";
 
 export async function POST(req: Request) {
   let s: unknown;
-  try { s = await req.json(); } catch { return NextResponse.json({ error: "잘못된 요청이에요." }, { status: 400 }); }
-  if (!valid(s)) return NextResponse.json({ error: "루틴 정보가 없어요." }, { status: 400 });
+  try { s = await req.json(); } catch { return NextResponse.json({ error: "잘못된 요청입니다." }, { status: 400 }); }
+  if (!valid(s)) return NextResponse.json({ error: "루틴 정보가 없습니다." }, { status: 400 });
   s.declined = Array.isArray(s.declined) ? s.declined.slice(0, 50) : [];
   s.logs = Array.isArray(s.logs) ? s.logs.slice(-5) : [];
   s.reviews = s.reviews && typeof s.reviews === "object" ? s.reviews : {};

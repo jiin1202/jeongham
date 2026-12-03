@@ -1,4 +1,5 @@
 import raw from "@/data/products.json";
+import { CONCERN_HUE, STATE_HUE, type Hue } from "./tone";
 import { GROUPS, analyze, splitIngredients, type Hit, type IngGroup } from "@/data/ingredients";
 
 export type Category = "cleanser" | "toner" | "serum" | "moisturizer" | "allinone" | "sun" | "pad" | "sheet" | "pack" | "patch";
@@ -262,6 +263,12 @@ export function fitLine(p: Product): string {
   return `${CONNECT[s]} ${PHRASE[c]} 피부`;
 }
 
+/** 한 줄 특성의 색: 대표 고민이 있으면 그 고민 색, 없으면 피부 상태 색(번들거림 파랑, 건조 주황, 예민 분홍, 그 외 회색) */
+export function fitHue(p: Product): Hue {
+  const c = p.category === "sun" ? undefined : primaryConcern(p);
+  return c ? CONCERN_HUE[c] : STATE_HUE[skinState(p)];
+}
+
 export type Advice = { good: string[]; careful: string[]; howto: string[] };
 
 /** 상세 페이지 '이런 분께 추천 / 이런 분은 주의 / 사용법' */
@@ -277,31 +284,31 @@ export function advice(p: Product): Advice {
   if (p.forSensitive) good.push("제조사가 민감 피부용으로 표기");
   else if (p.fragranceFree && p.irritation === 0) good.push("향료·정유가 없어 향에 예민해도 무난");
 
-  if (p.activeStrong.some((x) => x === "aha" || x === "bha") && p.category !== "cleanser") careful.push("각질 케어 성분이 앞쪽에 있어요. 처음 쓰거나 예민하면 이틀에 한 번 저녁부터");
-  if (p.activeStrong.includes("retinoid")) careful.push("레티노이드가 있어요. 저녁에만, 각질 케어 제품과 같은 날 겹치지 않게");
-  if (p.groups.has("fragrance") || p.groups.has("essentialoil")) careful.push("향료·정유가 있어 향에 예민하면 피하는 게 좋아요");
-  if (p.hits.some((h) => h.group === "alcohol" && h.pos < 6)) careful.push("에탄올이 앞쪽에 있어 건조·예민 피부는 따가울 수 있어요");
-  if (p.texture === "rich" && p.category !== "cleanser") careful.push("제형이 무거운 편이라 지성은 답답할 수 있어요");
-  if (p.groups.has("clay") && p.hits.some((h) => h.group === "clay" && h.pos < 10)) careful.push("클레이가 앞쪽에 있어 건성은 당길 수 있어요");
-  if (p.category === "sun" && p.sunFilter === "chemical") careful.push("유기자차라 눈가에 닿으면 시릴 수 있어요");
-  if (p.category === "sun" && p.sunFilter === "mineral") careful.push("무기자차라 백탁이 생길 수 있어요");
+  if (p.activeStrong.some((x) => x === "aha" || x === "bha") && p.category !== "cleanser") careful.push("각질 케어 성분이 앞쪽에 있습니다. 처음 쓰거나 예민하면 이틀에 한 번 저녁부터");
+  if (p.activeStrong.includes("retinoid")) careful.push("레티노이드가 있습니다. 저녁에만, 각질 케어 제품과 같은 날 겹치지 않게");
+  if (p.groups.has("fragrance") || p.groups.has("essentialoil")) careful.push("향료·정유가 있어 향에 예민하면 피하는 게 좋습니다");
+  if (p.hits.some((h) => h.group === "alcohol" && h.pos < 6)) careful.push("에탄올이 앞쪽에 있어 건조·예민 피부는 따가울 수 있습니다");
+  if (p.texture === "rich" && p.category !== "cleanser") careful.push("제형이 무거운 편이라 지성은 답답할 수 있습니다");
+  if (p.groups.has("clay") && p.hits.some((h) => h.group === "clay" && h.pos < 10)) careful.push("클레이가 앞쪽에 있어 건성은 당길 수 있습니다");
+  if (p.category === "sun" && p.sunFilter === "chemical") careful.push("유기자차라 눈가에 닿으면 시릴 수 있습니다");
+  if (p.category === "sun" && p.sunFilter === "mineral") careful.push("무기자차라 백탁이 생길 수 있습니다");
 
   const use: Record<Category, string> = {
-    cleanser: "아침·저녁 하루 두 번, 미지근한 물로 손끝으로 문질러 씻어요",
-    toner: "세안 직후 손바닥에 덜어 두드려 흡수시켜요",
-    serum: "토너 다음, 보습제 전에 얇게 펴 발라요",
-    moisturizer: "세럼 다음 마지막 단계에, 아침엔 선크림 전에 발라요",
-    allinone: "세안 후 이것 하나로 끝. 아침엔 선크림을 위에 덧발라요",
-    sun: "아침 스킨케어 마지막에, 얼굴엔 손가락 두 마디 길이만큼 넉넉히. 밖에 오래 있으면 2시간마다 덧발라요",
-    pad: "세안 후 토너 대신 결을 따라 가볍게 닦아내요",
-    sheet: "세안·토너 후 붙이고, 제품에 적힌 시간이 지나면 떼어 남은 에센스를 두드려 흡수시켜요",
-    pack: /슬리핑/.test(p.fullName) ? "저녁 스킨케어 마지막에 얇게 바르고 자요" : "세안 후 얇게 펴 바르고, 제품에 적힌 시간이 지나면 미지근한 물로 씻어내요",
-    patch: /코팩|코 팩|블랙헤드/.test(p.fullName) ? "세안 후 코에 물기를 살짝 남기고 붙였다가 마르면 떼요. 자주 쓰면 자극이 될 수 있어요" : "세안 후 물기를 말린 트러블 부위에 붙이고, 짜지 말고 그대로 두세요",
+    cleanser: "아침·저녁 하루 두 번, 미지근한 물로 손끝으로 문질러 씻습니다",
+    toner: "세안 직후 손바닥에 덜어 두드려 흡수시켭니다",
+    serum: "토너 다음, 보습제 전에 얇게 펴 바릅니다",
+    moisturizer: "세럼 다음 마지막 단계에, 아침엔 선크림 전에 바릅니다",
+    allinone: "세안 후 이것 하나로 끝. 아침엔 선크림을 위에 덧바릅니다",
+    sun: "아침 스킨케어 마지막에, 얼굴엔 손가락 두 마디 길이만큼 넉넉히. 밖에 오래 있으면 2시간마다 덧바릅니다",
+    pad: "세안 후 토너 대신 결을 따라 가볍게 닦아냅니다",
+    sheet: "세안·토너 후 붙이고, 제품에 적힌 시간이 지나면 떼어 남은 에센스를 두드려 흡수시켭니다",
+    pack: /슬리핑/.test(p.fullName) ? "저녁 스킨케어 마지막에 얇게 바르고 잡니다" : "세안 후 얇게 펴 바르고, 제품에 적힌 시간이 지나면 미지근한 물로 씻어냅니다",
+    patch: /코팩|코 팩|블랙헤드/.test(p.fullName) ? "세안 후 코에 물기를 살짝 남기고 붙였다가 마르면 뗍니다. 자주 쓰면 자극이 될 수 있습니다" : "세안 후 물기를 말린 트러블 부위에 붙이고, 짜지 말고 그대로 두십시오",
   };
   if (p.usage) howto.push(p.usage);
   else howto.push(use[p.category]);
-  if (p.category === "pad" && p.activeStrong.length) howto.push("각질 케어 패드는 매일보다 주 2~3회부터 시작하세요");
-  if (p.activeStrong.includes("retinoid")) howto.push("얼굴 전체에 완두콩 한 알 크기면 충분해요");
-  if (p.category !== "sun" && !SPECIAL.includes(p.category) && (cs.includes("trouble") || cs.includes("tone"))) howto.push("효과는 최소 4주는 써보고 판단하세요");
+  if (p.category === "pad" && p.activeStrong.length) howto.push("각질 케어 패드는 매일보다 주 2~3회부터 시작하십시오");
+  if (p.activeStrong.includes("retinoid")) howto.push("얼굴 전체에 완두콩 한 알 크기면 충분합니다");
+  if (p.category !== "sun" && !SPECIAL.includes(p.category) && (cs.includes("trouble") || cs.includes("tone"))) howto.push("효과는 최소 4주는 써보고 판단하십시오");
   return { good, careful, howto };
 }

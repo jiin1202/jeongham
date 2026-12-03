@@ -19,8 +19,8 @@ export default function LoginPage() {
   if (!cloudEnabled) {
     return (
       <div className="page max-w-[520px] py-20">
-        <h1 className="text-[30px] font-extrabold tracking-[-0.035em]">로그인 준비 중이에요</h1>
-        <p className="mt-3 leading-7 text-steel">지금은 로그인 없이 쓸 수 있어요. 진단 결과와 체크 기록은 이 브라우저에 저장돼요.</p>
+        <h1 className="h1">로그인, 준비 중입니다</h1>
+        <p className="mt-3 leading-7 text-steel">지금은 로그인 없이 쓸 수 있습니다. 진단 결과와 체크 기록은 이 브라우저에 저장됩니다.</p>
         <Link href="/check/" className="btn-primary mt-8">1분 진단 시작</Link>
       </div>
     );
@@ -31,21 +31,21 @@ export default function LoginPage() {
   if (user) {
     return (
       <div className="page max-w-[520px] py-20">
-        <h1 className="text-[30px] font-extrabold tracking-[-0.035em]">로그인되어 있어요</h1>
+        <h1 className="h1">로그인, 되어 있습니다</h1>
         <p className="mt-3 text-steel">{user.email}</p>
-        <p className="mt-4 text-[15px] leading-7 text-steel">루틴, 체크, 피부 기록, 만족도가 계정에 저장돼서 다른 기기에서도 이어서 볼 수 있어요.</p>
+        <p className="mt-4 text-[15px] leading-7 text-steel">루틴, 체크, 피부 기록, 만족도가 계정에 저장돼서 다른 기기에서도 이어서 볼 수 있습니다.</p>
         <form
           className="mt-8 rounded-2xl border border-line p-5"
           onSubmit={async (e) => {
             e.preventDefault();
-            if (pw.length < 8) return setMsg({ ok: false, t: "비밀번호는 8자 이상으로 정해 주세요." });
+            if (pw.length < 8) return setMsg({ ok: false, t: "비밀번호는 8자 이상으로 정해 주십시오." });
             const err = await setPassword(pw);
             setPw("");
-            setMsg(err ? { ok: false, t: err } : { ok: true, t: "비밀번호를 정했어요. 이제 다른 브라우저에서도 이메일과 비밀번호로 바로 로그인할 수 있어요." });
+            setMsg(err ? { ok: false, t: err } : { ok: true, t: "비밀번호를 정했습니다. 이제 다른 브라우저에서도 이메일과 비밀번호로 바로 로그인할 수 있습니다." });
           }}
         >
           <label htmlFor="npw" className="text-[14px] font-semibold">비밀번호 정하기 (선택)</label>
-          <p className="mt-1 text-[13px] text-steel">메일 링크가 다른 브라우저에서 열려 불편했다면, 비밀번호를 정해 두세요.</p>
+          <p className="mt-1 text-[13px] text-steel">메일 링크가 다른 브라우저에서 열려 불편했다면, 비밀번호를 정해 두십시오.</p>
           <input id="npw" type="password" autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} placeholder="8자 이상" className="mt-2 h-11 w-full rounded-xl border border-line px-4 text-[15px] outline-none focus:border-lemon-deep" />
           <button type="submit" className="btn mt-2 h-10 px-4 text-[14px]">비밀번호 저장</button>
           {msg && <p role="status" className={`mt-2 text-[13px] ${msg.ok ? "text-lemon-ink" : "text-rose"}`}>{msg.t}</p>}
@@ -60,16 +60,16 @@ export default function LoginPage() {
 
   const sendEmail = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setMsg({ ok: false, t: "이메일 주소 형식을 확인해 주세요." });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setMsg({ ok: false, t: "이메일 주소 형식을 확인해 주십시오." });
     setBusy(true);
     const err = await signInEmail(email);
     setBusy(false);
     if (!err) setSent(true);
-    setMsg(err ? { ok: false, t: err } : { ok: true, t: `${email}로 로그인 링크를 보냈어요. 링크는 메일을 연 브라우저에서 로그인돼요. 지금 이 브라우저에서 쓰려면 링크를 복사해 이 브라우저 주소창에 붙여 넣으세요.` });
+    setMsg(err ? { ok: false, t: err } : { ok: true, t: `${email}로 로그인 링크를 보냈습니다. 링크는 메일을 연 브라우저에서 로그인됩니다. 지금 이 브라우저에서 쓰려면 링크를 복사해 이 브라우저 주소창에 붙여 넣으십시오.` });
   };
   const loginPw = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !pw) return setMsg({ ok: false, t: "이메일과 비밀번호를 넣어 주세요." });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !pw) return setMsg({ ok: false, t: "이메일과 비밀번호를 넣어 주십시오." });
     setBusy(true);
     const err = await signInPassword(email, pw);
     setBusy(false);
@@ -78,8 +78,8 @@ export default function LoginPage() {
 
   return (
     <div className="page max-w-[440px] py-16 sm:py-20">
-      <h1 className="text-[30px] font-extrabold tracking-[-0.035em]">로그인</h1>
-      <p className="mt-3 text-[15px] leading-7 text-steel">로그인하면 폰과 PC에서 같은 루틴을 보고, 아침·저녁 알림을 받을 수 있어요. 이 브라우저에 있던 기록은 계정으로 옮겨져요.</p>
+      <h1 className="h1">로그인</h1>
+      <p className="mt-3 text-[15px] leading-7 text-steel">로그인하면 폰과 PC에서 같은 루틴을 보고, 아침·저녁 알림을 받을 수 있습니다. 이 브라우저에 있던 기록은 계정으로 옮겨집니다.</p>
 
       {GOOGLE && (<>
       <button
@@ -117,7 +117,7 @@ export default function LoginPage() {
           <label htmlFor="pw" className="text-[14px] font-semibold">비밀번호</label>
           <input id="pw" type="password" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} className="mt-2 h-12 w-full rounded-xl border border-line px-4 text-[16px] outline-none focus:border-lemon-deep" />
           <button type="submit" disabled={busy} className="btn-primary mt-3 h-12 w-full disabled:opacity-50">{busy ? "확인하는 중…" : "비밀번호로 로그인"}</button>
-          <p className="mt-2 text-[12.5px] text-mist">비밀번호는 메일 링크로 한 번 로그인한 뒤 이 페이지에서 정할 수 있어요.</p>
+          <p className="mt-2 text-[12.5px] text-mist">비밀번호는 메일 링크로 한 번 로그인한 뒤 이 페이지에서 정할 수 있습니다.</p>
         </form>
       )}
       {msg && (
@@ -126,7 +126,7 @@ export default function LoginPage() {
         </p>
       )}
       <p className="mt-8 text-[12.5px] leading-5 text-mist">
-        계속하면 <Link href="/privacy/" className="underline underline-offset-2">개인정보 처리방침</Link>에 동의하는 것으로 봐요. 피부 사진은 본인만 볼 수 있게 저장돼요.
+        계속하면 <Link href="/privacy/" className="underline underline-offset-2">개인정보 처리방침</Link>에 동의하는 것으로 봅니다. 피부 사진은 본인만 볼 수 있게 저장됩니다.
       </p>
     </div>
   );

@@ -66,15 +66,15 @@ export async function GET(req: Request) {
 // 운영자 시험 실행(/admin 버튼): 로그인한 운영자 본인에게만, 이미 보낸 이유도 다시 판단(force)
 export async function POST(req: Request) {
   const e = env();
-  if (!e) return NextResponse.json({ error: "알림 키나 DB 설정이 아직 없어요." }, { status: 500 });
+  if (!e) return NextResponse.json({ error: "알림 키나 DB 설정이 아직 없습니다." }, { status: 500 });
   const token = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
-  if (!token) return NextResponse.json({ error: "로그인 정보가 요청에 없어요. 새로고침 후 다시 눌러 주세요." }, { status: 401 });
+  if (!token) return NextResponse.json({ error: "로그인 정보가 요청에 없습니다. 새로고침 후 다시 눌러 주십시오." }, { status: 401 });
   const db = createClient(e.url, e.key, { auth: { persistSession: false } });
   const { data: u, error: authErr } = await db.auth.getUser(token);
   const email = u.user?.email;
-  if (!u.user || !email) return NextResponse.json({ error: `서버에서 로그인 확인에 실패했어요. (${authErr?.message ?? "사용자 없음"})` }, { status: 401 });
+  if (!u.user || !email) return NextResponse.json({ error: `서버에서 로그인 확인에 실패했습니다. (${authErr?.message ?? "사용자 없음"})` }, { status: 401 });
   const { data: adm } = await db.from("admins").select("email").eq("email", email).maybeSingle();
-  if (!adm) return NextResponse.json({ error: "운영자 계정만 시험 실행할 수 있어요." }, { status: 403 });
+  if (!adm) return NextResponse.json({ error: "운영자 계정만 시험 실행할 수 있습니다." }, { status: 403 });
   let body: { dry?: boolean } = {};
   try { body = await req.json(); } catch { /* 기본값 */ }
   return NextResponse.json(await runAuto(e, { dry: body.dry !== false, only: u.user.id, force: true }));
@@ -94,7 +94,7 @@ async function runAuto(e: NonNullable<ReturnType<typeof env>>, opts: Opts) {
   const byUser = new Map<string, Sub[]>();
   for (const s of (subs ?? []) as Sub[]) byUser.set(s.user_id, [...(byUser.get(s.user_id) ?? []), s]);
   const uids = opts.only ? (byUser.has(opts.only) ? [opts.only] : []) : Array.from(byUser.keys()).slice(0, MAX_USERS);
-  if (!uids.length) return { today, users: 0, dry, note: opts.only ? "이 계정은 알림이 꺼져 있어요. /me에서 알림을 먼저 켜 주세요." : "알림 구독자가 없어요." };
+  if (!uids.length) return { today, users: 0, dry, note: opts.only ? "이 계정은 알림이 꺼져 있습니다. /me에서 알림을 먼저 켜 주십시오." : "알림 구독자가 없습니다." };
 
   const [{ data: routines }, { data: past }] = await Promise.all([
     db.from("routines").select("user_id,answers,ids,start,goal").in("user_id", uids),
@@ -119,7 +119,7 @@ async function runAuto(e: NonNullable<ReturnType<typeof env>>, opts: Opts) {
     const snap = await snapshotOf(db, r, today);
     const sig = computeSignals(snap);
     const fresh = pickNew(pushTriggers(snap, sig), opts.force ? new Set() : sentKeys.get(r.user_id) ?? new Set());
-    if (!fresh.length) { report.skipped++; if (opts.only) report.samples.push({ triggers: [], message: "연락할 이유가 없어서 GPT를 부르지 않았어요." }); continue; } // 연락할 이유 없음 → GPT 호출 안 함
+    if (!fresh.length) { report.skipped++; if (opts.only) report.samples.push({ triggers: [], message: "연락할 이유가 없어서 GPT를 부르지 않았습니다." }); continue; } // 연락할 이유 없음 → GPT 호출 안 함
 
     const result = await decide(snap);
     report.judged++;

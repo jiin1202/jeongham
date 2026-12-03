@@ -43,17 +43,17 @@ export async function POST(req: Request) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = (process.env.SUPABASE_SERVICE_ROLE_KEY ?? "").trim();
   const oai = (process.env.OPENAI_API_KEY ?? "").trim();
-  if (!url || !key || !oai) return NextResponse.json({ error: "서버 설정이 비어 있어요." }, { status: 503 });
+  if (!url || !key || !oai) return NextResponse.json({ error: "서버 설정이 비어 있습니다." }, { status: 503 });
   const db = createClient(url, key, { auth: { persistSession: false } });
   const token = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
   const { data: u } = await db.auth.getUser(token);
-  if (!u.user?.email) return NextResponse.json({ error: "로그인이 필요해요." }, { status: 401 });
+  if (!u.user?.email) return NextResponse.json({ error: "로그인이 필요합니다." }, { status: 401 });
   const { data: adm } = await db.from("admins").select("email").eq("email", u.user.email).maybeSingle();
-  if (!adm) return NextResponse.json({ error: "운영자만 쓸 수 있어요." }, { status: 403 });
+  if (!adm) return NextResponse.json({ error: "운영자만 쓸 수 있습니다." }, { status: 403 });
 
   const body = await req.json().catch(() => ({}));
   const list = ((Array.isArray(body.ids) ? body.ids : []) as unknown[]).slice(0, 20).map(String).map(facts).filter((x): x is NonNullable<ReturnType<typeof facts>> => !!x);
-  if (!list.length) return NextResponse.json({ error: "제품이 없어요." }, { status: 400 });
+  if (!list.length) return NextResponse.json({ error: "제품이 없습니다." }, { status: 400 });
 
   const r = await fetch(`${(process.env.OPENAI_BASE_URL || "https://api.openai.com/v1").replace(/\/$/, "")}/chat/completions`, {
     method: "POST",

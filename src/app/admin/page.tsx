@@ -34,7 +34,7 @@ function Dist({ title, data, label }: { title: string; data: Record<string, numb
     <div className="rounded-2xl border border-line p-5">
       <h3 className="text-[15px] font-bold">{title}</h3>
       {rows.length === 0 ? (
-        <p className="mt-3 text-[13px] text-mist">아직 데이터가 없어요.</p>
+        <p className="mt-3 text-[13px] text-mist">아직 데이터가 없습니다.</p>
       ) : (
         <ul className="mt-4 space-y-2.5">
           {rows.map(([k, v]) => (
@@ -84,7 +84,7 @@ function SummaryMaker() {
   return (
     <section className="mt-12" aria-labelledby="sum-h">
       <h2 id="sum-h" className="text-[20px] font-extrabold tracking-[-0.03em]">제품 한 줄 요약</h2>
-      <p className="mt-1 text-[13px] text-steel">성분 분석 데이터만 근거로 GPT가 쓰고, 치료·미백·최상급 같은 표현이 들어가면 버려요.</p>
+      <p className="mt-1 text-[13px] text-steel">성분 분석 데이터만 근거로 GPT가 쓰고, 치료·미백·최상급 같은 표현이 들어가면 버립니다.</p>
       <div className="mt-3 flex flex-wrap gap-2">
         <button type="button" onClick={() => run(true)} className="btn-primary h-10 px-4 text-[14px]">빠진 것만 만들기</button>
         <button type="button" onClick={() => run(false)} className="btn h-10 px-4 text-[14px]">전부 다시 만들기</button>
@@ -122,7 +122,7 @@ function ImageMaker() {
   return (
     <section className="mt-12" aria-labelledby="img-h">
       <h2 id="img-h" className="text-[20px] font-extrabold tracking-[-0.03em]">사이트 이미지 만들기</h2>
-      <p className="mt-1 text-[13px] text-steel">OpenAI 이미지 모델로 만들고 사이트에 바로 반영돼요. 실존 브랜드·로고·글자, 효과를 보여주는 비포·애프터는 만들지 않아요. 사이트에는 “AI로 만든 이미지”로 표시돼요.</p>
+      <p className="mt-1 text-[13px] text-steel">OpenAI 이미지 모델로 만들고 사이트에 바로 반영됩니다. 실존 브랜드·로고·글자, 효과를 보여주는 비포·애프터는 만들지 않습니다. 사이트에는 “AI로 만든 이미지”로 표시됩니다.</p>
       <label className="mt-3 flex items-center gap-2 text-[13.5px]">
         품질
         <select value={quality} onChange={(e) => setQuality(e.target.value)} className="rounded-lg border border-line px-2 py-1">
@@ -159,7 +159,7 @@ function CounselStats() {
   useEffect(() => {
     supabase?.rpc("counsel_stats_summary").then(({ data, error }) => (error ? setErr(true) : setC(data as CS)));
   }, []);
-  if (err) return <p className="mt-10 text-[13px] text-steel">고민 상담 통계를 불러오지 못했어요.</p>;
+  if (err) return <p className="mt-10 text-[13px] text-steel">고민 상담 통계를 불러오지 못했습니다.</p>;
   if (!c) return null;
   const pct = (x: number | null) => (x == null ? "-" : `${Math.round(x * 100)}%`);
   // gpt-5.4-mini 단가: 입력 $0.75, 출력 $4.50 / 100만 토큰
@@ -178,7 +178,7 @@ function CounselStats() {
   return (
     <section className="mt-12" aria-labelledby="cs-h">
       <h2 id="cs-h" className="text-[20px] font-extrabold tracking-[-0.03em]">고민 상담</h2>
-      <p className="mt-1 text-[13px] text-steel">대화 내용과 사용자 정보는 저장하지 않고, 숫자와 고민 분류만 익명으로 모아요.</p>
+      <p className="mt-1 text-[13px] text-steel">대화 내용과 사용자 정보는 저장하지 않고, 숫자와 고민 분류만 익명으로 모읍니다.</p>
       <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {rows.map(([k, v]) => (
           <div key={k} className="rounded-2xl border border-line p-4">
@@ -202,17 +202,17 @@ function AutoRunTest() {
     try {
       const { data } = await supabase.auth.getSession();
       const token = data.session?.access_token;
-      if (!token) { setOut("이 브라우저에 로그인 세션이 없어요. 로그아웃 후 다시 로그인해 주세요."); return; }
+      if (!token) { setOut("이 브라우저에 로그인 세션이 없습니다. 로그아웃 후 다시 로그인해 주십시오."); return; }
       const r = await fetch("/api/cron/coach/", { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${token}` }, body: JSON.stringify({ dry }) });
       const j = await r.json();
-      if (!r.ok) { setOut(j.error ?? "실행하지 못했어요."); return; }
+      if (!r.ok) { setOut(j.error ?? "실행하지 못했습니다."); return; }
       if (j.note) { setOut(j.note); return; }
       const sm = (j.samples ?? [])[0] as { triggers?: string[]; message?: string; actions?: string[] } | undefined;
-      if (!sm) { setOut("판단할 루틴이 없어요. 루틴을 저장했는지 확인해 주세요."); return; }
+      if (!sm) { setOut("판단할 루틴이 없습니다. 루틴을 저장했는지 확인해 주십시오."); return; }
       const why = sm.triggers?.length ? `연락할 이유: ${sm.triggers.join(", ")}` : "연락할 이유 없음";
-      setOut(`${why}\n알림 문구: ${sm.message ?? "-"}${dry ? "\n(판단만 했어요. 알림은 보내지 않았어요.)" : j.pushed ? "\n알림을 보냈어요. 휴대폰이나 브라우저 알림을 확인해 주세요." : "\n알림을 보내지 못했어요. 알림이 켜져 있는지 확인해 주세요."}`);
+      setOut(`${why}\n알림 문구: ${sm.message ?? "-"}${dry ? "\n(판단만 했습니다. 알림은 보내지 않았습니다.)" : j.pushed ? "\n알림을 보냈습니다. 휴대폰이나 브라우저 알림을 확인해 주십시오." : "\n알림을 보내지 못했습니다. 알림이 켜져 있는지 확인해 주십시오."}`);
     } catch {
-      setOut("네트워크 오류로 실행하지 못했어요.");
+      setOut("네트워크 오류로 실행하지 못했습니다.");
     } finally {
       setBusy("");
     }
@@ -220,7 +220,7 @@ function AutoRunTest() {
   return (
     <section className="mt-10 rounded-2xl border border-line p-5">
       <h2 className="text-[17px] font-bold tracking-[-0.02em]">코치 자율 실행 시험</h2>
-      <p className="mt-1 text-[13.5px] text-steel">매일 저녁 8시에 도는 것과 같은 판단을 지금 내 계정에만 돌려봐요. 이미 보낸 이유도 다시 판단해요.</p>
+      <p className="mt-1 text-[13.5px] text-steel">매일 저녁 8시에 도는 것과 같은 판단을 지금 내 계정에만 돌려봅니다. 이미 보낸 이유도 다시 판단합니다.</p>
       <div className="mt-4 flex flex-wrap gap-2">
         <button type="button" disabled={!!busy} onClick={() => run(true)} className="rounded-full border border-line px-4 py-2 text-[14px] font-semibold disabled:opacity-50">{busy === "dry" ? "판단하는 중…" : "판단만 해보기"}</button>
         <button type="button" disabled={!!busy} onClick={() => run(false)} className="rounded-full bg-ink px-4 py-2 text-[14px] font-semibold text-white disabled:opacity-50">{busy === "send" ? "보내는 중…" : "나에게 알림 보내기"}</button>
@@ -271,7 +271,7 @@ export default function AdminPage() {
     if (local) return setS(localStats());
     if (!ready || !user || !supabase) return;
     supabase.rpc("admin_stats").then(({ data, error }) => {
-      if (error) setErr("운영자 계정만 볼 수 있어요. Supabase의 admins 표에 이 계정 이메일을 추가해 주세요.");
+      if (error) setErr("운영자 계정만 볼 수 있습니다. Supabase의 admins 표에 이 계정 이메일을 추가해 주십시오.");
       else setS(data as Stats);
     });
   }, [ready, user, local]);
@@ -280,7 +280,7 @@ export default function AdminPage() {
     return (
       <div className="page max-w-[520px] py-20">
         <h1 className="text-[28px] font-extrabold tracking-[-0.035em]">운영자 대시보드</h1>
-        <p className="mt-3 text-steel">운영자 계정으로 로그인해 주세요.</p>
+        <p className="mt-3 text-steel">운영자 계정으로 로그인해 주십시오.</p>
         <Link href="/login/" className="btn-primary mt-6">로그인</Link>
       </div>
     );
@@ -306,7 +306,7 @@ export default function AdminPage() {
     <div className="page pb-10 pt-10 sm:pt-14">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h1 className="text-[30px] font-extrabold tracking-[-0.035em]">운영자 대시보드</h1>
-        {local && <span className="rounded-full bg-amber-wash px-3 py-1 text-[13px] font-semibold text-amber">로컬 모드: 이 브라우저 기록만 보여요</span>}
+        {local && <span className="rounded-full bg-amber-wash px-3 py-1 text-[13px] font-semibold text-amber">로컬 모드: 이 브라우저 기록만 보입니다</span>}
       </div>
 
       <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -344,7 +344,7 @@ export default function AdminPage() {
             );
           })}
         </ol>
-        <p className="mt-3 text-[12.5px] text-mist">이벤트 횟수 기준이에요. 체크·구매 클릭은 한 사람이 여러 번 할 수 있어요.</p>
+        <p className="mt-3 text-[12.5px] text-mist">이벤트 횟수 기준입니다. 체크·구매 클릭은 한 사람이 여러 번 할 수 있습니다.</p>
       </section>
 
       {s.daily.length > 0 && (
@@ -375,7 +375,7 @@ export default function AdminPage() {
           <div key={b.t}>
             <h2 className="text-[16px] font-bold">{b.t}</h2>
             {b.rows.length === 0 ? (
-              <p className="mt-3 text-[13px] text-mist">아직 데이터가 없어요.</p>
+              <p className="mt-3 text-[13px] text-mist">아직 데이터가 없습니다.</p>
             ) : (
               <ol className="mt-3 divide-y divide-line border-y border-line text-[13.5px]">
                 {b.rows.map((r, i) => (

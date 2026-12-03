@@ -40,14 +40,14 @@ export default function MinePage() {
   return (
     <div className="page grid gap-12 pb-10 pt-10 sm:pt-14 lg:grid-cols-[1fr_1fr]">
       <section>
-        <h1 className="text-[34px] font-extrabold tracking-[-0.04em] sm:text-[40px]">지금 쓰는 제품, 맞게 쓰고 있을까요?</h1>
+        <h1 className="h1">쓰는 제품, 맞게 쓰는지 확인합니다</h1>
         <p className="mt-3 text-[15px] leading-7 text-steel">
-          쓰는 제품을 고르면 피부 타입과 맞는지, 같이 쓰면 자극이 겹치는지 알려드려요.
-          {a ? ` 진단 결과(${skinTypeLabel[skinTypeOf(a)]} 피부) 기준으로 봐요.` : ""}
+          쓰는 제품을 고르면 피부 타입과 맞는지, 같이 쓰면 자극이 겹치는지 알려 드립니다.
+          {a ? ` 진단 결과(${skinTypeLabel[skinTypeOf(a)]} 피부) 기준으로 봅니다.` : ""}
         </p>
         {!a && (
           <p className="mt-4 rounded-xl bg-fog px-4 py-3 text-[14px] text-steel">
-            진단을 먼저 하면 내 피부 기준으로 더 정확하게 볼 수 있어요.{" "}
+            진단을 먼저 하면 내 피부 기준으로 더 정확하게 볼 수 있습니다.{" "}
             <Link href="/check" className="font-semibold text-ink underline underline-offset-4">
               진단하기
             </Link>
@@ -81,7 +81,7 @@ export default function MinePage() {
         <ul className="mt-4 max-h-[440px] divide-y divide-line overflow-auto rounded-2xl border border-line">
           {list.length === 0 && (
             <li className="px-5 py-6 text-[14px] text-steel">
-              찾는 제품이 없어요. 지금은 올리브영 인기 제품 {products.length}개만 검사할 수 있어요.
+              찾는 제품이 없습니다. 지금은 올리브영 인기 제품 {products.length}개만 검사할 수 있습니다.
             </li>
           )}
           {list.map((p) => {
@@ -119,7 +119,7 @@ export default function MinePage() {
           <h2 className="text-[20px] font-bold tracking-[-0.02em]">검사 결과 {mine.length > 0 && <span className="text-steel">({mine.length}개)</span>}</h2>
           {mine.length === 0 ? (
             <div className="mt-4 rounded-2xl border border-dashed border-line px-6 py-12 text-center text-[15px] text-steel">
-              왼쪽에서 지금 쓰는 제품을 추가해 보세요.
+              왼쪽에서 지금 쓰는 제품을 추가해 보십시오.
             </div>
           ) : (
             <ul className="mt-4 space-y-3">
@@ -152,7 +152,7 @@ export default function MinePage() {
             </ul>
           )}
           <p className="mt-4 text-[12.5px] leading-5 text-mist">
-            판단은 각 제품의 전성분과 일반적인 사용 가이드를 기준으로 해요. 따갑거나 붉어지면 사용을 멈추고 전문의와 상담하세요.
+            판단은 각 제품의 전성분과 일반적인 사용 가이드를 기준으로 합니다. 따갑거나 붉어지면 사용을 멈추고 전문의와 상담하십시오.
           </p>
         </div>
       </section>

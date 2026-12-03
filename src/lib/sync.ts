@@ -139,8 +139,8 @@ export async function logCoachOutcome(id: number | undefined, outcome: unknown) 
 }
 
 // ── 써본 사람 장단점(익명 태그 + 한 줄) ──
-export const NOTE_PROS = ["촉촉해요", "끈적임 없어요", "순해요", "향이 거의 없어요", "흡수가 빨라요", "가성비 좋아요", "면도 후에도 괜찮아요", "백탁 없어요"] as const;
-export const NOTE_CONS = ["끈적여요", "건조해요", "따가웠어요", "향이 세요", "하얗게 떠요", "트러블이 났어요", "비싸요", "눈이 시려요"] as const;
+export const NOTE_PROS = ["촉촉합니다", "끈적임 없습니다", "순합니다", "향이 거의 없습니다", "흡수가 빠릅니다", "가성비 좋습니다", "면도 후에도 괜찮습니다", "백탁 없습니다"] as const;
+export const NOTE_CONS = ["끈적입니다", "건조합니다", "따가웠습니다", "향이 십시오", "하얗게 뜹니다", "트러블이 났습니다", "비쌉니다", "눈이 시립니다"] as const;
 export type NoteSummary = { n: number; pros: Record<string, number>; cons: Record<string, number>; recent: { comment: string; skin_type: string | null; used: string; d: string }[] };
 export async function fetchNotes(productId: string): Promise<NoteSummary | null> {
   if (!supabase) return null;
@@ -148,7 +148,7 @@ export async function fetchNotes(productId: string): Promise<NoteSummary | null>
   return error ? null : (data as NoteSummary);
 }
 export async function submitNote(productId: string, v: { skin: string | null; used: string; pros: string[]; cons: string[]; comment: string }) {
-  if (!supabase) return "지금은 의견을 남길 수 없어요.";
+  if (!supabase) return "지금은 의견을 남길 수 없습니다.";
   const { error } = await supabase.rpc("submit_note", { p_anon: anonId(), p_product: productId, p_skin: v.skin ?? "", p_used: v.used, p_pros: v.pros, p_cons: v.cons, p_comment: v.comment });
-  return error ? "저장하지 못했어요. 잠시 뒤 다시 시도해 주세요." : null;
+  return error ? "저장하지 못했습니다. 잠시 뒤 다시 시도해 주십시오." : null;
 }

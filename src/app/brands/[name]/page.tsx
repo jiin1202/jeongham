@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductThumb from "@/components/ProductThumb";
+import BrandLogo from "@/components/BrandLogo";
 import FitLine from "@/components/FitLine";
 import { brands, productsOf } from "@/lib/brands";
 import { categoryLabel, concernLabel, type Category } from "@/lib/model";
@@ -16,7 +17,7 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: { params: { name: string } }): Metadata {
   const name = decode(params.name);
-  return { title: `${name} 제품 모아보기 | 정함`, description: `${name} 제품을 종류별로 모아 전성분, 대상 피부, 정가를 정리했어요.` };
+  return { title: `${name} 제품 모아보기 | 정함`, description: `${name} 제품을 종류별로 모아 전성분, 대상 피부, 정가를 정리했습니다.` };
 }
 
 export default function BrandPage({ params }: { params: { name: string } }) {
@@ -28,7 +29,10 @@ export default function BrandPage({ params }: { params: { name: string } }) {
   return (
     <div className="page pb-10 pt-10 sm:pt-14">
       <Link href="/brands/" className="text-[14px] text-steel hover:text-ink">브랜드 전체</Link>
-      <h1 className="mt-2 text-[34px] font-extrabold tracking-[-0.04em] sm:text-[40px]">{name}</h1>
+      <div className="mt-4 flex items-center gap-4">
+        <BrandLogo name={name} size={64} />
+        <h1 className="h1">{name}</h1>
+      </div>
       <p className="mt-3 text-[15px] leading-7 text-steel">
         제품 {list.length}개, 정가 {Math.min(...prices).toLocaleString()}원~{Math.max(...prices).toLocaleString()}원
         {groups.length > 1 ? `. ${groups.map((g) => `${categoryLabel[g.c]} ${g.items.length}`).join(", ")}` : ""}

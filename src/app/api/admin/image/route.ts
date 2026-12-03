@@ -12,22 +12,22 @@ export async function POST(req: Request) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = (process.env.SUPABASE_SERVICE_ROLE_KEY ?? "").trim();
   const oai = (process.env.OPENAI_API_KEY ?? "").trim();
-  if (!url || !key || !oai) return NextResponse.json({ error: "서버 설정(Supabase·OpenAI 키)이 비어 있어요." }, { status: 503 });
+  if (!url || !key || !oai) return NextResponse.json({ error: "서버 설정(Supabase·OpenAI 키)이 비어 있습니다." }, { status: 503 });
   const db = createClient(url, key, { auth: { persistSession: false } });
   const token = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
   const { data: u } = await db.auth.getUser(token);
   const email = u.user?.email;
-  if (!email) return NextResponse.json({ error: "로그인이 필요해요." }, { status: 401 });
+  if (!email) return NextResponse.json({ error: "로그인이 필요합니다." }, { status: 401 });
   const { data: adm } = await db.from("admins").select("email").eq("email", email).maybeSingle();
-  if (!adm) return NextResponse.json({ error: "운영자만 쓸 수 있어요." }, { status: 403 });
+  if (!adm) return NextResponse.json({ error: "운영자만 쓸 수 있습니다." }, { status: 403 });
 
   let body: { name?: string; prompt?: string; size?: string; quality?: string };
-  try { body = await req.json(); } catch { return NextResponse.json({ error: "잘못된 요청이에요." }, { status: 400 }); }
+  try { body = await req.json(); } catch { return NextResponse.json({ error: "잘못된 요청입니다." }, { status: 400 }); }
   const name = String(body.name ?? "").replace(/[^a-z0-9-]/g, "").slice(0, 40);
   const prompt = String(body.prompt ?? "").slice(0, 3000);
   const size = ["1024x1024", "1536x1024", "1024x1536"].includes(String(body.size)) ? String(body.size) : "1536x1024";
   const quality = ["low", "medium", "high"].includes(String(body.quality)) ? String(body.quality) : "medium";
-  if (!name || !prompt) return NextResponse.json({ error: "이름과 설명이 필요해요." }, { status: 400 });
+  if (!name || !prompt) return NextResponse.json({ error: "이름과 설명이 필요합니다." }, { status: 400 });
 
   // 수업용 키가 허용하는 모델을 차례로 시도
   let b64 = "";
@@ -51,7 +51,7 @@ export async function POST(req: Request) {
     errors.push(`${model}: ${r.status} ${String(j.error?.message ?? "").slice(0, 120)}`);
     if (r.status === 400 && /safety|policy|moderation/i.test(String(j.error?.message))) break;
   }
-  if (!b64) return NextResponse.json({ error: "이미지를 만들지 못했어요.", detail: errors }, { status: 502 });
+  if (!b64) return NextResponse.json({ error: "이미지를 만들지 못했습니다.", detail: errors }, { status: 502 });
 
   const path = `gen/${name}.webp`;
   const { error: upErr } = await db.storage.from("media").upload(path, Buffer.from(b64, "base64"), { contentType: "image/webp", upsert: true, cacheControl: "60" });

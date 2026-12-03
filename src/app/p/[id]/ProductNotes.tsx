@@ -36,7 +36,7 @@ export default function ProductNotes({ id }: { id: string }) {
   const top = (r: Record<string, number> = {}) => Object.entries(r).sort((a, b) => b[1] - a[1]);
 
   const send = async () => {
-    if (!pros.length && !cons.length) return setMsg("좋았던 점이나 아쉬운 점을 하나 이상 골라 주세요.");
+    if (!pros.length && !cons.length) return setMsg("좋았던 점이나 아쉬운 점을 하나 이상 골라 주십시오.");
     setBusy(true);
     const a = loadAnswers();
     const err = await submitNote(id, { skin: a ? skinTypeOf(a) : null, used, pros, cons, comment: comment.trim() });
@@ -46,7 +46,7 @@ export default function ProductNotes({ id }: { id: string }) {
     track("note_add", { id, pros: pros.length, cons: cons.length, text: !!comment.trim() });
     setMine(true);
     setOpen(false);
-    setMsg("고마워요. 같은 제품을 고민하는 사람에게 보여요.");
+    setMsg("고맙습니다. 같은 제품을 고민하는 사람에게 보입니다.");
     fetchNotes(id).then(setSum);
   };
 
@@ -56,20 +56,20 @@ export default function ProductNotes({ id }: { id: string }) {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 id="notes-h" className="text-[19px] font-bold tracking-[-0.02em]">써본 사람 장단점</h2>
-          <p className="mt-1 text-[13.5px] text-steel">정함 사용자가 직접 고른 의견이에요. 광고·체험단 글은 받지 않아요.</p>
+          <p className="mt-1 text-[13.5px] text-steel">정함 사용자가 직접 고른 의견입니다. 광고·체험단 글은 받지 않습니다.</p>
         </div>
         {!open && (
-          <button type="button" onClick={() => { setOpen(true); setMsg(null); }} className="btn h-10 px-4 text-[14px]">{mine ? "내 의견 고치기" : "써봤어요, 의견 남기기"}</button>
+          <button type="button" onClick={() => { setOpen(true); setMsg(null); }} className="btn h-10 px-4 text-[14px]">{mine ? "내 의견 고치기" : "써봤습니다, 의견 남기기"}</button>
         )}
       </div>
 
-      {n === 0 && !open && <p className="mt-4 rounded-2xl bg-fog px-5 py-4 text-[14px] text-steel">아직 남긴 사람이 없어요. 써봤다면 첫 의견을 남겨 주세요. 1분이면 돼요.</p>}
+      {n === 0 && !open && <p className="mt-4 rounded-2xl bg-fog px-5 py-4 text-[14px] text-steel">아직 남긴 사람이 없습니다. 써봤다면 첫 의견을 남겨 주십시오. 1분이면 됩니다.</p>}
       {n > 0 && (
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           {[{ t: "좋았던 점", r: sum!.pros, bad: false }, { t: "아쉬운 점", r: sum!.cons, bad: true }].map((g) => (
             <div key={g.t} className="rounded-2xl border border-line p-4">
               <p className={`text-[13.5px] font-bold ${g.bad ? "text-amber" : "text-lemon-ink"}`}>{g.t}</p>
-              {top(g.r).length === 0 ? <p className="mt-2 text-[13px] text-mist">아직 없어요</p> : (
+              {top(g.r).length === 0 ? <p className="mt-2 text-[13px] text-mist">아직 없습니다</p> : (
                 <ul className="mt-2 space-y-1.5">
                   {top(g.r).map(([k, v]) => (
                     <li key={k} className="flex items-center gap-2 text-[14px]">
@@ -98,7 +98,7 @@ export default function ProductNotes({ id }: { id: string }) {
       {open && (
         <div className="mt-4 space-y-5 rounded-2xl border border-line p-5">
           <fieldset>
-            <legend className="text-[14px] font-semibold">얼마나 써봤어요?</legend>
+            <legend className="text-[14px] font-semibold">얼마나 써봤습니까?</legend>
             <div className="mt-2 flex flex-wrap gap-1.5">{USED.map((u) => <button key={u.v} type="button" aria-pressed={used === u.v} onClick={() => setUsed(u.v)} className={chip(used === u.v)}>{u.t}</button>)}</div>
           </fieldset>
           <fieldset>
@@ -111,8 +111,8 @@ export default function ProductNotes({ id }: { id: string }) {
           </fieldset>
           <label className="block">
             <span className="text-[14px] font-semibold">한 줄 의견 <span className="font-normal text-mist">(선택, 100자)</span></span>
-            <input value={comment} onChange={(e) => setComment(e.target.value.slice(0, 100))} placeholder="예: 면도 후에 발라도 안 따가웠어요" className="mt-2 h-11 w-full rounded-xl border border-line px-4 text-[15px] outline-none focus:border-lemon-deep" />
-            <span className="mt-1 block text-[12px] text-mist">링크·연락처가 들어간 글은 저장되지 않아요.</span>
+            <input value={comment} onChange={(e) => setComment(e.target.value.slice(0, 100))} placeholder="예: 면도 후에 발라도 안 따가웠습니다" className="mt-2 h-11 w-full rounded-xl border border-line px-4 text-[15px] outline-none focus:border-lemon-deep" />
+            <span className="mt-1 block text-[12px] text-mist">링크·연락처가 들어간 글은 저장되지 않습니다.</span>
           </label>
           <div className="flex gap-2">
             <button type="button" onClick={send} disabled={busy} className="btn-primary h-11 px-5 text-[14px] disabled:opacity-50">{busy ? "저장 중…" : "의견 남기기"}</button>

@@ -33,7 +33,7 @@ const RULES: Rule[] = [
   {
     id: "active-barrier",
     title: "각질·트러블 성분 + 장벽 보습",
-    why: "살리실산·레티노이드 같은 성분은 피부를 건조하게 할 수 있어요. 세라마이드·판테놀 같은 장벽 보습제를 매일 같이 쓰면 자극을 덜 느끼고 꾸준히 쓰기 쉬워요.",
+    why: "살리실산·레티노이드 같은 성분은 피부를 건조하게 할 수 있습니다. 세라마이드·판테놀 같은 장벽 보습제를 매일 같이 쓰면 자극을 덜 느끼고 꾸준히 쓰기 쉽습니다.",
     source: JDD_CERAMIDE,
     when: (p) => exfoliantOrRetinoid(p) || (p.category === "cleanser" && early(p, ["bha"], 15)),
     partnerCats: ["moisturizer", "allinone"],
@@ -42,7 +42,7 @@ const RULES: Rule[] = [
   {
     id: "retinoid-niacinamide",
     title: "레티노이드 + 나이아신아마이드",
-    why: "나이아신아마이드는 레티노이드를 쓸 때 생기는 건조함·자극을 줄이는 데 도움이 될 수 있어서 함께 많이 쓰여요. 나이아신아마이드를 먼저, 레티노이드는 저녁에 발라요.",
+    why: "나이아신아마이드는 레티노이드를 쓸 때 생기는 건조함·자극을 줄이는 데 도움이 될 수 있어서 함께 많이 쓰입니다. 나이아신아마이드를 먼저, 레티노이드는 저녁에 바릅니다.",
     source: USP_NIA,
     when: (p) => p.activeStrong.includes("retinoid"),
     partnerCats: ["serum", "moisturizer", "toner"],
@@ -51,7 +51,7 @@ const RULES: Rule[] = [
   {
     id: "retinoid-ceramide",
     title: "레티노이드 + 세라마이드 보습제",
-    why: "레티노이드에 세라마이드가 든 보습제를 더한 쪽이 자극을 더 적게 느꼈다는 반면 비교 연구가 있어요.",
+    why: "레티노이드에 세라마이드가 든 보습제를 더한 쪽이 자극을 더 적게 느꼈다는 반면 비교 연구가 있습니다.",
     source: JDD_RETINOID,
     when: (p) => p.activeStrong.includes("retinoid"),
     partnerCats: ["moisturizer"],
@@ -60,7 +60,7 @@ const RULES: Rule[] = [
   {
     id: "active-sun",
     title: "각질·트러블 성분 + 선크림",
-    why: "각질 케어·레티노이드 성분을 쓰면 피부가 햇빛에 예민해질 수 있어요. 다음 날 아침 SPF 30 이상 선크림을 꼭 같이 쓰세요.",
+    why: "각질 케어·레티노이드 성분을 쓰면 피부가 햇빛에 예민해질 수 있습니다. 다음 날 아침 SPF 30 이상 선크림을 꼭 같이 쓰십시오.",
     source: AAD_ACNE,
     when: (p) => exfoliantOrRetinoid(p) || p.activeStrong.includes("vitc"),
     partnerCats: ["sun"],
@@ -69,7 +69,7 @@ const RULES: Rule[] = [
   {
     id: "trouble-light-moist",
     title: "트러블 케어 + 가벼운 보습제",
-    why: "여드름이 있어도 보습제는 필요해요. 기름지지 않은 가벼운 보습제를 고르면 트러블 걱정을 덜 수 있어요.",
+    why: "여드름이 있어도 보습제는 필요합니다. 기름지지 않은 가벼운 보습제를 고르면 트러블 걱정을 덜 수 있습니다.",
     source: AAD_MOIST,
     when: (p) => p.concerns[0] === "trouble" || (p.concerns.includes("trouble") && p.category !== "moisturizer" && p.category !== "allinone"),
     partnerCats: ["moisturizer", "allinone"],
@@ -78,7 +78,7 @@ const RULES: Rule[] = [
   {
     id: "humectant-barrier",
     title: "수분 끌어당기기 + 장벽 채우기",
-    why: "히알루론산처럼 수분을 끌어당기는 성분과 세라마이드처럼 장벽을 채우는 성분을 함께 쓰면 보습이 오래가요. 보습제에 두 성분을 같이 넣는 경우가 많은 이유예요.",
+    why: "히알루론산처럼 수분을 끌어당기는 성분과 세라마이드처럼 장벽을 채우는 성분을 함께 쓰면 보습이 오래갑니다. 보습제에 두 성분을 같이 넣는 경우가 많은 이유입니다.",
     source: MNT_HUMECT,
     when: (p) => early(p, ["hyaluronic"], 12) && !early(p, ["ceramide", "occlusive", "butter"], 15) && p.category !== "cleanser" && p.category !== "sun",
     partnerCats: ["moisturizer", "allinone"],
@@ -87,7 +87,7 @@ const RULES: Rule[] = [
   {
     id: "barrier-humectant",
     title: "장벽 크림 + 수분 레이어",
-    why: "세라마이드 크림 전에 히알루론산 같은 수분 성분을 한 겹 깔아주면 속당김이 덜해요.",
+    why: "세라마이드 크림 전에 히알루론산 같은 수분 성분을 한 겹 깔아주면 속당김이 덜합니다.",
     source: MNT_HUMECT,
     when: (p) => (p.category === "moisturizer" || p.category === "allinone") && early(p, ["ceramide"], 15) && !early(p, ["hyaluronic"], 12),
     partnerCats: ["toner", "serum"],
@@ -96,7 +96,7 @@ const RULES: Rule[] = [
   {
     id: "wash-moist",
     title: "세안 직후 바로 보습",
-    why: "세안 후 물기가 조금 남아 있을 때 보습제를 바르면 수분을 붙잡아 두기 좋아요.",
+    why: "세안 후 물기가 조금 남아 있을 때 보습제를 바르면 수분을 붙잡아 두기 좋습니다.",
     source: AAD_MOIST,
     when: (p) => p.category === "cleanser",
     partnerCats: ["moisturizer", "allinone"],
@@ -105,7 +105,7 @@ const RULES: Rule[] = [
   {
     id: "day-sun",
     title: "아침 마지막 단계는 선크림",
-    why: "피부과학회는 날씨와 상관없이 매일 SPF 30 이상, 자외선A·B를 모두 막는 선크림을 권해요. 이 제품 위에 덧바르면 아침 루틴이 끝나요.",
+    why: "피부과학회는 날씨와 상관없이 매일 SPF 30 이상, 자외선A·B를 모두 막는 선크림을 권합니다. 이 제품 위에 덧바르면 아침 루틴이 끝납니다.",
     source: AAD_SUN,
     when: (p) => p.category === "moisturizer" || p.category === "allinone" || p.category === "toner" || p.category === "serum",
     partnerCats: ["sun"],
@@ -114,7 +114,7 @@ const RULES: Rule[] = [
   {
     id: "sun-wash",
     title: "선크림 + 저녁 순한 세안",
-    why: "하루 동안 바른 선크림과 피지는 저녁 세안으로 씻어내요. 문지르지 않고 손끝으로 씻는 순한 세안제가 좋아요.",
+    why: "하루 동안 바른 선크림과 피지는 저녁 세안으로 씻어냅니다. 문지르지 않고 손끝으로 씻는 순한 세안제가 좋습니다.",
     source: AAD_WASH,
     when: (p) => p.category === "sun",
     partnerCats: ["cleanser"],

@@ -76,7 +76,7 @@ export default function Coach({ s, logs, fb, today, update }: Props) {
       setErr(null);
       try {
         const r = await fetch("/api/coach/", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(snapshot(s, logs, fb, today, c.declined)) });
-        if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error ?? "판단하지 못했어요.");
+        if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error ?? "판단하지 못했습니다.");
         const result: CoachResult = await r.json();
         const id = await logCoachRun(result.mode, result.signals, result.steps, result.actions).catch(() => undefined);
         setRes(result);
@@ -85,7 +85,7 @@ export default function Coach({ s, logs, fb, today, update }: Props) {
         saveCoach({ ...c, last: { day: today, result, runId: id }, log: [...c.log, { at: new Date().toISOString(), mode: result.mode, actions: result.actions.map(actKey) }] });
         track("coach_run", { mode: result.mode, n: result.actions.length });
       } catch (e) {
-        setErr((e as Error).message === "Failed to fetch" ? "인터넷 연결을 확인하고 다시 눌러 주세요." : (e as Error).message);
+        setErr((e as Error).message === "Failed to fetch" ? "인터넷 연결을 확인하고 다시 눌러 주십시오." : (e as Error).message);
       } finally {
         setBusy(false);
       }
@@ -138,8 +138,8 @@ export default function Coach({ s, logs, fb, today, update }: Props) {
     <section id="coach" aria-labelledby="coach-h" className="scroll-mt-20 mt-10 overflow-hidden rounded-3xl border border-ink/10 bg-lemon-wash">
       <div className="flex flex-wrap items-start justify-between gap-3 px-6 pt-6">
         <div>
-          <p id="coach-h" className="text-[13px] font-semibold text-lemon-ink">정함 코치{fromPush && <span className="ml-2 font-normal text-steel">알림 보고 들어왔군요. 지금 기록으로 다시 봤어요.</span>}</p>
-          <p className="mt-1 text-[19px] font-bold leading-snug tracking-[-0.02em]">{busy ? "오늘 기록을 보고 판단하는 중이에요" : err ? "판단하지 못했어요" : msg?.text}</p>
+          <p id="coach-h" className="text-[13px] font-semibold text-lemon-ink">정함 코치{fromPush && <span className="ml-2 font-normal text-steel">알림을 보고 오셨습니다. 지금 기록으로 다시 확인했습니다.</span>}</p>
+          <p className="mt-1 text-[19px] font-bold leading-snug tracking-[-0.02em]">{busy ? "오늘 기록을 보고 판단하는 중입니다" : err ? "판단하지 못했습니다" : msg?.text}</p>
           {err && <p className="mt-1 text-[14px] text-steel">{err}</p>}
         </div>
         <button type="button" onClick={() => run(true)} disabled={busy} className="rounded-full border border-ink/15 bg-white px-3.5 py-1.5 text-[13px] font-medium hover:border-ink disabled:opacity-50">
@@ -156,18 +156,18 @@ export default function Coach({ s, logs, fb, today, update }: Props) {
             const box = "rounded-2xl bg-white px-4 py-3.5 text-[14.5px] leading-6";
             const choose = (yes: string, onYes: () => void) =>
               st ? (
-                <p className="mt-2 text-[13px] font-semibold text-steel">{st === "declined" ? "다음엔 이 제안을 하지 않을게요" : "적용했어요"}</p>
+                <p className="mt-2 text-[13px] font-semibold text-steel">{st === "declined" ? "다음엔 이 제안을 하지 않겠습니다" : "적용했습니다"}</p>
               ) : (
                 <div className="mt-2.5 flex gap-2">
                   <button type="button" onClick={onYes} className="btn-primary h-9 px-3.5 text-[13.5px]">{yes}</button>
-                  <button type="button" onClick={() => mark(a, "declined")} className="h-9 rounded-lg px-3 text-[13.5px] text-steel hover:text-ink">괜찮아요</button>
+                  <button type="button" onClick={() => mark(a, "declined")} className="h-9 rounded-lg px-3 text-[13.5px] text-steel hover:text-ink">괜찮습니다</button>
                 </div>
               );
             switch (a.type) {
               case "see_doctor":
-                return <li key={k} className={`${box} border border-rose/30`}><b>피부과 확인이 먼저예요.</b> {a.reason}</li>;
+                return <li key={k} className={`${box} border border-rose/30`}><b>피부과 확인이 먼저입니다.</b> {a.reason}</li>;
               case "freeze_new":
-                return <li key={k} className={box}><b>새 제품은 잠시 멈춰요.</b> {a.reason}</li>;
+                return <li key={k} className={box}><b>새 제품은 잠시 멈춥니다.</b> {a.reason}</li>;
               case "pause_product":
                 return (
                   <li key={k} className={box}>
@@ -191,10 +191,10 @@ export default function Coach({ s, logs, fb, today, update }: Props) {
                   <li key={k} className={box}>
                     <b>{p?.name} 재구매</b>
                     <p className="text-steel">{a.reason}</p>
-                    {st ? <p className="mt-2 text-[13px] font-semibold text-steel">확인했어요</p> : (
+                    {st ? <p className="mt-2 text-[13px] font-semibold text-steel">확인했습니다</p> : (
                       <div className="mt-2.5 flex gap-2">
                         <a href={p ? buyUrl(p.goodsNo) : "#"} target="_blank" rel="noopener noreferrer" onClick={() => mark(a, "done")} className="btn-primary h-9 px-3.5 text-[13.5px]">올리브영에서 보기</a>
-                        <button type="button" onClick={() => mark(a, "declined")} className="h-9 rounded-lg px-3 text-[13.5px] text-steel hover:text-ink">아직이요</button>
+                        <button type="button" onClick={() => mark(a, "declined")} className="h-9 rounded-lg px-3 text-[13.5px] text-steel hover:text-ink">아직은 안 합니다</button>
                       </div>
                     )}
                   </li>
@@ -210,7 +210,7 @@ export default function Coach({ s, logs, fb, today, update }: Props) {
                 return (
                   <li key={k} className={box}>
                     <b>{p?.name} 4주 후기</b>
-                    <p className="text-steel">써본 결과를 남기면 같은 피부 타입 남자들에게 보여줘요.</p>
+                    <p className="text-steel">써본 결과를 남기면 같은 피부 타입 남자들에게 보여줍니다.</p>
                     {st ? null : <a href="#review" onClick={() => mark(a, "done")} className="mt-2 inline-block text-[13.5px] font-semibold underline underline-offset-4">후기 남기러 가기</a>}
                   </li>
                 );

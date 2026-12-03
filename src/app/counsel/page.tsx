@@ -10,12 +10,12 @@ import { track } from "@/lib/track";
 import type { AnswerProduct, ChatTurn, CounselAnswer, Step } from "@/lib/counsel/types";
 
 const STARTERS = [
-  "턱에 트러블이 계속 올라와요",
-  "면도하고 나면 따갑고 빨개져요",
-  "오후만 되면 얼굴이 번들거려요",
-  "코 블랙헤드가 금방 다시 차요",
-  "번들거리는데 속은 당겨요",
-  "선크림 바르면 하얗게 떠요",
+  "턱에 트러블이 계속 올라옵니다",
+  "면도하고 나면 따갑고 빨개집니다",
+  "오후만 되면 얼굴이 번들거립니다",
+  "코 블랙헤드가 금방 다시 찹니다",
+  "번들거리는데 속은 당깁니다",
+  "선크림 바르면 하얗게 뜹니다",
 ];
 
 type Item = ChatTurn & { options?: string[]; answer?: CounselAnswer; steps?: Step[] };
@@ -33,7 +33,7 @@ export default function CounselPage() {
     const s = loadSaved();
     const m = loadMine();
     const parts = [a ? "진단 결과" : "", s?.ids?.length ? "저장한 루틴" : "", m.length || a?.mine?.length ? "지금 쓰는 제품" : ""].filter(Boolean);
-    setCtxNote(parts.length ? `${parts.join(", ")}을 참고해서 답해요.` : "진단을 먼저 하면 내 피부에 맞춰 더 정확하게 답해요.");
+    setCtxNote(parts.length ? `${parts.join(", ")}을 참고해서 답합니다.` : "진단을 먼저 하면 내 피부에 맞춰 더 정확하게 답합니다.");
   }, []);
 
   useEffect(() => {
@@ -63,9 +63,9 @@ export default function CounselPage() {
       else if (j.type === "answer") {
         setItems([...next, { role: "agent", text: j.answer.summary, answer: j.answer, steps: j.steps }]);
         track("counsel_answer", { doctor: j.answer.doctor.needed, products: j.answer.products.length });
-      } else setErr(j.message ?? "상담 중 문제가 생겼어요.");
+      } else setErr(j.message ?? "상담 중 문제가 생겼습니다.");
     } catch {
-      setErr("네트워크 오류로 답을 받지 못했어요. 다시 보내 주세요.");
+      setErr("네트워크 오류로 답을 받지 못했습니다. 다시 보내 주십시오.");
     } finally {
       setBusy(false);
     }
@@ -76,8 +76,8 @@ export default function CounselPage() {
 
   return (
     <div className="page max-w-[680px] pb-10 pt-10 sm:pt-14">
-      <h1 className="text-[32px] font-extrabold leading-tight tracking-[-0.04em] sm:text-[40px]">피부 고민, 상황부터 들을게요</h1>
-      <p className="mt-3 text-[15px] leading-7 text-steel">고민을 고르면 몇 가지만 탭으로 물어보고, 제품 성분까지 확인해서 지금 할 일을 정리해 드려요. {ctxNote}</p>
+      <h1 className="h1">피부 고민, 상황부터 듣겠습니다</h1>
+      <p className="mt-3 text-[15px] leading-7 text-steel">고민을 고르면 몇 가지만 탭으로 물어보고, 제품 성분까지 확인해서 지금 할 일을 정리해 드립니다. {ctxNote}</p>
 
       {items.length === 0 && <AiPhoto name="counsel" className="mt-6 aspect-[2/1] rounded-2xl bg-fog" />}
       {items.length === 0 && (
@@ -120,7 +120,7 @@ export default function CounselPage() {
       {!done ? (
         <form onSubmit={(e) => { e.preventDefault(); send(text); }} className="mt-6 flex gap-2">
           <label htmlFor="counsel-input" className="sr-only">고민이나 답 직접 쓰기</label>
-          <input id="counsel-input" value={text} onChange={(e) => setText(e.target.value)} maxLength={300} placeholder={items.length ? "보기에 없으면 직접 써도 돼요" : "직접 쓰기, 예: 이마에 좁쌀이 많아요"} className="h-12 min-w-0 flex-1 rounded-2xl border border-line bg-white px-4 text-[15px] outline-none placeholder:text-mist focus:border-lemon-deep" />
+          <input id="counsel-input" value={text} onChange={(e) => setText(e.target.value)} maxLength={300} placeholder={items.length ? "보기에 없으면 직접 써도 됩니다" : "직접 쓰기, 예: 이마에 좁쌀이 많습니다"} className="h-12 min-w-0 flex-1 rounded-2xl border border-line bg-white px-4 text-[15px] outline-none placeholder:text-mist focus:border-lemon-deep" />
           <button type="submit" disabled={busy || !text.trim()} className="btn-primary shrink-0 disabled:opacity-40">보내기</button>
         </form>
       ) : (
@@ -129,7 +129,7 @@ export default function CounselPage() {
           <Link href="/check" className="btn-primary">내 피부로 루틴 정하기</Link>
         </div>
       )}
-      <p className="mt-6 text-[12.5px] leading-5 text-mist">정함 상담은 화장품 사용에 대한 안내예요. 진단이나 치료를 대신하지 않아요. 대화 내용은 저장하지 않아요.</p>
+      <p className="mt-6 text-[12.5px] leading-5 text-mist">정함 상담은 화장품 사용에 대한 안내입니다. 진단이나 치료를 대신하지 않습니다. 대화 내용은 저장하지 않습니다.</p>
     </div>
   );
 }
@@ -140,11 +140,11 @@ function AnswerCard({ a, steps }: { a: CounselAnswer; steps: Step[] }) {
     <article className="rounded-2xl border border-line p-5">
       <p className="text-[16px] font-semibold leading-7">{a.summary}</p>
       {a.doctor.needed && (
-        <p className="mt-3 rounded-xl bg-rose-wash px-4 py-3 text-[14px] font-medium leading-6 text-rose">진료가 먼저예요: {a.doctor.why}</p>
+        <p className="mt-3 rounded-xl bg-rose-wash px-4 py-3 text-[14px] font-medium leading-6 text-rose">진료가 먼저입니다: {a.doctor.why}</p>
       )}
       {a.causes.length > 0 && (
         <section className="mt-4">
-          <h3 className="text-[14px] font-bold">이럴 수 있어요</h3>
+          <h3 className="text-[14px] font-bold">이럴 수 있습니다</h3>
           <ul className="mt-1 list-disc space-y-1 pl-5 text-[14px] leading-6 text-steel">{a.causes.map((x) => <li key={x}>{x}</li>)}</ul>
         </section>
       )}
@@ -174,7 +174,7 @@ function AnswerCard({ a, steps }: { a: CounselAnswer; steps: Step[] }) {
           </ul>
         </section>
       )}
-      <p className="mt-4 text-[14px] leading-6"><span className="font-bold">언제 다시 볼까요</span> <span className="text-steel">{a.watch}</span></p>
+      <p className="mt-4 text-[14px] leading-6"><span className="font-bold">언제 다시 보겠습니까</span> <span className="text-steel">{a.watch}</span></p>
       <ApplyToRoutine a={a} />
       {steps.length > 0 && (
         <div className="mt-4 border-t border-line pt-3">
@@ -215,7 +215,7 @@ function ApplyToRoutine({ a }: { a: CounselAnswer }) {
   if (!has)
     return (
       <div className="mt-5 rounded-xl bg-fog px-4 py-3 text-[14px]">
-        <p className="text-steel">저장한 루틴이 아직 없어요. 진단하고 루틴을 만들면 상담 내용을 바로 반영할 수 있어요.</p>
+        <p className="text-steel">저장한 루틴이 아직 없습니다. 진단하고 루틴을 만들면 상담 내용을 바로 반영할 수 있습니다.</p>
         <Link href="/check/" className="mt-2 inline-block font-semibold underline underline-offset-4">진단하고 루틴 만들기</Link>
       </div>
     );
@@ -253,13 +253,13 @@ function ApplyToRoutine({ a }: { a: CounselAnswer }) {
       <h3 id="apply-h" className="font-bold">내 루틴에 반영하기</h3>
       {done ? (
         <p className="mt-2" role="status">
-          반영했어요. 할 일은 내 루틴 화면 위에 보여요. 제품을 바꿨다면 캘린더 알림도 다시 넣어 주세요.{" "}
+          반영했습니다. 할 일은 내 루틴 화면 위에 보입니다. 제품을 바꿨다면 캘린더 알림도 다시 넣어 주십시오.{" "}
           <Link href="/me/" className="font-semibold underline underline-offset-4">내 루틴 보기</Link>
         </p>
       ) : (
         <>
           <ul className="mt-2 space-y-1.5">
-            <li className="text-steel">오늘부터 할 일 {a.doNow.length}개를 내 루틴 화면에 띄워요.</li>
+            <li className="text-steel">오늘부터 할 일 {a.doNow.length}개를 내 루틴 화면에 띄웁니다.</li>
             {changes.map((p) => (
               <li key={p.id}>
                 <label className="flex items-start gap-2">
@@ -274,10 +274,10 @@ function ApplyToRoutine({ a }: { a: CounselAnswer }) {
               </li>
             ))}
             {a.products.filter((p) => p.fit?.kind === "have").map((p) => (
-              <li key={p.id} className="text-steel">{p.brand} {p.name}은(는) 이미 루틴에 있어요.</li>
+              <li key={p.id} className="text-steel">{p.brand} {p.name}은(는) 이미 루틴에 있습니다.</li>
             ))}
           </ul>
-          {a.doctor.needed && changes.length > 0 && <p className="mt-2 text-[13px] text-rose">진료를 먼저 받고, 새 제품은 그다음에 더하는 걸 권해요.</p>}
+          {a.doctor.needed && changes.length > 0 && <p className="mt-2 text-[13px] text-rose">진료를 먼저 받고, 새 제품은 그다음에 더하는 걸 권합니다.</p>}
           <button type="button" onClick={apply} disabled={busy} className="btn-primary mt-3 h-10 px-4 text-[14px] disabled:opacity-50">이 내용으로 내 루틴 업데이트</button>
         </>
       )}

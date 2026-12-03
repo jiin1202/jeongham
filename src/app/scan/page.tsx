@@ -1,5 +1,5 @@
 "use client";
-// 피부 스캔 기록: 처음이면 스캔, 기록이 있으면 첫 스캔과 비교하고 다시 찍을 수 있다(사진은 저장하지 않음)
+// 피부 스캔, 변화를 기록합니다: 처음이면 스캔, 기록이 있으면 첫 스캔과 비교하고 다시 찍을 수 있다(사진은 저장하지 않음)
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import ScanStep from "../check/ScanStep";
@@ -33,8 +33,8 @@ export default function ScanPage() {
         />
       ) : (
         <>
-          <h1 className="text-[32px] font-extrabold tracking-[-0.04em] sm:text-[38px]">피부 스캔 기록</h1>
-          <p className="mt-2 text-[15px] leading-7 text-steel">사진은 저장하지 않고, AI가 추정한 점수만 이 기기에 남겨 비교해요. 루틴을 시작한 날과 2주·4주 뒤에 같은 곳에서 찍어 보세요.</p>
+          <h1 className="h1">피부 스캔, 변화를 기록합니다</h1>
+          <p className="mt-2 text-[15px] leading-7 text-steel">사진은 저장하지 않고, AI가 추정한 점수만 이 기기에 남겨 비교합니다. 루틴을 시작한 날과 2주·4주 뒤에 같은 곳에서 찍어 보십시오.</p>
           <div className="mt-8">
             <ScanCompare scans={scans} />
           </div>

@@ -39,8 +39,8 @@ export default function MineStep({ initial, onDone, onSkip }: { initial: MineIte
 
   return (
     <div>
-      <h1 className="mt-10 text-[28px] font-extrabold leading-snug tracking-[-0.035em] sm:text-[34px]">지금 바르는 걸 순서대로 알려주세요</h1>
-      <p className="mt-2 text-[15px] text-steel">세안부터 마지막까지. 지금 방식에서 괜찮은 건 그대로 두고, 안 맞는 것만 바꾸자고 말씀드릴게요.</p>
+      <h1 className="h1 mt-10">쓰는 제품, 순서대로 알려 주십시오</h1>
+      <p className="mt-2 text-[15px] text-steel">세안부터 마지막까지. 지금 방식에서 괜찮은 건 그대로 두고, 안 맞는 것만 바꾸자고 말씀드리겠습니다.</p>
 
       {items.length > 0 && (
         <ol className="mt-6 space-y-2" aria-label="지금 바르는 순서">
@@ -83,9 +83,9 @@ export default function MineStep({ initial, onDone, onSkip }: { initial: MineIte
               ))}
             </ul>
           )}
-          {q.trim().length >= 2 && hits.length === 0 && <p className="mt-2 text-[13.5px] text-steel">목록에 없는 제품이에요. 아래에서 종류만 골라도 돼요.</p>}
+          {q.trim().length >= 2 && hits.length === 0 && <p className="mt-2 text-[13.5px] text-steel">목록에 없는 제품입니다. 아래에서 종류만 골라도 됩니다.</p>}
           <button type="button" onClick={() => setManual(!manual)} className="mt-3 text-[14px] font-semibold text-ink underline underline-offset-4" aria-expanded={manual}>
-            목록에 없어요, 종류만 고를게요
+            목록에 없습니다, 종류만 고르겠습니다
           </button>
           {manual && (
             <div className="mt-3 flex flex-wrap gap-1.5">
@@ -101,7 +101,7 @@ export default function MineStep({ initial, onDone, onSkip }: { initial: MineIte
 
       <div className="mt-8 grid gap-2.5 sm:grid-cols-[1fr_auto]">
         <button type="button" onClick={() => onDone(items)} disabled={items.length === 0} className="btn-primary w-full disabled:opacity-40">
-          {items.length ? `이 순서로 다음 (${items.length}개)` : "제품을 하나 이상 골라주세요"}
+          {items.length ? `이 순서로 다음 (${items.length}개)` : "제품을 하나 이상 골라 주십시오"}
         </button>
         <button type="button" onClick={onSkip} className="btn-ghost w-full">건너뛰기</button>
       </div>

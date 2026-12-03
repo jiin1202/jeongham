@@ -150,49 +150,49 @@ export function planByRules(s: Snapshot, sig: Signals): CoachResult {
   const name = (id: string) => byId.get(id)?.name ?? id;
 
   if (sig.irritation && sig.irritation.level >= 3) {
-    steps.push({ kind: "think", title: "따가움이 심하게 기록됐어요", detail: "센 성분을 멈춰도 계속되면 전문의 상담이 먼저예요." });
-    actions.push({ type: "see_doctor", reason: "따가움·붉어짐이 '심함'으로 기록됐어요. 바르던 걸 멈춰도 이틀 넘게 계속되면 피부과에서 확인받는 게 안전해요." });
+    steps.push({ kind: "think", title: "따가움이 심하게 기록됐습니다", detail: "센 성분을 멈춰도 계속되면 전문의 상담이 먼저입니다." });
+    actions.push({ type: "see_doctor", reason: "따가움·붉어짐이 '심함'으로 기록됐습니다. 바르던 걸 멈춰도 이틀 넘게 계속되면 피부과에서 확인받는 게 안전합니다." });
   }
   if (sig.irritation && sig.activeIds.length) {
     const id = sig.activeIds[0];
-    steps.push({ kind: "think", title: "자극 신호와 센 성분이 겹쳐요", detail: `${name(id)}에 각질·레티노이드 계열 성분이 있어요.` });
+    steps.push({ kind: "think", title: "자극 신호와 센 성분이 겹칩니다", detail: `${name(id)}에 각질·레티노이드 계열 성분이 있습니다.` });
     const alt = toolFindAlternative(s, id, "irritation");
     steps.push({ kind: "tool", title: "find_alternative", detail: alt.length ? alt.map((a) => `${a.brand} ${a.name}`).join(", ") : "조건에 맞는 대체품 없음" });
-    actions.push({ type: "pause_product", productId: id, days: 3, reason: "따가움이 기록돼서 사흘만 쉬고, 괜찮아지면 이틀에 한 번 저녁부터 다시 써요." });
-    if (alt[0]) actions.push({ type: "swap_product", removeId: id, addId: alt[0].id, reason: "그래도 따가우면 센 성분이 없는 이 제품으로 바꿔요." });
+    actions.push({ type: "pause_product", productId: id, days: 3, reason: "따가움이 기록돼서 사흘만 쉬고, 괜찮아지면 이틀에 한 번 저녁부터 다시 씁니다." });
+    if (alt[0]) actions.push({ type: "swap_product", removeId: id, addId: alt[0].id, reason: "그래도 따가우면 센 성분이 없는 이 제품으로 바꿉니다." });
   }
   if (sig.goalDaysLeft !== null && sig.goalDaysLeft >= 0 && sig.goalDaysLeft <= 7) {
-    steps.push({ kind: "think", title: `${s.goal?.label} D-${sig.goalDaysLeft}`, detail: "이 시기에 새 제품을 시작하면 반응을 되돌릴 시간이 없어요." });
-    actions.push({ type: "freeze_new", reason: `${s.goal?.label}까지 ${sig.goalDaysLeft}일. 지금부터는 새 제품 없이 쓰던 그대로 가요.` });
+    steps.push({ kind: "think", title: `${s.goal?.label} D-${sig.goalDaysLeft}`, detail: "이 시기에 새 제품을 시작하면 반응을 되돌릴 시간이 없습니다." });
+    actions.push({ type: "freeze_new", reason: `${s.goal?.label}까지 ${sig.goalDaysLeft}일. 지금부터는 새 제품 없이 쓰던 그대로 갑니다.` });
     actions.forEach((a, i) => { if (a.type === "swap_product") actions.splice(i, 1); });
   }
   if (sig.missedDays >= 2) {
-    steps.push({ kind: "think", title: `${sig.missedDays}일째 체크가 없어요`, detail: "설문에서 그만둔 이유 1위가 '귀찮아서'(32%)였어요. 단계를 줄여 부담을 낮춰요." });
-    actions.push({ type: "reminder", when: "tonight", text: "오늘 밤은 세안하고 보습제 하나만 발라도 돼요." });
+    steps.push({ kind: "think", title: `${sig.missedDays}일째 체크가 없습니다`, detail: "설문에서 그만둔 이유 1위가 '귀찮아서'(32%)였습니다. 단계를 줄여 부담을 낮춥니다." });
+    actions.push({ type: "reminder", when: "tonight", text: "오늘 밤은 세안하고 보습제 하나만 발라도 됩니다." });
   }
   for (const r of sig.runningOut) {
     steps.push({ kind: "tool", title: "get_product", detail: `${name(r.id)}: 약 ${Math.max(0, r.daysLeft)}일 남음` });
-    actions.push({ type: "reorder", productId: r.id, reason: r.daysLeft <= 0 ? "다 썼을 때가 됐어요. 같은 걸로 살지 정해요." : `${r.daysLeft}일쯤 남았어요. 배송 기간을 생각하면 지금 주문할 때예요.` });
+    actions.push({ type: "reorder", productId: r.id, reason: r.daysLeft <= 0 ? "다 썼을 때가 됐습니다. 같은 걸로 살지 정합니다." : `${r.daysLeft}일쯤 남았습니다. 배송 기간을 생각하면 지금 주문할 때입니다.` });
   }
   if (sig.needsReview.length) {
-    steps.push({ kind: "think", title: "3주가 지났어요", detail: "4주 후기가 쌓여야 같은 피부 타입 남자들의 결과를 보여줄 수 있어요." });
+    steps.push({ kind: "think", title: "3주가 지났습니다", detail: "4주 후기가 쌓여야 같은 피부 타입 남자들의 결과를 보여줄 수 있습니다." });
     sig.needsReview.slice(0, 2).forEach((id) => actions.push({ type: "ask_review", productId: id }));
   }
   if (sig.troubleTrend === "worse" && sig.day >= 28 && !sig.irritation) {
-    steps.push({ kind: "think", title: "4주가 지났는데 트러블이 늘었어요", detail: "효과가 없는 제품부터 바꿔볼 때예요." });
+    steps.push({ kind: "think", title: "4주가 지났는데 트러블이 늘었습니다", detail: "효과가 없는 제품부터 바꿔볼 때입니다." });
     const target = s.routine.map((r) => byId.get(r.id)).find((p) => p && p.concerns.includes("trouble" as never));
     if (target) {
       const alt = toolFindAlternative(s, target.id, "no_effect");
       steps.push({ kind: "tool", title: "find_alternative", detail: alt.map((a) => `${a.brand} ${a.name}`).join(", ") || "없음" });
-      if (alt[0]) actions.push({ type: "swap_product", removeId: target.id, addId: alt[0].id, reason: "4주 써도 트러블이 늘었으면 다른 성분 조합으로 바꿔 볼 때예요." });
+      if (alt[0]) actions.push({ type: "swap_product", removeId: target.id, addId: alt[0].id, reason: "4주 써도 트러블이 늘었으면 다른 성분 조합으로 바꿔 볼 때입니다." });
     }
   }
   const msg =
-    sig.irritation ? "따가운 날은 쉬는 게 먼저예요. 아래 제안부터 확인해 주세요."
-    : sig.missedDays >= 2 ? `${sig.missedDays}일 쉬었네요. 오늘 저녁 하나만 해도 다시 이어져요.`
-    : sig.streak >= 5 ? `${sig.streak}일 연속이에요. 이대로 ${sig.week}주차 마무리해요.`
-    : sig.day < 7 ? "첫 주는 습관 만들기만 하면 돼요. 아침·저녁 체크부터요."
-    : `${sig.week}주차예요. 오늘도 체크 하나만 남겨요.`;
+    sig.irritation ? "따가운 날은 쉬는 게 먼저입니다. 아래 제안부터 확인해 주십시오."
+    : sig.missedDays >= 2 ? `${sig.missedDays}일 쉬셨습니다. 오늘 저녁 하나만 해도 다시 이어집니다.`
+    : sig.streak >= 5 ? `${sig.streak}일 연속입니다. 이대로 ${sig.week}주차 마무리합니다.`
+    : sig.day < 7 ? "첫 주는 습관 만들기만 하면 됩니다. 아침·저녁 체크부터 시작하십시오."
+    : `${sig.week}주차입니다. 오늘도 체크 하나만 남깁니다.`;
   actions.unshift({ type: "message", text: msg });
   steps.push({ kind: "act", title: `행동 ${actions.length}개 결정` });
   return { mode: "rules", signals: sig, steps, actions };

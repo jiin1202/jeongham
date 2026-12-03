@@ -1,25 +1,15 @@
-import Link from "next/link";
 import type { Metadata } from "next";
+import GuideBrowser from "./GuideBrowser";
 import { guides } from "@/data/guides";
 
-export const metadata: Metadata = { title: "스킨케어 가이드 | 정함", description: "남자 스킨케어 순서, 면도 후 관리, 선크림 고르는 법, 트러블 성분, 레티놀 입문까지 근거와 함께 정리했어요." };
+export const metadata: Metadata = { title: "스킨케어 가이드 | 정함", description: "남자 스킨케어 순서, 피부 타입별 관리, 면도 후 관리, 선크림, 트러블 성분, 레티놀 입문까지 근거와 함께 정리했습니다." };
 
 export default function GuideIndex() {
   return (
-    <div className="page max-w-[760px] pb-10 pt-10 sm:pt-14">
-      <h1 className="text-[34px] font-extrabold tracking-[-0.04em] sm:text-[40px]">스킨케어 가이드</h1>
-      <p className="mt-3 text-[15px] leading-7 text-steel">피부과학회와 식약처 자료를 근거로, 꼭 필요한 것만 짧게 정리했어요.</p>
-      <ul className="mt-10 divide-y divide-line border-y border-line">
-        {guides.map((g) => (
-          <li key={g.slug}>
-            <Link href={`/guide/${g.slug}/`} className="group block py-6">
-              <h2 className="text-[19px] font-bold tracking-[-0.02em] group-hover:underline">{g.title}</h2>
-              <p className="mt-1.5 text-[15px] leading-7 text-steel">{g.summary}</p>
-              <p className="mt-2 text-[13px] text-mist">{g.minutes}분 읽기</p>
-            </Link>
-          </li>
-        ))}
-      </ul>
+    <div className="page max-w-[900px] pb-10 pt-8 sm:pt-12">
+      <h1 className="h1">스킨케어, 근거 있는 것만 담았습니다</h1>
+      <p className="mt-3 max-w-xl text-[15px] leading-7 text-steel">미국피부과학회(AAD)와 식약처 자료를 근거로 꼭 필요한 내용만 짧게 정리한 가이드 {guides.length}편입니다.</p>
+      <GuideBrowser />
     </div>
   );
 }

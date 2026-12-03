@@ -26,7 +26,7 @@ export default function ProductActions({ id, goodsNo, fit }: { id: string; goods
     if (!a) {
       return (
         <p className="mt-6 rounded-2xl bg-fog px-5 py-4 text-[14px] text-steel">
-          1분 진단을 하면 이 제품이 내 피부에 맞는지 바로 알려드려요.{" "}
+          1분 진단을 하면 이 제품이 내 피부에 맞는지 바로 알려 드립니다.{" "}
           <Link href="/check/" className="font-semibold text-ink underline underline-offset-4">진단하기</Link>
         </p>
       );
@@ -36,9 +36,9 @@ export default function ProductActions({ id, goodsNo, fit }: { id: string; goods
     return (
       <div className={`mt-6 rounded-2xl px-5 py-4 text-[14px] leading-6 ${!s ? "bg-rose-wash" : good ? "bg-lemon-wash" : "bg-amber-wash"}`}>
         <p className="font-bold">
-          {skinTypeLabel[skinTypeOf(a)]} 피부 기준: {!s ? "추천에서 빼요" : good ? "잘 맞는 편이에요" : "써볼 만하지만 확인할 점이 있어요"}
+          {skinTypeLabel[skinTypeOf(a)]} 피부 기준: {!s ? "추천에서 뺍니다" : good ? "잘 맞는 편입니다" : "써볼 만하지만 확인할 점이 있습니다"}
         </p>
-        {!s && <p className="text-steel">예민하다고 답해서 각질·레티노이드 성분이 강한 제품은 제외했어요.</p>}
+        {!s && <p className="text-steel">예민하다고 답해서 각질·레티노이드 성분이 강한 제품은 제외했습니다.</p>}
         {s && (s.reasons.length > 0 || s.warnings.length > 0) && (
           <ul className="mt-1 text-steel">
             {s.reasons.slice(0, 3).map((r) => <li key={r}>{r}</li>)}

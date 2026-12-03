@@ -36,7 +36,7 @@ export function buildPlan(s: Saved, items: Product[], special: Product[], logs: 
       return {
         n: 1, from, to, title: "바르는 습관부터",
         tasks: [habit, log, ...(sun ? [{ text: "선크림은 손가락 두 마디만큼" }] : [])],
-        note: "처음 쓰는 제품이 여러 개면 하루 이틀 간격으로 하나씩 더해야, 뭐가 안 맞는지 알 수 있어요.",
+        note: "처음 쓰는 제품이 여러 개면 하루 이틀 간격으로 하나씩 더해야, 뭐가 안 맞는지 알 수 있습니다.",
       };
     if (n === 2)
       return {
@@ -66,7 +66,7 @@ export function buildPlan(s: Saved, items: Product[], special: Product[], logs: 
         { text: `제품별 4주 후기 남기기 (${reviewed}/${items.length})`, done: reviewed === items.length && items.length > 0 },
         habit,
       ],
-      note: trouble ? "트러블 케어 제품은 최소 4주는 써봐야 효과를 판단할 수 있어요(미국피부과학회 AAD)." : undefined,
+      note: trouble ? "트러블 케어 제품은 최소 4주는 써봐야 효과를 판단할 수 있습니다(미국피부과학회 AAD)." : undefined,
     };
   });
 

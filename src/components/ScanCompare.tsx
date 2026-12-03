@@ -17,7 +17,7 @@ export default function ScanCompare({ scans, compact }: { scans: ScanRecord[]; c
     return (
       <div className="rounded-2xl border border-line p-5">
         <p className="text-[15px] font-bold">피부 스캔</p>
-        <p className="mt-1 text-[14px] text-steel">{first.at}에 첫 스캔을 했어요({skinTypeLabel[first.skinType]} 쪽).{sinceLast >= 13 ? " 2주가 지났어요. 다시 찍어서 변화를 볼 때예요." : ` 2주쯤 뒤(${14 - sinceLast}일 뒤) 다시 찍으면 무엇이 줄었는지 비교해 드려요.`}</p>
+        <p className="mt-1 text-[14px] text-steel">{first.at}에 첫 스캔을 했습니다({skinTypeLabel[first.skinType]} 쪽).{sinceLast >= 13 ? " 2주가 지났습니다. 다시 찍어서 변화를 볼 때입니다." : ` 2주쯤 뒤(${14 - sinceLast}일 뒤) 다시 찍으면 무엇이 줄었는지 비교해 드립니다.`}</p>
         <Link href="/scan/" className={`${sinceLast >= 13 ? "btn-primary" : "btn"} mt-3 h-10 px-4 text-[14px]`}>{sinceLast >= 13 ? "다시 스캔하기" : "스캔 기록 보기"}</Link>
       </div>
     );
@@ -32,7 +32,7 @@ export default function ScanCompare({ scans, compact }: { scans: ScanRecord[]; c
         <Link href="/scan/" className="text-[13px] font-semibold underline underline-offset-4">다시 스캔</Link>
       </div>
       <p className="mt-2 text-[15px]">
-        {better.length ? <>줄어든 것 <b className="text-lemon-ink">{better.map((x) => SIGNAL_LABEL[x.key]).join(", ")}</b></> : "뚜렷하게 줄어든 건 아직 없어요"}
+        {better.length ? <>줄어든 것 <b className="text-lemon-ink">{better.map((x) => SIGNAL_LABEL[x.key]).join(", ")}</b></> : "뚜렷하게 줄어든 건 아직 없습니다"}
         {worse.length > 0 && <>, 늘어난 것 <b className="text-amber">{worse.map((x) => SIGNAL_LABEL[x.key]).join(", ")}</b></>}
       </p>
       <p className="mt-2 text-[14px] text-steel">
@@ -52,7 +52,7 @@ export default function ScanCompare({ scans, compact }: { scans: ScanRecord[]; c
           ))}
         </ul>
       )}
-      <p className="mt-3 text-[12.5px] text-mist">AI 추정 점수 비교예요. 조명·면도 직후 여부에 따라 10%p쯤은 오르내릴 수 있어서(그래서 10%p 이상 차이만 변했다고 봐요), 2번 이상 같은 방향으로 바뀔 때 믿을 만해요.</p>
+      <p className="mt-3 text-[12.5px] text-mist">AI 추정 점수 비교입니다. 조명·면도 직후 여부에 따라 10%p쯤은 오르내릴 수 있어서(그래서 10%p 이상 차이만 변했다고 봅니다), 2번 이상 같은 방향으로 바뀔 때 믿을 만합니다.</p>
     </div>
   );
 }

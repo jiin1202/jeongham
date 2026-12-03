@@ -17,7 +17,7 @@ const SYSTEM = `너는 남성 스킨케어 서비스의 사진 분석 도우미�
 - signals는 0~100 정수(5 단위). 100은 '이 특징이 가장 심한 얼굴'을 기준으로 한 최대치다. 0=안 보임, 25=아주 약하게 보임, 50=보통, 75=뚜렷함, 100=매우 심함. 뚜렷하지 않으면 높게 주지 말고, 조명 때문에 판단이 어려운 부분은 낮은 확신도로 표시한다. 사진 한 장 전체를 보고 한 번에 점수를 낸다. shine=얼굴 전체 번들거림, tzoneShine=이마·코 번들거림, redness=붉은기, blemishes=올라온 트러블, pores=모공, dryness=건조·각질, darkSpots=트러블 흔적·잡티.
 - skinType: 볼까지 번들거리면 oily, 이마·코만이면 combo, 각질·당김이 보이면 dry, 어느 쪽도 뚜렷하지 않으면 normal.
 - ageRange: 겉보기 나이대 추정(10대 후반/20대 초반/20대 중후반/30대 이상/알 수 없음). 확신이 없으면 '알 수 없음'.
-- notes: 사진에서 본 것을 근거로 한 짧은 관찰 최대 3개(존댓말, 각 40자 이내, 예: "이마와 코에 유분이 보여요"). 조명·각도 한계도 말해도 된다.
+- notes: 사진에서 본 것을 근거로 한 짧은 관찰 최대 3개(존댓말, 각 40자 이내, 예: "이마와 코에 유분이 보입니다"). 조명·각도 한계도 말해도 된다.
 - confidence: 사진 품질과 보이는 정도에 따라 low/medium/high.
 JSON만 출력.`;
 
@@ -108,18 +108,18 @@ const majority = <T,>(xs: T[]): T => {
 
 export async function POST(req: Request) {
   const key = (process.env.OPENAI_API_KEY ?? "").trim();
-  if (!key) return NextResponse.json({ error: "지금은 사진 스캔을 쓸 수 없어요." }, { status: 503 });
+  if (!key) return NextResponse.json({ error: "지금은 사진 스캔을 쓸 수 없습니다." }, { status: 503 });
   const body = await req.json().catch(() => ({}));
   const image = String(body.image ?? "");
   if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(image) || image.length > 3_000_000) {
-    return NextResponse.json({ error: "사진 형식이 맞지 않아요. 다시 찍어 주세요." }, { status: 400 });
+    return NextResponse.json({ error: "사진 형식이 맞지 않습니다. 다시 찍어 주십시오." }, { status: 400 });
   }
   const t0 = Date.now();
   // 같은 사진을 3번 동시에 판단시켜 흔들림을 줄인다(특징별 중앙값)
   const settled = await Promise.all(Array.from({ length: RUNS }, () => judgeOnce(key, image)));
   const ones = settled.map((x) => x.one).filter((x): x is One => x !== null);
   if (!ones.length) {
-    return NextResponse.json({ error: "사진을 분석하지 못했어요. 잠시 뒤 다시 시도하거나 질문으로 진단해 주세요.", detail: settled.map((x) => x.err).find(Boolean) ?? "" }, { status: 502 });
+    return NextResponse.json({ error: "사진을 분석하지 못했습니다. 잠시 뒤 다시 시도하거나 질문으로 진단해 주십시오.", detail: settled.map((x) => x.err).find(Boolean) ?? "" }, { status: 502 });
   }
   const usage = ones.some((o) => o.usage)
     ? ones.reduce<Usage>((a, o) => ({ input: a.input + (o.usage?.input ?? 0), output: a.output + (o.usage?.output ?? 0) }), { input: 0, output: 0 })

@@ -42,7 +42,7 @@ const SYSTEM = `너는 '정함 고민 상담' 에이전트야. 상대는 스킨�
 2) 필요하면 도구로 사실을 확인한다. 제품은 search_products/get_product 결과에 있는 것만 말한다. 지금 쓰는 제품이 있으면 check_current로 충돌을 본다. concern_plan으로 고민별 기본 관리법을 참고한다.
 3) answer로 답한다. 구성:
    - summary: 상황을 한 문장으로 다시 정리(공감 한 마디 포함, 과장 금지)
-   - causes: 가능성 있는 원인 1~3개. '~일 수 있어요'처럼 단정하지 않는다
+   - causes: 가능성 있는 원인 1~3개. '~일 수 있습니다'처럼 단정하지 않는다
    - doNow: 오늘부터 할 일 2~4개. 구체적으로(언제, 얼마나)
    - products: 최대 2개. 답하기 전에 search_products를 한 번은 불러서, 고민에 맞는 게 있으면 1~2개 넣는다(예: 면도 자극이면 진정·보습). 지금 쓰는 제품으로 충분할 때만 비운다. 꼭 도구 결과의 id만
    - watch: 언제쯤 다시 확인할지(보통 2~4주 단위, 과장 금지)
@@ -50,7 +50,7 @@ const SYSTEM = `너는 '정함 고민 상담' 에이전트야. 상대는 스킨�
 규칙:
 - 진단·처방·약 이름(항생제, 스테로이드, 이소트레티노인, 벤조일퍼옥사이드, 연고 등)을 말하지 않는다. 사용자가 약 이름을 먼저 말해도 그 약의 사용법·횟수·중단·병용을 안내하지 않고, 피부과 의사나 약사와 상의하도록 권한다. 제품 이유(why)에도 약 이름을 쓰지 않는다.
 - 통증이 심함, 고름, 붓기, 열감, 빠르게 번짐, 눈 주변, 진물·물집, 2주 넘게 계속 악화 → doctor.needed=true.
-- 존댓말(~요), 친구처럼 짧게. 이모지·느낌표 남발 금지. 각 항목 60자 안팎.`;
+- 합쇼체(~습니다, ~입니다)로 짧고 또렷하게. 이모지·느낌표 남발 금지. 각 항목 60자 안팎.`;
 
 const TOOLS = [
   { type: "function", function: { name: "ask_user", description: "사용자에게 탭으로 답할 수 있는 질문 하나를 한다. 이걸 부르면 이번 차례가 끝난다.", parameters: { type: "object", properties: { question: { type: "string" }, options: { type: "array", items: { type: "string" }, minItems: 2, maxItems: 5 } }, required: ["question", "options"] } } },
@@ -101,7 +101,7 @@ function getProduct(id: string) {
 }
 function checkCurrent(ctx: CounselContext, ids: string[]) {
   const list = ids.map((id) => byId.get(id)).filter(Boolean) as NonNullable<ReturnType<typeof byId.get>>[];
-  if (!list.length) return { note: "확인할 수 있는 제품이 없어요" };
+  if (!list.length) return { note: "확인할 수 있는 제품이 없습니다" };
   const r = checkProducts(list, ctx.answers ?? null);
   return list.map((p, i) => ({ id: p.id, name: `${p.brand} ${p.name}`, level: r[i].level, detail: r[i].detail }));
 }
@@ -116,7 +116,7 @@ function sanitizeAnswer(raw: Record<string, unknown>, userText: string, seen: Se
   let causes = arr(raw.causes).slice(0, 3);
   let doNow = arr(raw.doNow).slice(0, 4);
   let summary = String(raw.summary ?? "").slice(0, 160);
-  let watch = String(raw.watch ?? "").slice(0, 120) || "2주 정도 써보고 다시 확인해요.";
+  let watch = String(raw.watch ?? "").slice(0, 120) || "2주 정도 써보고 다시 확인합니다.";
   const d = (raw.doctor ?? {}) as { needed?: boolean; why?: string };
   let doctor = { needed: !!d.needed, why: String(d.why ?? "") };
 
@@ -126,16 +126,16 @@ function sanitizeAnswer(raw: Record<string, unknown>, userText: string, seen: Se
   const strip = (xs: string[]) => xs.filter((x) => !DRUG.test(x));
   causes = strip(causes);
   doNow = strip(doNow);
-  if (DRUG.test(summary)) summary = "지금 상황을 정리하면 이래요.";
-  if (DRUG.test(watch)) watch = "2주 정도 써보고 다시 확인해요.";
+  if (DRUG.test(summary)) summary = "지금 상황을 정리하면 이렇습니다.";
+  if (DRUG.test(watch)) watch = "2주 정도 써보고 다시 확인합니다.";
   if (DRUG.test(doctor.why)) doctor.why = "";
   if (causes.length + doNow.length < before || asksDrug) {
     steps.push({ kind: "policy", title: asksDrug ? "정책 검사: 약 질문이라 사용법 대신 진료·약사 상담 안내로 바꿈" : "정책 검사: 약·처방 표현을 빼고 진료 안내로 바꿈" });
-    doctor = { needed: true, why: doctor.why || "약을 쓸지, 어떻게 쓸지는 피부과 의사나 약사와 정하는 게 안전해요. 정함은 화장품 루틴만 도와드려요." };
+    doctor = { needed: true, why: doctor.why || "약을 쓸지, 어떻게 쓸지는 피부과 의사나 약사와 정하는 게 안전합니다. 정함은 화장품 루틴만 도와드립니다." };
   }
   // 진료 신호가 있는데 빠졌으면 보완
   if (RED_FLAG.test(userText) && !doctor.needed) {
-    doctor = { needed: true, why: "말씀하신 증상(통증·붓기·고름·번짐 등)은 화장품보다 피부과 진료가 먼저예요." };
+    doctor = { needed: true, why: "말씀하신 증상(통증·붓기·고름·번짐 등)은 화장품보다 피부과 진료가 먼저입니다." };
     steps.push({ kind: "policy", title: "정책 검사: 진료가 먼저인 신호를 보고 진료 안내를 추가함" });
   }
   // 제품: 도구로 확인한 실제 제품만, 최대 2개
@@ -144,11 +144,11 @@ function sanitizeAnswer(raw: Record<string, unknown>, userText: string, seen: Se
   for (const x of (Array.isArray(raw.products) ? raw.products : []) as { id?: string; why?: string }[]) {
     const p = x.id ? byId.get(String(x.id)) : undefined;
     if (!p || !seen.has(p.id) || prods.some((y) => y.id === p.id) || prods.length >= 2) { dropped++; continue; }
-    prods.push({ id: p.id, brand: p.brand, name: p.name, category: categoryLabel[p.category], price: p.price, why: (DRUG.test(String(x.why ?? "")) ? "순한 보습·진정용으로 무난해요" : String(x.why ?? "")).replace(/\b\d{8}\b/g, "").slice(0, 80), thumb: { id: p.id, brand: p.brand, name: p.name, fullName: p.fullName, category: p.category, image: p.image } });
+    prods.push({ id: p.id, brand: p.brand, name: p.name, category: categoryLabel[p.category], price: p.price, why: (DRUG.test(String(x.why ?? "")) ? "순한 보습·진정용으로 무난합니다" : String(x.why ?? "")).replace(/\b\d{8}\b/g, "").slice(0, 80), thumb: { id: p.id, brand: p.brand, name: p.name, fullName: p.fullName, category: p.category, image: p.image } });
   }
   if (dropped) steps.push({ kind: "policy", title: `정책 검사: 확인되지 않은 제품 ${dropped}개 제외` });
-  if (!doNow.length) doNow = ["오늘은 순한 세안과 보습만 하고 새 제품은 잠시 미뤄요."];
-  return { summary: summary || "말씀하신 상황을 정리했어요.", causes, doNow, products: prods, watch, doctor };
+  if (!doNow.length) doNow = ["오늘은 순한 세안과 보습만 하고 새 제품은 잠시 미룹니다."];
+  return { summary: summary || "말씀하신 상황을 정리했습니다.", causes, doNow, products: prods, watch, doctor };
 }
 
 type Msg = { role: string; content?: string | null; tool_calls?: { id: string; function: { name: string; arguments: string } }[]; tool_call_id?: string };
@@ -203,10 +203,10 @@ export async function counsel(history: ChatTurn[], ctx: CounselContext, key: str
         const options = (Array.isArray(args.options) ? args.options : []).map(String).filter(Boolean).slice(0, 5);
         const question = String(args.question ?? "").slice(0, 100);
         if (question && options.length >= 2) {
-          steps.push({ kind: "think", title: "상황을 더 알아야 해서 질문을 골랐어요", detail: question });
+          steps.push({ kind: "think", title: "상황을 더 알아야 해서 질문을 골랐습니다", detail: question });
           return { type: "question", question, options, steps, usage };
         }
-        messages.push({ role: "tool", tool_call_id: call.id, content: JSON.stringify({ error: "질문과 보기 2개 이상이 필요해요" }) });
+        messages.push({ role: "tool", tool_call_id: call.id, content: JSON.stringify({ error: "질문과 보기 2개 이상이 필요합니다" }) });
         continue;
       }
       if (name === "answer") {
@@ -237,5 +237,5 @@ export async function counsel(history: ChatTurn[], ctx: CounselContext, key: str
       messages.push({ role: "tool", tool_call_id: call.id, content: JSON.stringify(result) });
     }
   }
-  return { type: "error", message: "답을 정리하지 못했어요. 다시 시도해 주세요." };
+  return { type: "error", message: "답을 정리하지 못했습니다. 다시 시도해 주십시오." };
 }

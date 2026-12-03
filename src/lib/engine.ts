@@ -48,7 +48,7 @@ export function scoreProduct(p: Product, a: Answers): { score: number; reasons: 
   if (!p.allSkin && p.skin.includes(skin)) reasons.push(`제조사 표기 ${skinTypeLabel[skin]} 피부용`);
   if ((skin === "oily" || skin === "combo") && p.texture === "rich") {
     score -= 16;
-    warnings.push("제형이 무거운 편이라 번들거릴 수 있어요");
+    warnings.push("제형이 무거운 편이라 번들거릴 수 있습니다");
   }
   if ((skin === "oily" || skin === "combo") && p.texture === "light") score += 8;
   if (skin === "dry" && p.texture === "rich") score += 10;
@@ -71,7 +71,7 @@ export function scoreProduct(p: Product, a: Answers): { score: number; reasons: 
   // 각질 케어 성분이 앞쪽에 있는 바르는 제품: 입문자는 감점, 사용법 안내
   const leaveOnExf = p.category !== "cleanser" && p.activeStrong.some((x) => x === "aha" || x === "bha");
   if (leaveOnExf) {
-    warnings.push("각질 케어 성분이 앞쪽에 있어요. 처음엔 이틀에 한 번, 저녁에만 써 보세요");
+    warnings.push("각질 케어 성분이 앞쪽에 있습니다. 처음엔 이틀에 한 번, 저녁에만 써 보십시오");
     if (a.current === "none" || a.current === "aio") score -= 12;
   }
 
@@ -91,7 +91,7 @@ export function scoreProduct(p: Product, a: Answers): { score: number; reasons: 
   } else {
     score -= p.irritation * (a.sensitive === "sometimes" ? 3 : 1);
   }
-  if (p.irritation >= 4) warnings.push("향·자극 가능 성분이 여럿 들어 있어요");
+  if (p.irritation >= 4) warnings.push("향·자극 가능 성분이 여럿 들어 있습니다");
 
   // 4) 면도
   if (a.shave === "daily" && p.category !== "sun" && p.category !== "cleanser") {
@@ -155,9 +155,9 @@ function routineConflicts(list: Product[]) {
   const has = (x: IngGroup) => list.filter((p) => p.activeStrong.includes(x));
   const ret = has("retinoid");
   const exf = [...has("bha"), ...has("aha")];
-  if (ret.length && exf.length) notes.push("레티노이드와 각질 케어(AHA·BHA) 제품이 함께 있어요. 같은 날 겹치지 말고 번갈아 쓰세요.");
-  if (ret.length) notes.push(`${ret.map((p) => p.name).join(", ")}은(는) 저녁에만 쓰세요.`);
-  if (exf.length && !list.some((p) => p.category === "sun")) notes.push("각질 케어 성분은 햇빛에 예민해질 수 있어 선크림이 꼭 필요해요.");
+  if (ret.length && exf.length) notes.push("레티노이드와 각질 케어(AHA·BHA) 제품이 함께 있습니다. 같은 날 겹치지 말고 번갈아 쓰십시오.");
+  if (ret.length) notes.push(`${ret.map((p) => p.name).join(", ")}은(는) 저녁에만 쓰십시오.`);
+  if (exf.length && !list.some((p) => p.category === "sun")) notes.push("각질 케어 성분은 햇빛에 예민해질 수 있어 선크림이 꼭 필요합니다.");
   return notes;
 }
 
@@ -167,7 +167,7 @@ export function buildRoutine(a: Answers): Routine {
   if (r.overBudget && plan !== "min") {
     const m = buildFor(a, "min");
     if (!m.overBudget) {
-      m.notes.unshift("원하는 단계로는 예산을 넘어서, 예산에 맞게 세안·올인원·선크림 3단계로 줄였어요.");
+      m.notes.unshift("원하는 단계로는 예산을 넘어서, 예산에 맞게 세안·올인원·선크림 3단계로 줄였습니다.");
       return m;
     }
   }
@@ -225,10 +225,10 @@ function buildFor(a: Answers, plan: NonNullable<Answers["steps"]>): Routine {
   const picks: Pick[] = (best ?? soft ?? []) as Pick[];
   const total = picks.reduce((s, p) => s + p.product.price, 0);
   const notes: string[] = [];
-  if (!best) notes.push("예산 안에 들어오는 조합이 없어요. 예산을 조금 넘더라도 피부에 맞는 쪽을 우선했어요.");
-  if (sensitive) notes.push("예민한 편이라 각질 케어·레티노이드 성분이 앞쪽에 있는 제품은 뺐어요. 새 제품은 턱선에 먼저 2~3일 테스트해 보세요.");
+  if (!best) notes.push("예산 안에 들어오는 조합이 없습니다. 예산을 조금 넘더라도 피부에 맞는 쪽을 우선했습니다.");
+  if (sensitive) notes.push("예민한 편이라 각질 케어·레티노이드 성분이 앞쪽에 있는 제품은 뺐습니다. 새 제품은 턱선에 먼저 2~3일 테스트해 보십시오.");
   notes.push(...routineConflicts(picks.map((p) => p.product)));
-  if (a.concerns.includes("trouble") && a.sensitive === "often") notes.push("트러블이 계속되거나 심해지면 화장품보다 피부과 진료가 먼저예요.");
+  if (a.concerns.includes("trouble") && a.sensitive === "often") notes.push("트러블이 계속되거나 심해지면 화장품보다 피부과 진료가 먼저입니다.");
 
   return { skin, sensitive, steps, picks, total, overBudget: !best, candidates, excluded, notes, plan, special: specialCare(a, picks.map((p) => p.product)) };
 }
@@ -306,50 +306,50 @@ export function checkProducts(list: Product[], a: Answers | null): CheckResult[]
       const skin = skinTypeOf(a);
       if (!p.skin.includes(skin)) {
         bump("caution");
-        detail.push(`제조사가 표기한 대상 피부(${p.spec})가 ${skinTypeLabel[skin]} 피부와 달라요.`);
+        detail.push(`제조사가 표기한 대상 피부(${p.spec})가 ${skinTypeLabel[skin]} 피부와 다릅니다.`);
       }
       if ((skin === "oily" || skin === "combo") && p.texture === "rich") {
         bump("caution");
-        detail.push("버터·밀폐 보습 성분이 앞쪽에 있어 번들거림이 늘 수 있어요.");
+        detail.push("버터·밀폐 보습 성분이 앞쪽에 있어 번들거림이 늘 수 있습니다.");
       }
       if (isSensitive(a)) {
         if (p.activeStrong.length) {
           bump("bad");
-          detail.push(`${p.activeStrong.map(g).join(", ")} 성분이 들어 있어요. 예민하면 매일 쓰기보다 주 2~3회로 줄여 보세요.`);
+          detail.push(`${p.activeStrong.map(g).join(", ")} 성분이 들어 있습니다. 예민하면 매일 쓰기보다 주 2~3회로 줄여 보십시오.`);
         }
         if (p.irritation >= 3) {
           bump("caution");
-          detail.push("향료·알레르기 유발 향 성분·에탄올 등 자극 가능 성분이 있어요.");
+          detail.push("향료·알레르기 유발 향 성분·에탄올 등 자극 가능 성분이 있습니다.");
         }
       }
       const hit = a.concerns.filter((c) => p.concerns.includes(c));
-      if (hit.length) detail.push(`${hit.map((c) => concernLabel[c]).join(", ")} 고민에 맞는 성분이 있어요.`);
+      if (hit.length) detail.push(`${hit.map((c) => concernLabel[c]).join(", ")} 고민에 맞는 성분이 있습니다.`);
     }
     const ret = actives("retinoid");
     const exf = [...actives("bha"), ...actives("aha")];
     if (p.activeStrong.includes("retinoid") && exf.length) {
       bump("bad");
-      detail.push(`레티노이드와 각질 케어 제품(${exf.map((x) => x.name).join(", ")})을 함께 쓰고 있어요. 같은 날 겹치지 말고 번갈아 쓰세요.`);
+      detail.push(`레티노이드와 각질 케어 제품(${exf.map((x) => x.name).join(", ")})을 함께 쓰고 있습니다. 같은 날 겹치지 말고 번갈아 쓰십시오.`);
     }
     if ((p.activeStrong.includes("bha") || p.activeStrong.includes("aha")) && ret.length && !p.activeStrong.includes("retinoid")) {
       bump("bad");
-      detail.push("레티노이드 제품과 같은 날 쓰면 자극이 겹칠 수 있어요.");
+      detail.push("레티노이드 제품과 같은 날 쓰면 자극이 겹칠 수 있습니다.");
     }
     if (exf.length > 1 && exf.includes(p)) {
       bump("caution");
-      detail.push(`각질 케어 성분 제품이 ${exf.length}개예요. 하나로 줄여도 충분해요.`);
+      detail.push(`각질 케어 성분 제품이 ${exf.length}개입니다. 하나로 줄여도 충분합니다.`);
     }
     if (p.activeStrong.includes("vitc") && exf.length && !exf.includes(p)) {
       bump("caution");
-      detail.push("순수 비타민C는 AHA·BHA와 같은 시간대에 쓰면 따가울 수 있어요. 아침·저녁으로 나눠 쓰세요.");
+      detail.push("순수 비타민C는 AHA·BHA와 같은 시간대에 쓰면 따가울 수 있습니다. 아침·저녁으로 나눠 쓰십시오.");
     }
     const same = list.filter((x) => x.category === p.category);
     if (same.length > 1 && p.category !== "serum") {
       bump("caution");
-      detail.push(`${categoryLabel[p.category]} 제품이 ${same.length}개예요. 하나만 써도 충분해요.`);
+      detail.push(`${categoryLabel[p.category]} 제품이 ${same.length}개입니다. 하나만 써도 충분합니다.`);
     }
-    if (!detail.length) detail.push("특별히 걸리는 점은 없어요.");
-    const title = level === "good" ? "잘 맞아요" : level === "caution" ? "확인 필요" : "주의";
+    if (!detail.length) detail.push("특별히 걸리는 점은 없습니다.");
+    const title = level === "good" ? "잘 맞습니다" : level === "caution" ? "확인 필요" : "주의";
     return { level, title, detail };
   });
 }
@@ -375,12 +375,12 @@ export function decodeAnswers(code: string): Answers | null {
 // 피부에 미치는 영향이 큰 기본 단계부터. 고민이 있으면 그 고민을 직접 다루는 단계를 앞으로 당긴다.
 const BUY_BASE: Partial<Record<Category, number>> = { sun: 1, moisturizer: 2, allinone: 2, cleanser: 3, serum: 4, toner: 5 };
 const BUY_WHY: Partial<Record<Category, string>> = {
-  sun: "자외선은 트러블 자국·잡티를 짙게 만들어요. 다른 걸 아껴도 이건 먼저예요.",
-  moisturizer: "피부가 버티는 힘(장벽)을 지키는 단계예요. 건조·트러블 모두 여기서 시작해요.",
-  allinone: "스킨·로션을 한 번에. 단계를 줄여도 보습은 빠지면 안 돼요.",
-  cleanser: "지금 쓰는 세안제가 순하면 다 쓸 때까지 그대로 써도 돼요.",
-  serum: "고민을 직접 다루는 단계예요. 기본이 갖춰진 다음에 더하면 효과를 보기 쉬워요.",
-  toner: "있으면 좋지만 없어도 루틴이 무너지지 않아요. 가장 나중에 사도 돼요.",
+  sun: "자외선은 트러블 자국·잡티를 짙게 만듭니다. 다른 걸 아껴도 이건 먼저입니다.",
+  moisturizer: "피부가 버티는 힘(장벽)을 지키는 단계입니다. 건조·트러블 모두 여기서 시작합니다.",
+  allinone: "스킨·로션을 한 번에. 단계를 줄여도 보습은 빠지면 안 됩니다.",
+  cleanser: "지금 쓰는 세안제가 순하면 다 쓸 때까지 그대로 써도 됩니다.",
+  serum: "고민을 직접 다루는 단계입니다. 기본이 갖춰진 다음에 더하면 효과를 보기 쉽습니다.",
+  toner: "있으면 좋지만 없어도 루틴이 무너지지 않습니다. 가장 나중에 사도 됩니다.",
 };
 
 export type BuyStep = { pick: Pick; order: number; why: string; cumulative: number; withinBudget: boolean };
@@ -396,7 +396,7 @@ export function buyOrder(picks: Pick[], budget: number, a: Answers): BuyStep[] {
   return sorted.map((pick, i) => {
     cum += pick.product.price;
     const why = concernDriven(pick.product) && pick.product.category === "serum"
-      ? `${a.concerns.map((c) => concernLabel[c]).join("·")} 고민을 직접 다루는 단계라 앞으로 당겼어요.`
+      ? `${a.concerns.map((c) => concernLabel[c]).join("·")} 고민을 직접 다루는 단계라 앞으로 당겼습니다.`
       : BUY_WHY[pick.product.category] ?? "";
     return { pick, order: i + 1, why, cumulative: cum, withinBudget: cum <= budget };
   });
@@ -423,7 +423,7 @@ export function reviewCurrent(items: MineItem[], a: Answers): MineReview {
   const byProd = new Map(known.map((p, i) => [p.id, checks[i]]));
   const rows = items.map((item, i) => {
     const p = prods[i];
-    if (!p) return { item, product: null, level: "unknown" as const, notes: ["목록에 없는 제품이라 성분은 보지 못했어요. 종류와 순서만 봤어요."] };
+    if (!p) return { item, product: null, level: "unknown" as const, notes: ["목록에 없는 제품이라 성분은 보지 못했습니다. 종류와 순서만 봤습니다."] };
     const c = byProd.get(p.id)!;
     return { item, product: p, level: c.level, notes: c.detail };
   });
@@ -434,19 +434,19 @@ export function reviewCurrent(items: MineItem[], a: Answers): MineReview {
   for (let i = 0; i < seq.length - 1; i++) {
     const x = seq[i], y = seq[i + 1];
     if ((APPLY_ORDER[x] ?? 0) > (APPLY_ORDER[y] ?? 0)) {
-      if (x === "sun") orderIssues.push("선크림을 다른 제품보다 먼저 바르고 있어요. 선크림은 아침 마지막 단계여야 막이 제대로 생겨요.");
-      else if (isMoist(x) && y === "serum") orderIssues.push("크림·로션 다음에 세럼을 바르고 있어요. 묽은 세럼을 먼저, 크림은 나중에 발라야 흡수가 잘 돼요.");
-      else orderIssues.push(`${categoryLabel[x]} 단계를 ${categoryLabel[y]} 단계보다 먼저 하고 있어요. 보통 묽은 것부터 진한 것 순서예요.`);
+      if (x === "sun") orderIssues.push("선크림을 다른 제품보다 먼저 바르고 있습니다. 선크림은 아침 마지막 단계여야 막이 제대로 생깁니다.");
+      else if (isMoist(x) && y === "serum") orderIssues.push("크림·로션 다음에 세럼을 바르고 있습니다. 묽은 세럼을 먼저, 크림은 나중에 발라야 흡수가 잘 됩니다.");
+      else orderIssues.push(`${categoryLabel[x]} 단계를 ${categoryLabel[y]} 단계보다 먼저 하고 있습니다. 보통 묽은 것부터 진한 것 순서입니다.`);
     }
   }
-  if (seq.includes("cleanser") && seq[0] !== "cleanser") orderIssues.push("세안은 가장 먼저 해야 해요. 세안 전에 바른 제품은 씻겨 나가요.");
+  if (seq.includes("cleanser") && seq[0] !== "cleanser") orderIssues.push("세안은 가장 먼저 해야 합니다. 세안 전에 바른 제품은 씻겨 나갑니다.");
 
   // 빠진 단계
   const cats = new Set(items.map((it) => it.cat));
   const missing: MineReview["missing"] = [];
-  if (!cats.has("sun")) missing.push({ cat: "sun", why: "선크림이 없어요. 트러블 자국과 잡티를 짙게 만드는 자외선을 막는, 가장 효과가 큰 단계예요." });
-  if (!cats.has("moisturizer") && !cats.has("allinone")) missing.push({ cat: "moisturizer", why: "보습 단계가 없어요. 번들거려도 보습을 빼면 피부가 기름을 더 내는 경우가 많아요." });
-  if (!cats.has("cleanser")) missing.push({ cat: "cleanser", why: "세안제가 없어요. 물 세안만으로는 선크림·피지가 남기 쉬워요." });
+  if (!cats.has("sun")) missing.push({ cat: "sun", why: "선크림이 없습니다. 트러블 자국과 잡티를 짙게 만드는 자외선을 막는, 가장 효과가 큰 단계입니다." });
+  if (!cats.has("moisturizer") && !cats.has("allinone")) missing.push({ cat: "moisturizer", why: "보습 단계가 없습니다. 번들거려도 보습을 빼면 피부가 기름을 더 내는 경우가 많습니다." });
+  if (!cats.has("cleanser")) missing.push({ cat: "cleanser", why: "세안제가 없습니다. 물 세안만으로는 선크림·피지가 남기 쉽습니다." });
 
   // 그대로 써도 되는 종류: 문제없는 제품이 있는 종류(모르는 제품은 판단 보류)
   const keep = Array.from(new Set(rows.filter((r) => r.level === "good" && r.product).map((r) => (isMoist(r.item.cat) ? "moisturizer" : r.item.cat))));
@@ -455,11 +455,11 @@ export function reviewCurrent(items: MineItem[], a: Answers): MineReview {
   const caution = rows.filter((r) => r.level === "caution").length;
   const good = rows.filter((r) => r.level === "good").length;
   const parts: string[] = [];
-  if (good) parts.push(`${good}개는 지금 피부에 잘 맞아요`);
-  if (bad + caution) parts.push(`${bad + caution}개는 바꾸거나 쓰는 법을 조정하면 좋아요`);
-  if (orderIssues.length) parts.push("바르는 순서도 고칠 데가 있어요");
-  if (missing.length) parts.push(`${missing.map((m) => categoryLabel[m.cat]).join("·")} 단계가 빠져 있어요`);
-  const summary = parts.length ? parts.join(", ") + "." : "지금 루틴에 크게 걸리는 점은 없어요.";
+  if (good) parts.push(`${good}개는 지금 피부에 잘 맞습니다`);
+  if (bad + caution) parts.push(`${bad + caution}개는 바꾸거나 쓰는 법을 조정하면 좋습니다`);
+  if (orderIssues.length) parts.push("바르는 순서도 고칠 데가 있습니다");
+  if (missing.length) parts.push(`${missing.map((m) => categoryLabel[m.cat]).join("·")} 단계가 빠져 있습니다`);
+  const summary = parts.length ? parts.join(", ") + "." : "지금 루틴에 크게 걸리는 점은 없습니다.";
 
   return { items: rows, keep, orderIssues, missing, summary };
 }

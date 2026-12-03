@@ -56,7 +56,7 @@ export default function Reminders({ items, startKey, today }: Props) {
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     track("calendar_add", { via: "ics", am: t.am, pm: t.pm, n: evs.length });
-    setDone("파일을 열면 캘린더 앱이 '추가'를 물어봐요. 추가하면 고른 시간에 캘린더가 알려줘요.");
+    setDone("파일을 열면 캘린더 앱이 '추가'를 물어봅니다. 추가하면 고른 시간에 캘린더가 알려줍니다.");
   };
 
   const hourOf = (x: string | null, d: number) => (x ? Number(x.split(":")[0]) : d);
@@ -69,7 +69,7 @@ export default function Reminders({ items, startKey, today }: Props) {
       {open && (
         <div className="mt-3 rounded-2xl border border-line p-5 text-[14px]">
           <fieldset>
-            <legend className="font-bold">언제 알려드릴까요?</legend>
+            <legend className="font-bold">언제 알려드리겠습니까?</legend>
             <div className="mt-3 flex flex-wrap items-center gap-4">
               <label className="flex items-center gap-2">
                 아침
@@ -100,7 +100,7 @@ export default function Reminders({ items, startKey, today }: Props) {
             <div className="mt-4">
               <p className="text-steel">
                 남은 4주 동안의 {[t.am && "아침", t.pm && "저녁"].filter(Boolean).join("·") || "루틴"} 일정
-                {extra > 0 && `과 점검·재구매 날 ${extra}개`}를 캘린더에 넣어요. 알림은 캘린더 앱이 보내서 로그인이나 알림 허용이 따로 필요 없어요.
+                {extra > 0 && `과 점검·재구매 날 ${extra}개`}를 캘린더에 넣습니다. 알림은 캘린더 앱이 보내서 로그인이나 알림 허용이 따로 필요 없습니다.
               </p>
               {!none && (
                 <ul className="mt-3 space-y-1 rounded-xl bg-fog px-4 py-3 text-[13px] text-steel">
@@ -109,7 +109,7 @@ export default function Reminders({ items, startKey, today }: Props) {
                 </ul>
               )}
               {none ? (
-                <p className="mt-3 text-steel">아침이나 저녁 중 하나는 골라야 일정을 만들 수 있어요.</p>
+                <p className="mt-3 text-steel">아침이나 저녁 중 하나는 골라야 일정을 만들 수 있습니다.</p>
               ) : (
                 <div className="mt-4 flex flex-wrap gap-2">
                   <button type="button" onClick={downloadIcs} className="btn-primary h-10 px-4 text-[14px]">아이폰·삼성 캘린더에 넣기</button>
@@ -121,12 +121,12 @@ export default function Reminders({ items, startKey, today }: Props) {
                 </div>
               )}
               {done && <p role="status" className="mt-3 text-[13px] text-steel">{done}</p>}
-              <p className="mt-3 text-[12.5px] text-mist">구글 캘린더는 아침·저녁 반복 일정만 넣어져요. 점검·재구매 날까지 넣으려면 파일로 넣어 주세요. 루틴 제품이 바뀌면 다시 넣어 주세요.</p>
+              <p className="mt-3 text-[12.5px] text-mist">구글 캘린더는 아침·저녁 반복 일정만 넣어집니다. 점검·재구매 날까지 넣으려면 파일로 넣어 주십시오. 루틴 제품이 바뀌면 다시 넣어 주십시오.</p>
             </div>
           ) : (
             <div className="mt-4">
               <PushSettings embedded amHour={hourOf(t.am, 8)} pmHour={hourOf(t.pm, 22)} />
-              <p className="mt-3 text-[12.5px] text-mist">웹 알림은 로그인과 알림 허용이 필요하고, 브라우저·기기에 따라 늦게 오거나 안 올 수 있어요. 확실하게 받으려면 캘린더를 추천해요.</p>
+              <p className="mt-3 text-[12.5px] text-mist">웹 알림은 로그인과 알림 허용이 필요하고, 브라우저·기기에 따라 늦게 오거나 안 올 수 있습니다. 확실하게 받으려면 캘린더를 추천합니다.</p>
             </div>
           )}
         </div>

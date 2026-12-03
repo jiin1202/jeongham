@@ -29,8 +29,8 @@ export default function ComparePage() {
   if (!items.length) {
     return (
       <div className="page max-w-[640px] py-16">
-        <h1 className="text-[32px] font-extrabold tracking-[-0.04em]">비교함이 비어 있어요</h1>
-        <p className="mt-3 text-[15px] leading-7 text-steel">제품 목록이나 상세 페이지에서 &lsquo;+비교&rsquo;를 눌러 최대 3개까지 담아 보세요. 같은 기준으로 나란히 보여드려요.</p>
+        <h1 className="h1">비교함, 아직 비어 있습니다</h1>
+        <p className="mt-3 text-[15px] leading-7 text-steel">제품 목록이나 상세 페이지에서 &lsquo;+비교&rsquo;를 눌러 최대 3개까지 담아 보십시오. 같은 기준으로 나란히 보여 드립니다.</p>
         <Link href="/products/" className="btn-primary mt-8">제품 보러 가기</Link>
       </div>
     );
@@ -51,9 +51,9 @@ export default function ComparePage() {
     {
       k: a ? `내 피부엔? (${skinTypeLabel[skinTypeOf(a)]})` : "내 피부엔?",
       cell: (p) => {
-        if (!a) return <Link href="/check/" className="text-[13px] font-semibold underline underline-offset-4">진단하면 알려드려요</Link>;
+        if (!a) return <Link href="/check/" className="text-[13px] font-semibold underline underline-offset-4">진단하면 알려 드립니다</Link>;
         const s = fit(p);
-        if (!s) return <span className="text-rose">예민하다고 답해서 추천에서 빼요</span>;
+        if (!s) return <span className="text-rose">예민하다고 답해서 추천에서 뺍니다</span>;
         const good = s.score >= 30 && s.warnings.length === 0;
         return (
           <span>
@@ -79,9 +79,9 @@ export default function ComparePage() {
 
   return (
     <div className="page pb-16 pt-10 sm:pt-14">
-      <h1 className="text-[32px] font-extrabold tracking-[-0.04em] sm:text-[38px]">비교하기</h1>
-      <p className="mt-2 text-[15px] text-steel">같은 기준으로 나란히 놓고, 항목마다 더 나은 쪽에 노란 표시를 했어요.</p>
-      {mixedCats && <p className="mt-3 rounded-xl bg-amber-wash px-4 py-2.5 text-[13.5px] text-amber">종류가 다른 제품이 섞여 있어요. 같은 종류끼리 비교해야 정확해요.</p>}
+      <h1 className="h1">제품 비교, 나란히 보여 드립니다</h1>
+      <p className="mt-2 text-[15px] text-steel">같은 기준으로 나란히 놓고, 항목마다 더 나은 쪽에 노란 표시를 했습니다.</p>
+      {mixedCats && <p className="mt-3 rounded-xl bg-amber-wash px-4 py-2.5 text-[13.5px] text-amber">종류가 다른 제품이 섞여 있습니다. 같은 종류끼리 비교해야 정확합니다.</p>}
 
       <div className="mt-6 overflow-x-auto">
         <table className="w-full min-w-[520px] border-separate border-spacing-0 text-left text-[14px]">

@@ -5,20 +5,20 @@ import Link from "next/link";
 import { track } from "@/lib/track";
 
 const TASKS = [
-  { k: "check", t: "1분 진단 하기", d: "내 피부와 고민을 답하면 루틴이 나와요.", href: "/check/" },
-  { k: "result", t: "추천 결과 보고 루틴 저장", d: "결과 화면 아래 '이 루틴으로 정함'을 눌러요.", href: "/check/" },
-  { k: "counsel", t: "고민 상담 한 번 해보기", d: "지금 신경 쓰이는 피부 고민을 하나 골라 보세요.", href: "/counsel/" },
-  { k: "me", t: "내 루틴에서 오늘 체크", d: "아침이나 저녁 루틴을 체크해요. 알림 설정도 열어 보세요.", href: "/me/" },
+  { k: "check", t: "1분 진단 하기", d: "내 피부와 고민을 답하면 루틴이 나옵니다.", href: "/check/" },
+  { k: "result", t: "추천 결과 보고 루틴 저장", d: "결과 화면 아래 '이 루틴으로 정함'을 누릅니다.", href: "/check/" },
+  { k: "counsel", t: "고민 상담 한 번 해보기", d: "지금 신경 쓰이는 피부 고민을 하나 골라 보십시오.", href: "/counsel/" },
+  { k: "me", t: "내 루틴에서 오늘 체크", d: "아침이나 저녁 루틴을 체크합니다. 알림 설정도 열어 보십시오.", href: "/me/" },
 ];
 
 const Q = [
-  { k: "easy", t: "내 피부에 뭘 써야 할지 정하기가 쉬워졌나요?", type: "scale" },
-  { k: "trust", t: "추천 이유(성분·피부 타입 설명)가 믿을 만했나요?", type: "scale" },
-  { k: "counsel", t: "고민 상담 답이 도움이 됐나요?", type: "scale" },
-  { k: "again", t: "4주 동안 이 루틴을 써볼 생각이 있나요?", type: "scale" },
+  { k: "easy", t: "내 피부에 뭘 써야 할지 정하기가 쉬워졌습니까?", type: "scale" },
+  { k: "trust", t: "추천 이유(성분·피부 타입 설명)가 믿을 만했습니까?", type: "scale" },
+  { k: "counsel", t: "고민 상담 답이 도움이 됐습니까?", type: "scale" },
+  { k: "again", t: "4주 동안 이 루틴을 써볼 생각이 있습니까?", type: "scale" },
   { k: "best", t: "가장 좋았던 기능 하나는?", type: "pick", options: ["1분 진단·추천", "지금 쓰는 제품 검사", "고민 상담", "루틴 체크·알림", "제품 목록·성분 보기"] },
 ] as const;
-const SCALE = ["전혀 아니에요", "아니에요", "보통", "그래요", "매우 그래요"];
+const SCALE = ["전혀 아닙니다", "아닙니다", "보통", "그렇습니다", "매우 그렇습니다"];
 const KEY = "jh.beta";
 
 export default function BetaPage() {
@@ -53,8 +53,8 @@ export default function BetaPage() {
 
   return (
     <div className="page max-w-[680px] pb-12 pt-10 sm:pt-14">
-      <h1 className="text-[32px] font-extrabold leading-tight tracking-[-0.04em] sm:text-[38px]">정함 10분 테스트</h1>
-      <p className="mt-3 text-[16px] leading-7 text-steel">아래 네 가지를 순서대로 해보고, 마지막에 1분 설문만 남겨 주세요. 이름·연락처는 받지 않고, 답은 익명으로만 모아요.</p>
+      <h1 className="h1">10분 테스트, 솔직한 의견을 부탁드립니다</h1>
+      <p className="mt-3 text-[16px] leading-7 text-steel">아래 네 가지를 순서대로 해보고, 마지막에 1분 설문만 남겨 주십시오. 이름·연락처는 받지 않고, 답은 익명으로만 모읍니다.</p>
 
       <ol className="mt-8 space-y-3">
         {TASKS.map((x, i) => (
@@ -72,7 +72,7 @@ export default function BetaPage() {
       <section className="mt-10" aria-labelledby="sv-h">
         <h2 id="sv-h" className="text-[22px] font-extrabold tracking-[-0.03em]">1분 설문</h2>
         {sent ? (
-          <p role="status" className="mt-4 rounded-2xl bg-lemon-wash px-5 py-4 text-[15px]">고마워요. 답이 잘 들어갔어요.</p>
+          <p role="status" className="mt-4 rounded-2xl bg-lemon-wash px-5 py-4 text-[15px]">고맙습니다. 답이 잘 들어갔습니다.</p>
         ) : (
           <div className="mt-4 space-y-6">
             {Q.map((q, i) => (
@@ -93,10 +93,10 @@ export default function BetaPage() {
             ))}
             <label className="block">
               <span className="text-[15px] font-semibold">6. 불편했거나 바라는 점 (선택)</span>
-              <textarea value={note} onChange={(e) => setNote(e.target.value)} maxLength={200} rows={3} placeholder="개인정보는 적지 말아 주세요." className="mt-2 w-full rounded-xl border border-line p-3 text-[14px]" />
+              <textarea value={note} onChange={(e) => setNote(e.target.value)} maxLength={200} rows={3} placeholder="개인정보는 적지 말아 주십시오." className="mt-2 w-full rounded-xl border border-line p-3 text-[14px]" />
             </label>
             <button type="button" onClick={submit} disabled={!ready} className="btn-primary h-12 px-6 disabled:opacity-40">설문 보내기</button>
-            {!ready && <p className="text-[13px] text-mist">1~5번에 모두 답하면 보낼 수 있어요.</p>}
+            {!ready && <p className="text-[13px] text-mist">1~5번에 모두 답하면 보낼 수 있습니다.</p>}
           </div>
         )}
       </section>

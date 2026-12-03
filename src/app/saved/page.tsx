@@ -35,13 +35,13 @@ export default function SavedPage() {
     await saveSaved(next);
     setRoutine(next);
     track("wish_to_routine", { id: p.id, replaced: old ?? null });
-    setMsg(old ? `${byId.get(old)?.name} 대신 ${p.name}을(를) 루틴에 넣었어요.` : `${p.name}을(를) 루틴에 더했어요.`);
+    setMsg(old ? `${byId.get(old)?.name} 대신 ${p.name}을(를) 루틴에 넣었습니다.` : `${p.name}을(를) 루틴에 더했습니다.`);
   };
 
   return (
     <div className="page max-w-[860px] pb-16 pt-10 sm:pt-14">
-      <h1 className="text-[32px] font-extrabold tracking-[-0.04em] sm:text-[38px]">찜한 제품</h1>
-      <p className="mt-2 text-[15px] text-steel">이 기기에 저장돼요. 같은 종류끼리 비교함에 담아 보고, 고른 건 내 루틴에 바로 넣을 수 있어요.</p>
+      <h1 className="h1">찜한 제품, 한곳에 모았습니다</h1>
+      <p className="mt-2 text-[15px] text-steel">이 기기에 저장됩니다. 같은 종류끼리 비교함에 담아 보고, 고른 건 내 루틴에 바로 넣을 수 있습니다.</p>
       {msg && (
         <p role="status" className="mt-4 rounded-xl bg-lemon-wash px-4 py-3 text-[14px]">
           {msg} <Link href="/me/" className="font-semibold underline underline-offset-4">내 루틴 보기</Link>
@@ -50,7 +50,7 @@ export default function SavedPage() {
 
       {!items.length ? (
         <div className="mt-8 rounded-2xl border border-dashed border-line px-6 py-14 text-center text-steel">
-          아직 찜한 제품이 없어요. 제품 카드의 ♡를 눌러 보세요.
+          아직 찜한 제품이 없습니다. 제품 카드의 ♡를 눌러 보십시오.
           <div><Link href="/products/" className="btn-primary mt-6">제품 보러 가기</Link></div>
         </div>
       ) : (
@@ -97,7 +97,7 @@ export default function SavedPage() {
                       <button type="button" onClick={() => toggleCompare(p.id)} className={`btn h-9 px-3 text-[13px] ${cmp.includes(p.id) ? "bg-ink text-white" : ""}`}>{cmp.includes(p.id) ? "비교함에 담김" : "+비교"}</button>
                       {routine ? (
                         old === p.id ? (
-                          <span className="flex h-9 items-center px-2 text-[13px] text-lemon-ink">내 루틴에 있어요</span>
+                          <span className="flex h-9 items-center px-2 text-[13px] text-lemon-ink">내 루틴에 있습니다</span>
                         ) : (
                           <button type="button" onClick={() => putInRoutine(p)} className="btn-primary h-9 px-3 text-[13px]">
                             {old ? `루틴의 ${byId.get(old)?.name.slice(0, 12)} 대신 쓰기` : "내 루틴에 넣기"}

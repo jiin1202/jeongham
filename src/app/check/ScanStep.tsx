@@ -96,20 +96,20 @@ export default function ScanStep({ onDone, onSkip, mode = "check", last }: Props
     v.muted = true;
     v.setAttribute("playsinline", "true");
     v.srcObject = stream.current;
-    const go = () => v.play().catch(() => setErr("카메라 화면을 띄우지 못했어요. '취소' 후 '앨범에서 고르기'를 써 주세요."));
+    const go = () => v.play().catch(() => setErr("카메라 화면을 띄우지 못했습니다. '취소' 후 '앨범에서 고르기'를 써 주십시오."));
     v.onloadedmetadata = go;
     go();
   }, [cam]);
 
   const startCam = async () => {
     setErr(null);
-    if (!navigator.mediaDevices?.getUserMedia) return setErr("이 브라우저에서는 바로 촬영을 쓸 수 없어요. 아래 '앨범에서 고르기'를 눌러 주세요.");
+    if (!navigator.mediaDevices?.getUserMedia) return setErr("이 브라우저에서는 바로 촬영을 쓸 수 없습니다. 아래 '앨범에서 고르기'를 눌러 주십시오.");
     try {
       const st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 1280 } }, audio: false });
       stream.current = st;
       setCam(true);
     } catch {
-      setErr("카메라를 켜지 못했어요. 브라우저 주소창의 카메라 허용을 확인하거나, '앨범에서 고르기'를 눌러 주세요.");
+      setErr("카메라를 켜지 못했습니다. 브라우저 주소창의 카메라 허용을 확인하거나, '앨범에서 고르기'를 눌러 주십시오.");
     }
   };
 
@@ -127,8 +127,8 @@ export default function ScanStep({ onDone, onSkip, mode = "check", last }: Props
     setWarn(null);
     try {
       const q = await quality(url);
-      if (q === "dark") setWarn("사진이 어두워요. 창가나 밝은 조명 앞에서 다시 찍으면 더 정확해요.");
-      else if (q === "blurry") setWarn("사진이 조금 흐려 보여요. 흔들리지 않게 다시 찍으면 더 정확해요.");
+      if (q === "dark") setWarn("사진이 어둡습니다. 창가나 밝은 조명 앞에서 다시 찍으면 더 정확합니다.");
+      else if (q === "blurry") setWarn("사진이 조금 흐려 보입니다. 흔들리지 않게 다시 찍으면 더 정확합니다.");
     } catch {}
   };
 
@@ -136,11 +136,11 @@ export default function ScanStep({ onDone, onSkip, mode = "check", last }: Props
     if (!f) return;
     setErr(null);
     setRes(null);
-    if (!f.type.startsWith("image/")) return setErr("사진 파일만 올릴 수 있어요.");
+    if (!f.type.startsWith("image/")) return setErr("사진 파일만 올릴 수 있습니다.");
     try {
       await accept(await shrink(f));
     } catch {
-      setErr("사진을 열지 못했어요. 다른 사진으로 해 주세요.");
+      setErr("사진을 열지 못했습니다. 다른 사진으로 해 주십시오.");
     }
   };
 
@@ -156,7 +156,7 @@ export default function ScanStep({ onDone, onSkip, mode = "check", last }: Props
       setRes(j.result);
       track("scan_done", { ok: j.result.ok, issue: j.result.issue, skin: j.result.skinType, conf: j.result.confidence, ms: Date.now() - t0 });
     } catch (e) {
-      setErr((e as Error).message || "사진을 분석하지 못했어요.");
+      setErr((e as Error).message || "사진을 분석하지 못했습니다.");
       track("scan_error");
     }
     setBusy(false);
@@ -174,25 +174,25 @@ export default function ScanStep({ onDone, onSkip, mode = "check", last }: Props
 
   return (
     <div className="mt-10">
-      <h1 className="text-[28px] font-extrabold leading-snug tracking-[-0.035em] sm:text-[34px]">{mode === "rescan" ? "다시 찍어서 비교할게요" : "사진으로 피부 먼저 볼게요"}</h1>
+      <h1 className="h1">{mode === "rescan" ? "내 피부, 다시 찍어 비교합니다" : "내 피부, 사진으로 먼저 봅니다"}</h1>
       <p className="mt-2 text-[15px] leading-7 text-steel">
         {mode === "rescan"
-          ? `지난 스캔${last ? `(${last})` : ""}과 같은 특징을 다시 추정해서 무엇이 줄었는지 보여드려요. 사진은 이번에도 저장하지 않아요.`
-          : "AI가 사진에서 번들거림·붉은기·트러블 같은 보이는 특징을 추정해서 다음 질문의 답을 미리 골라 둬요. 진단이 아니라 참고값이고, 질문에서 직접 고칠 수 있어요."}
+          ? `지난 스캔${last ? `(${last})` : ""}과 같은 특징을 다시 추정해서 무엇이 줄었는지 보여 드립니다. 사진은 이번에도 저장하지 않습니다.`
+          : "AI가 번들거림·붉은기·트러블 같은 보이는 특징을 추정해서 다음 질문의 답을 미리 골라 둡니다. 참고값이라 직접 고칠 수 있습니다."}
       </p>
 
-      <ul className="mt-5 grid gap-1.5 rounded-2xl bg-fog px-5 py-4 text-[14px] text-steel">
-        <li>· 맨얼굴, 정면, 밝은 곳(창가 자연광이 가장 좋아요)</li>
-        <li>· 뷰티 필터·보정 앱 말고 기본 카메라(바로 촬영은 필터 없이 찍혀요)</li>
-        <li>· 모자·안경은 벗고, 이마가 보이게</li>
-        {mode === "rescan" && <li className="font-semibold text-ink">· 처음과 같은 장소·조명·시간대에서 찍어야 비교가 정확해요</li>}
+      <ul className="mt-5 grid gap-1.5 rounded-[14px] bg-fog px-5 py-4 text-[14px] text-steel">
+        <li>· 세안 30분~1시간 뒤, 아무것도 바르지 않은 맨얼굴</li>
+        <li>· 정면, 밝은 곳(창가 자연광이 가장 좋습니다)</li>
+        <li>· 필터·보정 없이, 모자·안경은 벗고 이마가 보이게</li>
+        {mode === "rescan" && <li className="font-semibold text-ink">· 처음과 같은 장소·조명·시간대에서 찍어야 비교가 정확합니다</li>}
       </ul>
 
-      <label className="mt-5 flex items-start gap-3 rounded-2xl border border-line p-4 text-[14px] leading-6">
-        <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1 h-5 w-5 accent-lemon-deep" />
+      <label className="mt-5 flex items-start gap-3 rounded-[14px] border-2 border-line p-4 text-[14px] leading-6">
+        <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1 h-5 w-5 accent-ink" />
         <span>
-          만 14세 이상이고, 사진이 분석을 위해 AI 서비스(OpenAI)로 보내지는 데 동의해요.
-          <span className="block text-[13px] text-steel">정함은 사진을 저장하지 않아요. 분석이 끝나면 추정값(피부 타입·특징 점수)만 이 기기에 남아요.</span>
+          만 14세 이상이고, 사진이 분석을 위해 AI 서비스(OpenAI)로 보내지는 데 동의합니다.
+          <span className="block text-[13px] text-steel">정함은 사진을 저장하지 않습니다. 분석이 끝나면 추정값(피부 타입·특징 점수)만 이 기기에 남습니다.</span>
         </span>
       </label>
 
@@ -205,7 +205,7 @@ export default function ScanStep({ onDone, onSkip, mode = "check", last }: Props
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
               <div className="h-[70%] w-[58%] rounded-[50%] border-2 border-dashed border-white/80" />
             </div>
-            <p className="pointer-events-none absolute inset-x-0 bottom-3 text-center text-[13px] text-white drop-shadow">얼굴을 점선 안에 맞추고, 밝은 쪽을 보세요</p>
+            <p className="pointer-events-none absolute inset-x-0 bottom-3 text-center text-[13px] text-white drop-shadow">얼굴을 점선 안에 맞추고, 밝은 쪽을 보십시오</p>
           </div>
           <div className="mx-auto mt-3 grid max-w-[360px] grid-cols-2 gap-2.5">
             <button type="button" onClick={snap} className="btn-primary h-13 py-3.5 text-[16px]">촬영</button>
@@ -216,7 +216,7 @@ export default function ScanStep({ onDone, onSkip, mode = "check", last }: Props
         <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
           <button type="button" disabled={!agree} onClick={startCam} className="btn-primary h-14 text-[16px] disabled:opacity-40">바로 촬영하기</button>
           <button type="button" disabled={!agree} onClick={() => input.current?.click()} className="btn h-14 text-[15px] disabled:opacity-40">앨범에서 고르기</button>
-          <button type="button" onClick={onSkip} className="btn h-14 text-[15px]">{mode === "rescan" ? "다음에 할게요" : "사진 없이 질문으로 할게요"}</button>
+          <button type="button" onClick={onSkip} className="btn h-14 text-[15px]">{mode === "rescan" ? "다음에 하겠습니다" : "사진 없이 질문으로 하겠습니다"}</button>
         </div>
       ) : (
         <div className="mt-5">
@@ -233,7 +233,7 @@ export default function ScanStep({ onDone, onSkip, mode = "check", last }: Props
               )}
               {res && !res.ok && (
                 <div role="alert" className="rounded-xl bg-amber-wash px-4 py-3 text-[14px] text-amber">
-                  {ISSUE_TEXT[res.issue] || "사진에서 피부가 잘 안 보여요. 다시 찍어 주세요."}
+                  {ISSUE_TEXT[res.issue] || "사진에서 피부가 잘 안 보입니다. 다시 찍어 주십시오."}
                   <button type="button" onClick={retake} className="btn mt-3 h-10 w-full text-[14px]">다시 찍기</button>
                 </div>
               )}
@@ -267,7 +267,7 @@ export default function ScanStep({ onDone, onSkip, mode = "check", last }: Props
                 </ul>
               )}
               <ScanSummary signals={res.signals} v={res.v} skinType={res.skinType} agreed={skinTypeAgreed(res)} />
-              <p className="mt-3 text-[12.5px] text-mist">얼굴 사진 한 장으로 추정해서, 화질·조명·각도·면도 직후 여부에 따라 정확도가 달라질 수 있어요. 진단이 아니라 질문 답을 미리 채우는 참고값이에요.</p>
+              <p className="mt-3 text-[12.5px] text-mist">얼굴 사진 한 장으로 추정해서, 화질·조명·각도·면도 직후 여부에 따라 정확도가 달라질 수 있습니다. 진단이 아니라 질문 답을 미리 채우는 참고값입니다.</p>
               <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
                 <button type="button" onClick={() => onDone(res)} className="btn-primary h-13 py-3.5 text-[16px]">{mode === "rescan" ? "기록하고 변화 보기" : "이 결과로 진단 이어가기"}</button>
                 <button type="button" onClick={retake} className="btn h-13 py-3.5 text-[15px]">다시 찍기</button>

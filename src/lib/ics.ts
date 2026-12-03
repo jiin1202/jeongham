@@ -54,15 +54,15 @@ export function buildEvents(items: Product[], startKey: string, todayKey: string
   const at = t.pm ?? t.am ?? "21:00";
   const milestone = (day: number, title: string, detail: string) =>
     addDays(start, day) >= today && evs.push({ uid: `day${day}`, title, date: addDays(start, day), time: at, minutes: 15, detail: `${detail}\n\n${link}` });
-  milestone(6, "정함 · 첫 주 피부 기록", "첫 주 끝. 피부 상태를 한 번 기록해 두면 4주 뒤 비교할 수 있어요.");
-  milestone(13, "정함 · 2주 점검", "따갑거나 붉어진 제품이 있었는지 기록하고, 첫날과 같은 곳에서 피부를 다시 스캔해 변화를 비교해 보세요.");
-  milestone(27, "정함 · 4주 후기", "다시 스캔해서 4주 변화를 보고, 계속 쓸 제품과 바꿀 제품을 정해요.");
+  milestone(6, "정함 · 첫 주 피부 기록", "첫 주 끝. 피부 상태를 한 번 기록해 두면 4주 뒤 비교할 수 있습니다.");
+  milestone(13, "정함 · 2주 점검", "따갑거나 붉어진 제품이 있었는지 기록하고, 첫날과 같은 곳에서 피부를 다시 스캔해 변화를 비교해 보십시오.");
+  milestone(27, "정함 · 4주 후기", "다시 스캔해서 4주 변화를 보고, 계속 쓸 제품과 바꿀 제품을 정합니다.");
   for (const p of items) {
     const d = daysToEmpty(p) - 5;
     if (d < 7 || d > 120 || addDays(start, d) < today) continue;
     evs.push({
-      uid: `reorder-${p.id}`, title: `정함 · ${p.name} 곧 떨어져요`, date: addDays(start, d), time: at, minutes: 10,
-      detail: `${p.brand} ${p.name}이(가) 5일 정도 남았을 거예요. 다시 살지, 바꿀지 정해 주세요.\n\n${site}/p/${p.id}/`,
+      uid: `reorder-${p.id}`, title: `정함 · ${p.name} 곧 떨어집니다`, date: addDays(start, d), time: at, minutes: 10,
+      detail: `${p.brand} ${p.name}이(가) 5일 정도 남았을 것입니다. 다시 살지, 바꿀지 정해 주십시오.\n\n${site}/p/${p.id}/`,
     });
   }
   return evs;

@@ -35,13 +35,13 @@ export const questions: Question[] = [
   {
     key: "feel",
     type: "single",
-    title: "세안하고 30분 뒤, 피부는 어때요?",
+    title: "세안하고 30분 뒤, 피부는 어떻습니까?",
     sub: "아무것도 안 바른 상태 기준",
     options: [
-      { value: "tight", label: "당기고 건조해요" },
-      { value: "tzone", label: "이마·코만 번들거려요" },
-      { value: "allshine", label: "얼굴 전체가 번들거려요" },
-      { value: "fine", label: "딱히 느낌 없어요" },
+      { value: "tight", label: "당기고 건조합니다" },
+      { value: "tzone", label: "이마·코만 번들거립니다" },
+      { value: "allshine", label: "얼굴 전체가 번들거립니다" },
+      { value: "fine", label: "딱히 느낌 없습니다" },
     ],
   },
   {
@@ -63,29 +63,29 @@ export const questions: Question[] = [
   {
     key: "sensitive",
     type: "single",
-    title: "새 제품 쓰면 따갑거나 뭐가 올라온 적 있어요?",
+    title: "새 제품 쓰면 따갑거나 뭐가 올라온 적 있습니까?",
     options: [
-      { value: "often", label: "자주 그래요" },
-      { value: "sometimes", label: "가끔요" },
-      { value: "rarely", label: "거의 없어요" },
+      { value: "often", label: "자주 그렇습니다" },
+      { value: "sometimes", label: "가끔 그렇습니다" },
+      { value: "rarely", label: "거의 없습니다" },
     ],
   },
   {
     key: "shave",
     type: "single",
-    title: "면도는 얼마나 자주 해요?",
+    title: "면도는 얼마나 자주 합니까?",
     options: [
       { value: "daily", label: "거의 매일" },
       { value: "few", label: "2~3일에 한 번" },
-      { value: "rare", label: "거의 안 해요" },
+      { value: "rare", label: "거의 안 합니다" },
     ],
   },
   {
     key: "current",
     type: "single",
-    title: "지금은 몇 개 바르고 있어요?",
+    title: "지금은 몇 개 바르고 있습니까?",
     options: [
-      { value: "none", label: "아무것도 안 발라요" },
+      { value: "none", label: "아무것도 안 바릅니다" },
       { value: "aio", label: "올인원 하나" },
       { value: "few", label: "2~3개" },
       { value: "many", label: "4개 이상" },
@@ -94,7 +94,7 @@ export const questions: Question[] = [
   {
     key: "steps",
     type: "single",
-    title: "루틴은 몇 단계가 좋아요?",
+    title: "루틴은 몇 단계가 좋습니까?",
     options: [
       { value: "min", label: "최소로", hint: "세안 · 올인원 · 선크림" },
       { value: "basic", label: "기본으로", hint: "세안 · 토너 · 보습 · 선크림" },
@@ -109,7 +109,7 @@ export const questions: Question[] = [
       { value: "sticky", label: "끈적이고 번들거림" },
       { value: "white", label: "얼굴이 하얗게 뜨는 것" },
       { value: "eyes", label: "눈이 시린 것" },
-      { value: "never", label: "안 써봤어요" },
+      { value: "never", label: "안 써봤습니다" },
     ],
   },
   {
@@ -121,10 +121,15 @@ export const questions: Question[] = [
       { value: 50000, label: "5만 원 이하" },
       { value: 80000, label: "8만 원 이하" },
       { value: 120000, label: "12만 원 이하" },
-      { value: 999999, label: "상관없어요" },
+      { value: 999999, label: "상관없습니다" },
     ],
   },
 ];
+
+/** 빠른 버전: 피부 느낌·고민·예산 3개. 나머지는 기본값(단계 기본, 예민도·면도·선크림 취향 모름)으로 정한다 */
+export const QUICK_KEYS: Question["key"][] = ["feel", "concerns", "budget"];
+/** 자세한 버전(빠른 버전 끝에서 선택): 나머지 5개 */
+export const DETAIL_KEYS: Question["key"][] = ["sensitive", "shave", "current", "steps", "sunPain"];
 
 export function skinTypeOf(a: Answers): SkinType {
   switch (a.feel) {

@@ -10,7 +10,7 @@ import { cloudEnabled } from "@/lib/supabase";
 import { track } from "@/lib/track";
 
 const LEVEL = ["없음", "조금", "보통", "심함"];
-const OVERALL = ["", "나빠요", "별로예요", "보통이에요", "좋아요", "아주 좋아요"];
+const OVERALL = ["", "나쁩니다", "별로입니다", "보통입니다", "좋습니다", "아주 좋습니다"];
 
 async function resize(file: File, max = 720): Promise<Blob> {
   const img = await createImageBitmap(file);
@@ -79,7 +79,7 @@ export default function LogPage() {
       setFile(b);
       setPreview(URL.createObjectURL(b));
     } catch {
-      setMsg({ ok: false, t: "사진을 불러오지 못했어요. JPG나 PNG 사진으로 다시 골라주세요." });
+      setMsg({ ok: false, t: "사진을 불러오지 못했습니다. JPG나 PNG 사진으로 다시 골라 주십시오." });
     }
   };
 
@@ -94,7 +94,7 @@ export default function LogPage() {
     track("skin_log", { photo: !!file });
     setFile(null);
     setPreview(null);
-    setMsg(ok ? { ok: true, t: "오늘 피부를 기록했어요." } : { ok: false, t: "브라우저 저장 공간이 가득 찼어요. 로그인하면 사진을 계정에 저장할 수 있어요." });
+    setMsg(ok ? { ok: true, t: "오늘 피부를 기록했습니다." } : { ok: false, t: "브라우저 저장 공간이 가득 찼습니다. 로그인하면 사진을 계정에 저장할 수 있습니다." });
   };
 
   const cmp = useMemo(() => {
@@ -122,8 +122,8 @@ export default function LogPage() {
 
   return (
     <div className="page max-w-[760px] pb-10 pt-10 sm:pt-14">
-      <h1 className="text-[34px] font-extrabold tracking-[-0.04em] sm:text-[40px]">오늘 피부 기록</h1>
-      <p className="mt-3 text-[15px] leading-7 text-steel">하루 10초면 돼요. 2주쯤 쌓이면 루틴이 피부에 맞는지 숫자와 사진으로 비교해 드려요.</p>
+      <h1 className="h1">오늘 피부, 간단히 기록합니다</h1>
+      <p className="mt-3 text-[15px] leading-7 text-steel">하루 10초면 됩니다. 2주쯤 쌓이면 루틴이 피부에 맞는지 숫자와 사진으로 비교해 드립니다.</p>
       <AiPhoto name="check-log" className="mt-6 aspect-[2/1] rounded-2xl bg-fog" imgClassName="object-[center_35%]" />
 
       <section className="mt-8 space-y-6 rounded-3xl border border-line p-6 sm:p-8">
@@ -138,7 +138,7 @@ export default function LogPage() {
         </div>
         <div>
           <p className="text-[14px] font-semibold">사진 <span className="font-normal text-mist">(선택)</span></p>
-          <p className="mt-1 text-[13px] text-steel">같은 장소, 같은 조명에서 정면으로 찍으면 비교가 정확해요. {cloudEnabled && user ? "사진은 본인 계정에서만 볼 수 있어요." : "사진은 이 브라우저에만 저장돼요."}</p>
+          <p className="mt-1 text-[13px] text-steel">같은 장소, 같은 조명에서 정면으로 찍으면 비교가 정확합니다. {cloudEnabled && user ? "사진은 본인 계정에서만 볼 수 있습니다." : "사진은 이 브라우저에만 저장됩니다."}</p>
           <input ref={inp} type="file" accept="image/*" capture="user" onChange={pick} className="sr-only" id="ph" />
           <div className="mt-3 flex items-center gap-3">
             <label htmlFor="ph" className="btn-ghost h-10 cursor-pointer px-4 text-[14px]">{preview ? "다시 찍기" : "사진 추가"}</label>
@@ -150,12 +150,12 @@ export default function LogPage() {
       </section>
 
       {logs.length === 0 ? (
-        <p className="mt-10 text-[14px] text-steel">아직 기록이 없어요. 오늘이 첫 기록이에요.</p>
+        <p className="mt-10 text-[14px] text-steel">아직 기록이 없습니다. 오늘이 첫 기록입니다.</p>
       ) : (
         <>
           {pts.length >= 2 && <section className="mt-12">
             <h2 className="text-[20px] font-bold tracking-[-0.02em]">컨디션 흐름</h2>
-            <p className="mt-1 text-[13.5px] text-steel">최근 {pts.length}번 기록, 위로 갈수록 좋아요.</p>
+            <p className="mt-1 text-[13.5px] text-steel">최근 {pts.length}번 기록, 위로 갈수록 좋습니다.</p>
             <svg viewBox={`0 0 ${W} ${H}`} className="mt-4 w-full" role="img" aria-label={`최근 피부 컨디션, 마지막 기록 ${OVERALL[pts[pts.length - 1].overall]}`}>
               {[1, 3, 5].map((v) => <line key={v} x1="10" x2={W - 10} y1={H - 10 - ((v - 1) / 4) * (H - 20)} y2={H - 10 - ((v - 1) / 4) * (H - 20)} stroke="#DCE1E7" strokeDasharray="3 4" />)}
               {pts.length > 1 && <path d={path} fill="none" stroke="#E8B800" strokeWidth="2.5" strokeLinejoin="round" />}
@@ -166,7 +166,7 @@ export default function LogPage() {
           {cmp && (
             <section className="mt-12">
               <h2 className="text-[20px] font-bold tracking-[-0.02em]">처음과 지금 ({cmp.days}일 사이)</h2>
-              {cmp.days < 14 && <p className="mt-1 text-[13.5px] text-steel">피부 변화는 보통 2~4주는 지나야 보여요. 조금 더 기록해 보세요.</p>}
+              {cmp.days < 14 && <p className="mt-1 text-[13.5px] text-steel">피부 변화는 보통 2~4주는 지나야 보입니다. 조금 더 기록해 보십시오.</p>}
               <ul className="mt-4 divide-y divide-line border-y border-line text-[14.5px]">
                 {cmp.rows.map((r) => {
                   const d = r.b - r.a;
@@ -177,7 +177,7 @@ export default function LogPage() {
                       <span>{r.label}</span>
                       <span className="tabular-nums">
                         {r.a.toFixed(1)} → <b>{r.b.toFixed(1)}</b>
-                        <span className={`ml-3 text-[13px] font-semibold ${better ? "text-lemon-ink" : worse ? "text-rose" : "text-mist"}`}>{better ? "나아졌어요" : worse ? "나빠졌어요" : "비슷해요"}</span>
+                        <span className={`ml-3 text-[13px] font-semibold ${better ? "text-lemon-ink" : worse ? "text-rose" : "text-mist"}`}>{better ? "나아졌습니다" : worse ? "나빠졌습니다" : "비슷합니다"}</span>
                       </span>
                     </li>
                   );
@@ -197,7 +197,7 @@ export default function LogPage() {
               )}
               {cmp.rows[1].b - cmp.rows[1].a > 0.5 && cmp.days >= 14 && (
                 <p className="mt-5 rounded-xl bg-amber-wash px-4 py-3 text-[14px] leading-6">
-                  트러블이 늘었어요. 최근 새로 쓴 제품이 있다면 잠시 빼고 지켜보세요. 계속되면 피부과 진료를 받아보세요.
+                  트러블이 늘었습니다. 최근 새로 쓴 제품이 있다면 잠시 빼고 지켜 보십시오. 계속되면 피부과 진료를 받아 보십시오.
                 </p>
               )}
             </section>

@@ -46,8 +46,8 @@ export async function GET(req: Request) {
     if (!r) continue;
     const c = ck.get(s.user_id);
     const msgs: { title: string; body: string; tag: string }[] = [];
-    if (s.am_hour === hour && !c?.am) msgs.push({ title: "아침 루틴", body: "세안하고 선크림까지 바르면 끝이에요. 바르고 체크해 주세요.", tag: "am" });
-    if (s.pm_hour === hour && !c?.pm) msgs.push({ title: "저녁 루틴", body: "오늘 저녁 루틴 체크가 비어 있어요.", tag: "pm" });
+    if (s.am_hour === hour && !c?.am) msgs.push({ title: "아침 루틴", body: "세안하고 선크림까지 바르면 끝입니다. 바르고 체크해 주십시오.", tag: "am" });
+    if (s.pm_hour === hour && !c?.pm) msgs.push({ title: "저녁 루틴", body: "오늘 저녁 루틴 체크가 비어 있습니다.", tag: "pm" });
     // 재구매·이탈·자극 등 상황 판단 알림은 코치 자율 실행(/api/cron/coach)이 맡는다
     for (const m of msgs) {
       try {

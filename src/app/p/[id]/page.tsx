@@ -30,7 +30,7 @@ export function generateMetadata({ params }: { params: { id: string } }): Metada
   if (!p) return {};
   return {
     title: `${p.brand} ${p.name} 전성분 분석 | 정함`,
-    description: `${p.brand} ${p.name}의 전성분 ${p.ings.length}개 중 핵심 성분과 주의 성분, 대상 피부, 용량당 가격을 정리했어요.`,
+    description: `${p.brand} ${p.name}의 전성분 ${p.ings.length}개 중 핵심 성분과 주의 성분, 대상 피부, 용량당 가격을 정리했습니다.`,
   };
 }
 
@@ -113,14 +113,14 @@ export default function ProductPage({ params }: { params: { id: string } }) {
 
       <section className="mt-8 overflow-hidden rounded-3xl border border-lemon-deep/30">
         <div className="bg-lemon px-6 py-5 text-ink sm:px-8">
-          <p className="text-[13px] font-semibold text-ink/60">이런 피부에 맞아요</p>
+          <p className="text-[13px] font-semibold text-ink/60">이런 피부에 맞습니다</p>
           <p className="mt-1 text-[22px] font-extrabold tracking-[-0.03em] sm:text-[26px]">{fit}</p>
         </div>
         <div className="grid gap-6 bg-white px-6 py-6 sm:grid-cols-3 sm:px-8">
           {[
             { t: "추천 대상", items: adv.good, tone: "text-lemon-ink" },
-            { t: "이런 분은 주의", items: adv.careful.length ? adv.careful : ["크게 주의할 성분은 없어요"], tone: "text-amber" },
-            { t: "이렇게 쓰세요", items: adv.howto, tone: "text-ink" },
+            { t: "이런 분은 주의", items: adv.careful.length ? adv.careful : ["크게 주의할 성분은 없습니다"], tone: "text-amber" },
+            { t: "이렇게 쓰십시오", items: adv.howto, tone: "text-ink" },
           ].map((b) => (
             <div key={b.t}>
               <h2 className={`text-[14px] font-bold ${b.tone}`}>{b.t}</h2>
@@ -141,7 +141,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
       {alts.length > 0 && (
         <section className="mt-12">
           <h2 className="text-[19px] font-bold tracking-[-0.02em]">비슷한데 더 싼 것</h2>
-          <p className="mt-1 text-[13.5px] text-steel">같은 종류에 핵심 성분이 겹치고, 용량 대비 20% 이상 싼 제품이에요. 자극 가능 성분이 더 많은 건 뺐어요.</p>
+          <p className="mt-1 text-[13.5px] text-steel">같은 종류에 핵심 성분이 겹치고, 용량 대비 20% 이상 싼 제품입니다. 자극 가능 성분이 더 많은 건 뺐습니다.</p>
           <ul className="mt-4 grid gap-3 sm:grid-cols-3">
             {alts.map((x) => (
               <li key={x.p.id}>
@@ -158,14 +158,14 @@ export default function ProductPage({ params }: { params: { id: string } }) {
       )}
 
       <section className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-fog px-5 py-4">
-        <p className="text-[14px] leading-6 text-steel">사용 전후 사진이 담긴 실제 구매자 리뷰는 올리브영에서 볼 수 있어요. 정함은 리뷰 사진을 옮겨 오지 않아요(작성자의 사진이라서요).</p>
+        <p className="text-[14px] leading-6 text-steel">사용 전후 사진이 담긴 실제 구매자 리뷰는 올리브영에서 볼 수 있습니다. 정함은 리뷰 사진을 옮겨 오지 않습니다(작성자의 사진이기 때문입니다).</p>
         <a href={`${oliveyoungUrl(p.goodsNo)}#review`} target="_blank" rel="noopener noreferrer" className="btn h-10 shrink-0 px-4 text-[14px]">올리브영 실제 리뷰 보기</a>
       </section>
 
       {pairs.length > 0 && (
         <section className="mt-12">
           <h2 className="text-[19px] font-bold tracking-[-0.02em]">같이 쓰면 좋은 꿀조합</h2>
-          <p className="mt-1 text-[13.5px] text-steel">피부과학회·임상 연구로 확인된 성분 궁합만 골랐어요. 광고·협찬 조합은 넣지 않아요.</p>
+          <p className="mt-1 text-[13.5px] text-steel">피부과학회·임상 연구로 확인된 성분 궁합만 골랐습니다. 광고·협찬 조합은 넣지 않습니다.</p>
           <ul className="mt-5 grid gap-3 lg:grid-cols-3">
             {pairs.map((x) => (
               <li key={x.partner.id} className="flex flex-col rounded-2xl border border-line p-4">
@@ -190,7 +190,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
 
       <section className="mt-12">
         <h2 className="text-[19px] font-bold tracking-[-0.02em]">꼭 확인할 성분</h2>
-        <p className="mt-1 text-[13.5px] text-steel">전성분 {p.ings.length}개 중 효과와 자극에 영향을 주는 것만 골랐어요. 순서가 앞일수록 많이 들어 있어요.</p>
+        <p className="mt-1 text-[13.5px] text-steel">전성분 {p.ings.length}개 중 효과와 자극에 영향을 주는 것만 골랐습니다. 순서가 앞일수록 많이 들어 있습니다.</p>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           {benefits.slice(0, 4).map((h) => (
             <div key={h.group} className="rounded-2xl bg-lemon-wash/60 p-4">
@@ -213,13 +213,13 @@ export default function ProductPage({ params }: { params: { id: string } }) {
           {p.category === "sun" && p.sunFilter && (
             <div className="rounded-2xl bg-fog p-4">
               <p className="text-[15.5px] font-bold">{p.sunFilter === "mineral" ? "무기자차" : p.sunFilter === "chemical" ? "유기자차" : "혼합자차"}</p>
-              <p className="mt-1 text-[14px] leading-6 text-ink/80">{p.sunFilter === "chemical" ? "백탁이 적고 가벼운 편이지만 눈가에 닿으면 시릴 수 있어요." : p.sunFilter === "mineral" ? "눈 시림이 덜한 편이지만 백탁이 생길 수 있어요." : "두 방식을 섞어 백탁과 눈 시림을 줄인 타입이에요."}</p>
+              <p className="mt-1 text-[14px] leading-6 text-ink/80">{p.sunFilter === "chemical" ? "백탁이 적고 가벼운 편이지만 눈가에 닿으면 시릴 수 있습니다." : p.sunFilter === "mineral" ? "눈 시림이 덜한 편이지만 백탁이 생길 수 있습니다." : "두 방식을 섞어 백탁과 눈 시림을 줄인 타입입니다."}</p>
             </div>
           )}
-          {benefits.length === 0 && warn.length === 0 && <p className="text-[14px] text-steel">정함 성분 사전에 있는 효능·주의 성분을 찾지 못했어요.</p>}
+          {benefits.length === 0 && warn.length === 0 && <p className="text-[14px] text-steel">정함 성분 사전에 있는 효능·주의 성분을 찾지 못했습니다.</p>}
         </div>
         {benefits.length > 4 && (
-          <p className="mt-3 text-[13px] text-steel">그 밖에 {benefits.slice(4).map((h) => GROUPS[h.group].label).join(", ")}도 들어 있어요.</p>
+          <p className="mt-3 text-[13px] text-steel">그 밖에 {benefits.slice(4).map((h) => GROUPS[h.group].label).join(", ")}도 들어 있습니다.</p>
         )}
 
         <details className="group mt-6 rounded-2xl border border-line">
@@ -228,7 +228,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
             <span className="text-steel transition-transform group-open:rotate-180" aria-hidden="true">⌄</span>
           </summary>
           <div className="border-t border-line px-5 py-4">
-            <p className="text-[13px] text-steel">함량이 많은 순서예요. 1% 이하 성분은 순서가 바뀔 수 있어요. 색이 있는 칸이 위에서 설명한 성분이에요.</p>
+            <p className="text-[13px] text-steel">함량이 많은 순서입니다. 1% 이하 성분은 순서가 바뀔 수 있습니다. 색이 있는 칸이 위에서 설명한 성분입니다.</p>
             <ol className="mt-3 flex flex-wrap gap-1.5 text-[13px]">
               {p.ings.map((ing, i) => {
                 const h = posGroup.get(i);
@@ -258,7 +258,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
             </div>
           ))}
         </dl>
-        <p className="mt-3 text-[12.5px] text-mist">올리브영 상품 상세정보의 화장품 정보 고시 내용을 {RESEARCH_DATE}에 옮겨 왔어요.</p>
+        <p className="mt-3 text-[12.5px] text-mist">올리브영 상품 상세정보의 화장품 정보 고시 내용을 {RESEARCH_DATE}에 옮겨 왔습니다.</p>
       </section>
 
       {similar.length > 0 && (
