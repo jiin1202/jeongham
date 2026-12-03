@@ -18,8 +18,8 @@ export function pushTriggers(s: Snapshot, sig: Signals): Trigger[] {
   const out: Trigger[] = [];
 
   // 어제·오늘 기록한 따가움(보통 이상) + 센 성분 → 다음 날 상태 확인
-  if (sig.irritation && sig.irritation.level >= 2 && (sig.activeIds.length > 0 || sig.irritation.level >= 3))
-    out.push({ key: `irritation:${sig.irritation.day}`, priority: 5, label: `따가움 ${sig.irritation.level}/3 기록 후 확인` });
+  if (sig.irritation && sig.irritation.level >= 2 && (sig.activeIds.length > 0 || sig.irritation.level >= 4))
+    out.push({ key: `irritation:${sig.irritation.day}`, priority: 5, label: `따가움 ${sig.irritation.level}/4 기록 후 확인` });
 
   // 중요한 날: 일주일 안으로 들어올 때 한 번, 전날 한 번
   const g = sig.goalDaysLeft;

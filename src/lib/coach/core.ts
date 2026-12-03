@@ -149,7 +149,7 @@ export function planByRules(s: Snapshot, sig: Signals): CoachResult {
   const actions: Action[] = [];
   const name = (id: string) => byId.get(id)?.name ?? id;
 
-  if (sig.irritation && sig.irritation.level >= 3) {
+  if (sig.irritation && sig.irritation.level >= 4) {
     steps.push({ kind: "think", title: "따가움이 심하게 기록됐습니다", detail: "센 성분을 멈춰도 계속되면 전문의 상담이 먼저입니다." });
     actions.push({ type: "see_doctor", reason: "따가움·붉어짐이 '심함'으로 기록됐습니다. 바르던 걸 멈춰도 이틀 넘게 계속되면 피부과에서 확인받는 게 안전합니다." });
   }

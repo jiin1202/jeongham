@@ -12,11 +12,11 @@ import { useAuth } from "@/lib/auth";
 import { cloudEnabled } from "@/lib/supabase";
 import { track } from "@/lib/track";
 
-const LEVEL = ["없음", "조금", "보통", "심함"];
+const LEVEL = ["없음", "약간", "보통", "꽤 심함", "심함"];
 const OVERALL = ["", "나쁩니다", "별로입니다", "보통입니다", "좋습니다", "아주 좋습니다"];
 
-// 사진 추정 퍼센트를 기록 칸(0~3단계)으로 옮깁니다
-const toLevel = (pct: number) => (pct < 20 ? 0 : pct < 45 ? 1 : pct < 70 ? 2 : 3);
+// 사진 추정 퍼센트를 기록 칸(0~4단계)으로 옮깁니다
+const toLevel = (pct: number) => (pct < 15 ? 0 : pct < 35 ? 1 : pct < 55 ? 2 : pct < 75 ? 3 : 4);
 
 async function resize(file: File, max = 720): Promise<Blob> {
   const img = await createImageBitmap(file);

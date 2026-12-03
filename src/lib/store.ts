@@ -15,10 +15,10 @@ export type Saved = {
 export type SkinLog = {
   day: string;
   overall: number; // 1~5
-  trouble: number; // 0~3
+  trouble: number; // 0~4 (없음, 약간, 보통, 꽤 심함, 심함)
   oil: number;
   dry: number;
-  /** 따가움·붉어짐 0~3 (코치 에이전트가 자극 신호로 사용) */
+  /** 따가움·붉어짐 0~4 (코치 에이전트가 자극 신호로 사용) */
   irritation?: number;
   note?: string;
   photo?: string; // 로컬: dataURL, 클라우드: storage 경로
@@ -77,7 +77,17 @@ export const clearSavedLocal = () => {
 export const loadMine = () => read<string[]>(K.mine) ?? [];
 export const saveMine = (ids: string[]) => write(K.mine, ids);
 
-export const loadLogs = () => read<SkinLog[]>(K.logs) ?? [];
+// 예전 기록은 0~3단계(3 = 심함)였다. 5단계(0~4, 4 = 심함)로 바뀌면서 한 번만 3을 4로 옮긴다
+const LV = "jh.logs.v2";
+export function loadLogs(): SkinLog[] {
+  const l = read<SkinLog[]>(K.logs) ?? [];
+  if (typeof window === "undefined" || window.localStorage.getItem(LV)) return l;
+  const up = (x?: number) => (x === 3 ? 4 : x);
+  const m = l.map((x) => ({ ...x, trouble: up(x.trouble)!, oil: up(x.oil)!, dry: up(x.dry)!, irritation: up(x.irritation) }));
+  write(K.logs, m);
+  window.localStorage.setItem(LV, "1");
+  return m;
+}
 export const saveLogsLocal = (l: SkinLog[]) => write(K.logs, l);
 
 export const loadFeedback = () => read<Feedback>(K.fb) ?? {};

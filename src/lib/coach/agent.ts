@@ -25,7 +25,7 @@ const SYSTEM = `너는 '정함 코치'라는 스킨케어 습관 코치 에이�
 - 제품을 아껴 쓰거나 양을 줄이라고 하지 않는다(특히 선크림은 충분한 양이 중요). 다 써가면 재구매를 권한다.
 - 선크림은 아침 단계다. 저녁(tonight) 알림이나 저녁 루틴 안내에 선크림을 넣지 않는다.
 - missed_days일 때는 부담을 줄이는 게 목표: 각질·레티노이드 같은 센 성분 말고 세안 + 보습제처럼 가장 쉬운 단계만 권한다.
-- 진단·치료 표현 금지. 따가움이 '심함'(3)이면 see_doctor를 포함한다.
+- 진단·치료 표현 금지. 따가움이 '심함'(5단계 중 4)이면 see_doctor를 포함한다.
 - 중요한 날까지 7일 이하이면 새 제품 교체(swap_product)를 하지 말고 freeze_new를 쓴다.
 - 루틴 변경(pause_product, swap_product)은 제안일 뿐이고 사용자가 승인한다는 전제로 이유를 한 문장으로 쓴다.
 - declined에 있는 제안은 다시 하지 않는다.
@@ -114,7 +114,7 @@ function sanitize(raw: Record<string, unknown>[], s: Snapshot, sig: ReturnType<t
     }
   }
   // 필수 행동 보장: 신호가 있는데 LLM이 빠뜨린 안전·핵심 행동은 코드가 채운다
-  if (sig.irritation && sig.irritation.level >= 3 && !out.some((a) => a.type === "see_doctor"))
+  if (sig.irritation && sig.irritation.level >= 4 && !out.some((a) => a.type === "see_doctor"))
     out.unshift({ type: "see_doctor", reason: "따가움·붉어짐이 심하게 기록됐습니다. 멈춰도 계속되면 피부과에서 확인받는 게 안전합니다." });
   const soon = sig.goalDaysLeft !== null && sig.goalDaysLeft >= 0 && sig.goalDaysLeft <= 7;
   if (soon && !out.some((a) => a.type === "freeze_new"))
@@ -133,8 +133,8 @@ export async function runLLM(s: Snapshot, key: string): Promise<CoachResult> {
   const routine = s.routine.map((r) => ({ id: r.id, start: r.start, ...toolGetProduct(r.id) }));
   // 신호를 사람이 읽는 '문제 목록'으로 정리해 LLM이 놓치지 않게 한다(판단과 행동 선택은 LLM이 한다)
   const issues: string[] = [];
-  if (sig.irritation && sig.irritation.level >= 3) issues.push(`severe_irritation: ${sig.irritation.day} 따가움 심함`);
-  if (sig.irritation && sig.activeIds.length) issues.push(`irritation_with_active: 따가움 ${sig.irritation.level}/3, 센 성분 제품 ${sig.activeIds.join(",")}`);
+  if (sig.irritation && sig.irritation.level >= 4) issues.push(`severe_irritation: ${sig.irritation.day} 따가움 심함`);
+  if (sig.irritation && sig.activeIds.length) issues.push(`irritation_with_active: 따가움 ${sig.irritation.level}/4, 센 성분 제품 ${sig.activeIds.join(",")}`);
   if (sig.goalDaysLeft !== null && sig.goalDaysLeft >= 0 && sig.goalDaysLeft <= 7) issues.push(`goal_soon: ${s.goal?.label} D-${sig.goalDaysLeft}`);
   if (sig.missedDays >= 2) issues.push(`missed_days: ${sig.missedDays}일 연속 체크 없음`);
   sig.runningOut.forEach((r) => issues.push(`running_out: ${r.id} 약 ${Math.max(0, r.daysLeft)}일 남음`));
