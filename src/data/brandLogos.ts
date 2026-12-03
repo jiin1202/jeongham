@@ -48,4 +48,9 @@ export const BRAND_LOGO: Record<string, string> = {
   "에이프릴스킨": "/brands/aprilskin.com.png",
   "듀이트리": "/brands/dewytree.com.png",
   "토르홉": "/brands/torhop.com.png",
+  "제로이드": "/brands/zeroid.co.kr.png",
+  "셀퓨전씨": "/brands/cellfusionc.com.png",
+  "메이크프렘": "/brands/makeprem.com.png",
+  "달바": "/brands/dalba.co.kr.png",
+  "에스네이처": "/brands/snature.co.kr.png",
 };
