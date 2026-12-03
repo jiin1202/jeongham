@@ -1,4 +1,4 @@
-// 브랜드 공식 사이트의 아이콘을 내려받아 public/brands에 저장한 것. 로고는 각 브랜드의 상표이며, 브랜드를 알아보기 위한 용도로만 씁니다.
+// 브랜드 공식 사이트의 아이콘, 또는 공식 사이트 상단 로고를 캡처해 public/brands에 저장한 것. 로고는 각 브랜드의 상표이며, 브랜드를 알아보기 위한 용도로만 씁니다.
 // 여기에 없는 브랜드는 이니셜 타일로 보여 줍니다.
 export const BRAND_LOGO: Record<string, string> = {
   "에스트라": "/brands/aestura.com.png",
@@ -35,4 +35,17 @@ export const BRAND_LOGO: Record<string, string> = {
   "라네즈": "/brands/laneige.com.png",
   "유세린": "/brands/eucerin.co.kr.png",
   "에뛰드": "/brands/etude.com.png",
+  "라운드랩": "/brands/roundlab.co.kr.png",
+  "피지오겔": "/brands/physiogel.co.kr.png",
+  "한율": "/brands/hanyul.co.kr.png",
+  "셀리맥스": "/brands/celimax.co.kr.png",
+  "비욘드": "/brands/beyond.co.kr.png",
+  "넘버즈인": "/brands/numbuzin.com.png",
+  "메디필": "/brands/medipeel.co.kr.png",
+  "이니스프리": "/brands/innisfree.com.png",
+  "이즈앤트리": "/brands/isntree.com.png",
+  "비오템": "/brands/biotherm.com.png",
+  "에이프릴스킨": "/brands/aprilskin.com.png",
+  "듀이트리": "/brands/dewytree.com.png",
+  "토르홉": "/brands/torhop.com.png",
 };
