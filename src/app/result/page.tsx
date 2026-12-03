@@ -1,6 +1,6 @@
 "use client";
 import ScanSummary from "@/components/ScanSummary";
-import { NOTICE_PCT, SIGNAL_LABEL, toPct } from "@/lib/scan";
+import { NOTICE_PCT, SIGNAL_LABEL, skinTypeAgreed, toPct } from "@/lib/scan";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import ProductThumb from "@/components/ProductThumb";
@@ -166,10 +166,10 @@ function ResultInner() {
               .join(", ") || "뚜렷하게 보이는 고민은 없어요"}
             {Object.values(toPct(answers.scan.signals, answers.scan.v)).some((v) => v >= NOTICE_PCT) ? "가 눈에 띄어요." : "."}
           </p>
-          {skinTypeLabel[answers.scan.skinType] !== skinTypeLabel[routine.skin] && (
+          {skinTypeAgreed(answers.scan) && skinTypeLabel[answers.scan.skinType] !== skinTypeLabel[routine.skin] && (
             <p className="mt-1.5 text-[13px] text-steel">질문에서 {skinTypeLabel[routine.skin]}로 답해서, 루틴은 답한 쪽 기준으로 정했어요.</p>
           )}
-          <ScanSummary signals={answers.scan.signals} v={answers.scan.v} skinType={answers.scan.skinType} />
+          <ScanSummary signals={answers.scan.signals} v={answers.scan.v} skinType={answers.scan.skinType} agreed={skinTypeAgreed(answers.scan)} />
         </section>
       )}
 

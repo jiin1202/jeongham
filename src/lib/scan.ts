@@ -10,6 +10,8 @@ export type ScanResult = {
   issue: ScanIssue;
   ageRange: "10대 후반" | "20대 초반" | "20대 중후반" | "30대 이상" | "알 수 없음";
   skinType: SkinType;
+  /** 같은 사진을 3번 판단한 피부 타입 원래 답. 없으면(예전 기록) 한 번 판단한 것 */
+  skinTypes?: SkinType[];
   signals: ScanSignals;
   notes: string[];
   confidence: "low" | "medium" | "high";
@@ -23,12 +25,17 @@ export function toPct(signals: ScanSignals, v?: number): ScanSignals {
   if (v === 2) return signals;
   return Object.fromEntries(Object.entries(signals).map(([k, x]) => [k, Math.round((x / 3) * 100)])) as ScanSignals;
 }
-/** 퍼센트 구간 이름(숫자만 보이면 정확해 보여서 말도 같이 보여준다) */
-export const pctWord = (p: number) => (p < 15 ? "거의 안 보여요" : p < 40 ? "조금" : p < 65 ? "보통" : p < 85 ? "뚜렷해요" : "매우 뚜렷해요");
+/** 피부 타입 판단이 일치했는지. 3회 판단이 모두 같을 때만 true(예전 기록은 한 번 판단한 값이라 true) */
+export function skinTypeAgreed(s: { skinTypes?: SkinType[] }): boolean {
+  const t = s.skinTypes;
+  if (!t) return true;
+  return t.length === 3 && t.every((x) => x === t[0]);
+}
 /** 이 이상이면 '눈에 띄는 고민'으로 본다(예전 2/3단계 = 67%에 해당) */
 export const NOTICE_PCT = 60;
 /** 재스캔에서 이 이상 차이 나야 변했다고 말한다(조명·각도 오차 감안) */
-export const CHANGE_PCT = 10;
+// 단일 판단 기준 같은 사진 흔들림 최대 20%p(이마·코 번들거림). 3회 중앙값 적용 후 다시 측정해 조정
+export const CHANGE_PCT = 15;
 
 export const ISSUE_TEXT: Record<ScanIssue, string> = {
   none: "",
@@ -69,7 +76,7 @@ export function scanToAnswers(s: ScanResult, base: Answers): Answers {
     .sort((a, b) => b.v - a.v);
   const concerns: Concern[] = [];
   for (const r of ranked) if (!concerns.includes(r.c) && concerns.length < 2) concerns.push(r.c);
-  return { ...base, feel: FEEL[s.skinType], concerns: concerns.length ? concerns : base.concerns, scan: { ...s, at: new Date().toISOString().slice(0, 10) } };
+  return { ...base, feel: skinTypeAgreed(s) ? FEEL[s.skinType] : base.feel, concerns: concerns.length ? concerns : base.concerns, scan: { ...s, at: new Date().toISOString().slice(0, 10) } };
 }
 
 /** 첫 스캔과 최근 스캔 비교. 모든 특징은 낮을수록 좋다(번들거림·붉은기·트러블 등) */

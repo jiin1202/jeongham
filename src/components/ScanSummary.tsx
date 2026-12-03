@@ -2,7 +2,7 @@
 import { SIGNAL_LABEL, SKIN_DESC, careFocus, overallScore, overallWord, type ScanSignals } from "@/lib/scan";
 import type { SkinType } from "@/lib/model";
 
-export default function ScanSummary({ signals, v, skinType }: { signals: ScanSignals; v?: number; skinType: SkinType }) {
+export default function ScanSummary({ signals, v, skinType, agreed = true }: { signals: ScanSignals; v?: number; skinType: SkinType; agreed?: boolean }) {
   const score = overallScore(signals, v);
   const focus = careFocus(signals, v);
   return (
@@ -13,7 +13,7 @@ export default function ScanSummary({ signals, v, skinType }: { signals: ScanSig
         <b className="text-[30px] leading-none tabular-nums">{score}</b>
         <span className="text-[14px] text-steel">/ 100 · {overallWord(score)}</span>
       </p>
-      <p className="mt-3 text-[14px] leading-6">{SKIN_DESC[skinType]}</p>
+      <p className="mt-3 text-[14px] leading-6">{agreed ? SKIN_DESC[skinType] : "피부 타입은 사진만으로 판단이 엇갈려요. 다음 질문에서 확인할게요."}</p>
       <div className="mt-3">
         <p className="text-[14px] font-semibold">채우면 좋은 부분</p>
         {focus.length ? (
@@ -25,7 +25,7 @@ export default function ScanSummary({ signals, v, skinType }: { signals: ScanSig
             ))}
           </ul>
         ) : (
-          <p className="mt-1.5 text-[14px] leading-6 text-steel">눈에 띄게 높은 항목이 없어요. 선크림과 기본 보습을 꾸준히 하면서 지금 상태를 지키세요.</p>
+          <p className="mt-1.5 text-[14px] leading-6 text-steel">사진에서는 눈에 띄게 높은 항목이 없어요. 사진에 안 보이는 고민(예: 가끔 올라오는 트러블)은 다음 질문에서 알려 주세요.</p>
         )}
       </div>
       <p className="mt-3 text-[12.5px] text-mist">종합 점수는 특징 7개의 퍼센트를 가중 평균해 계산한 참고값이에요. 사진 한 장으로 추정하기 때문에 화질·조명·각도에 따라 정확도가 달라질 수 있어요.</p>

@@ -1,7 +1,7 @@
 "use client";
 // 얼굴 사진 스캔 단계: 동의 → 찍기/고르기 → 기기에서 줄여서 전송 → 추정 결과 확인 → 진단 이어가기
 import { useEffect, useRef, useState } from "react";
-import { ISSUE_TEXT, SIGNAL_LABEL, pctWord, toPct, type ScanResult, type ScanSignals } from "@/lib/scan";
+import { ISSUE_TEXT, SIGNAL_LABEL, skinTypeAgreed, toPct, type ScanResult, type ScanSignals } from "@/lib/scan";
 import { skinTypeLabel } from "@/lib/quiz";
 import ScanSummary from "@/components/ScanSummary";
 import { track } from "@/lib/track";
@@ -240,7 +240,7 @@ export default function ScanStep({ onDone, onSkip, mode = "check", last }: Props
               {res && res.ok && (
                 <div className="space-y-1 text-[14px]">
                   <p><span className="text-steel">겉보기 나이대</span> <b>{res.ageRange}</b></p>
-                  <p><span className="text-steel">피부 타입 추정</span> <b>{skinTypeLabel[res.skinType]}</b></p>
+                  {skinTypeAgreed(res) && <p><span className="text-steel">피부 타입 추정</span> <b>{skinTypeLabel[res.skinType]}</b></p>}
                   <p><span className="text-steel">추정 확신도</span> <b>{CONF[res.confidence]}</b></p>
                 </div>
               )}
@@ -249,7 +249,7 @@ export default function ScanStep({ onDone, onSkip, mode = "check", last }: Props
 
           {res && res.ok && (
             <section className="mt-6" aria-labelledby="scan-h">
-              <h2 id="scan-h" className="text-[17px] font-bold">사진에서 보이는 것 <span className="text-[12.5px] font-normal text-mist">(100% = 그 특징이 가장 심한 정도)</span></h2>
+              <h2 id="scan-h" className="text-[17px] font-bold">사진에서 보이는 것 <span className="text-[12.5px] font-normal text-mist">(100% = 그 특징이 가장 심한 정도 · AI 추정치, 참고용)</span></h2>
               <ul className="mt-3 space-y-2">
                 {top.map(([k, v]) => (
                   <li key={k} className="flex items-center gap-3 text-[14px]">
@@ -257,7 +257,7 @@ export default function ScanStep({ onDone, onSkip, mode = "check", last }: Props
                     <span className="h-2 flex-1 overflow-hidden rounded-full bg-fog" role="img" aria-label={`${SIGNAL_LABEL[k]} ${v}%`}>
                       <span className="block h-full rounded-full bg-lemon-deep" style={{ width: `${v}%` }} />
                     </span>
-                    <span className="w-24 text-right text-[13px]"><b className="tabular-nums">{v}%</b> <span className="text-steel">{pctWord(v)}</span></span>
+                    <span className="w-12 text-right text-[13px]"><b className="tabular-nums">{v}%</b></span>
                   </li>
                 ))}
               </ul>
@@ -266,7 +266,7 @@ export default function ScanStep({ onDone, onSkip, mode = "check", last }: Props
                   {res.notes.map((n) => <li key={n}>· {n}</li>)}
                 </ul>
               )}
-              <ScanSummary signals={res.signals} v={res.v} skinType={res.skinType} />
+              <ScanSummary signals={res.signals} v={res.v} skinType={res.skinType} agreed={skinTypeAgreed(res)} />
               <p className="mt-3 text-[12.5px] text-mist">얼굴 사진 한 장으로 추정해서, 화질·조명·각도·면도 직후 여부에 따라 정확도가 달라질 수 있어요. 진단이 아니라 질문 답을 미리 채우는 참고값이에요.</p>
               <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
                 <button type="button" onClick={() => onDone(res)} className="btn-primary h-13 py-3.5 text-[16px]">{mode === "rescan" ? "기록하고 변화 보기" : "이 결과로 진단 이어가기"}</button>
