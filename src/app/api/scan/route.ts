@@ -125,11 +125,12 @@ export async function POST(req: Request) {
     ? ones.reduce<Usage>((a, o) => ({ input: a.input + (o.usage?.input ?? 0), output: a.output + (o.usage?.output ?? 0) }), { input: 0, output: 0 })
     : null;
   const good = ones.filter((o) => o.result.ok);
+  const issues = ones.map((o) => o.result.issue); // 판단별 품질 문제(측정·점검용)
   // 사진 품질 문제(ok=false)만 있으면 첫 결과의 안내를 그대로 쓴다
   if (!good.length) {
     const r = ones[0].result;
     r.v = 2;
-    return NextResponse.json({ result: r, model: ones[0].model, ms: Date.now() - t0, usage, runs: ones.length });
+    return NextResponse.json({ result: r, model: ones[0].model, ms: Date.now() - t0, usage, runs: ones.length, issues });
   }
   const rs = good.map((o) => o.result);
   const signals = {} as ScanSignals;
@@ -149,5 +150,5 @@ export async function POST(req: Request) {
     confidence: rs.map((r) => r.confidence).sort((a, b) => CONF_ORDER.indexOf(a) - CONF_ORDER.indexOf(b))[0],
     v: 2,
   };
-  return NextResponse.json({ result, model: good[0].model, ms: Date.now() - t0, usage, runs: rs.length, spread, skinTypes });
+  return NextResponse.json({ result, model: good[0].model, ms: Date.now() - t0, usage, runs: rs.length, spread, skinTypes, issues });
 }
