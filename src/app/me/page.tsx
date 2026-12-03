@@ -128,7 +128,7 @@ export default function MePage() {
         <h1 className="h1">내 루틴, 아직 정해지지 않았습니다</h1>
         <p className="mt-3 leading-7 text-steel">진단 결과에서 &lsquo;이 루틴으로 정함&rsquo;을 누르면 여기서 매일 체크하고 재구매 시점을 받아볼 수 있습니다.</p>
         <div className="mt-8 flex flex-wrap gap-2">
-          <Link href="/check/" className="btn-primary">1분 진단 시작</Link>
+          <Link href="/check/" className="btn-primary">진단 시작</Link>
           {cloudEnabled && !user && <Link href="/login/" className="btn-ghost">로그인해서 기록 불러오기</Link>}
         </div>
       </div>

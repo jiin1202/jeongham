@@ -26,7 +26,7 @@ export default function ProductActions({ id, goodsNo, fit }: { id: string; goods
     if (!a) {
       return (
         <p className="mt-6 rounded-2xl bg-fog px-5 py-4 text-[14px] text-steel">
-          1분 진단을 하면 이 제품이 내 피부에 맞는지 바로 알려 드립니다.{" "}
+          진단을 하면 이 제품이 내 피부에 맞는지 바로 알려 드립니다.{" "}
           <Link href="/check/" className="font-semibold text-ink underline underline-offset-4">진단하기</Link>
         </p>
       );

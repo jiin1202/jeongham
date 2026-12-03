@@ -5,7 +5,7 @@ import Link from "next/link";
 import { track } from "@/lib/track";
 
 const TASKS = [
-  { k: "check", t: "1분 진단 하기", d: "내 피부와 고민을 답하면 루틴이 나옵니다.", href: "/check/" },
+  { k: "check", t: "진단 하기", d: "내 피부와 고민을 답하면 루틴이 나옵니다.", href: "/check/" },
   { k: "result", t: "추천 결과 보고 루틴 저장", d: "결과 화면 아래 '이 루틴으로 정함'을 누릅니다.", href: "/check/" },
   { k: "counsel", t: "고민 상담 한 번 해보기", d: "지금 신경 쓰이는 피부 고민을 하나 골라 보십시오.", href: "/counsel/" },
   { k: "me", t: "내 루틴에서 오늘 체크", d: "아침이나 저녁 루틴을 체크합니다. 알림 설정도 열어 보십시오.", href: "/me/" },

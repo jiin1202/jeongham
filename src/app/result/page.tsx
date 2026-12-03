@@ -87,10 +87,10 @@ function ResultInner() {
       <div className="page max-w-[560px] py-24">
         <h1 className="h1">진단 결과, 아직 없습니다</h1>
         <p className="mt-3 text-steel">
-          {shared ? "공유 링크가 잘못됐거나 일부가 잘렸습니다. 직접 진단해 보십시오." : "질문 8개에 답하면 루틴을 정해드립니다."}
+          {shared ? "공유 링크가 잘못됐거나 일부가 잘렸습니다. 직접 진단해 보십시오." : "질문 3개에 답하면 루틴을 정해드립니다."}
         </p>
         <Link href="/check" className="btn-primary mt-8">
-          1분 진단 시작
+          진단 시작
         </Link>
       </div>
     );
@@ -153,11 +153,13 @@ function ResultInner() {
         </span>
       </div>
 
+      {answers.tight === "yes" && <p className="mt-4 text-[14px] leading-6 text-steel">번들거리지만 속은 당기는 타입이라 수분 보습 성분을 더 반영했습니다.</p>}
+      {answers.shine === "yes" && answers.feel === "tight" && <p className="mt-4 text-[14px] leading-6 text-steel">당기면서 이마·코에는 유분이 올라오는 타입이라 복합성으로 보았습니다.</p>}
       {!shared && answers.sensitive === undefined && (
         <Link href="/check?detail=1" className="mt-6 flex items-center justify-between gap-3 rounded-[14px] border-2 border-ink px-5 py-4 hover:bg-fog">
           <span>
             <span className="block text-[15px] font-bold">더 정확하게 맞추기</span>
-            <span className="block text-[13px] text-steel">질문 5개 더, 약 40초. 지금 루틴은 빠른 답 기준입니다.</span>
+            <span className="block text-[13px] text-steel">질문 5~6개 더, 약 40초. 지금 루틴은 빠른 답 기준입니다.</span>
           </span>
           <span aria-hidden="true" className="text-[18px]">→</span>
         </Link>

@@ -1,6 +1,6 @@
 import { GROUPS, type IngGroup } from "@/data/ingredients";
 import { products, byId, categoryLabel, concernLabel, dailyUse, type Category, type Product, type SkinType } from "./model";
-import { type Answers, type MineItem, skinTypeOf, skinTypeLabel } from "./quiz";
+import { type Answers, type MineItem, concernsOf, skinTypeOf, skinTypeLabel } from "./quiz";
 
 export type Pick = { product: Product; score: number; reasons: string[]; warnings: string[] };
 export type Routine = {
@@ -56,7 +56,7 @@ export function scoreProduct(p: Product, a: Answers): { score: number; reasons: 
 
   // 2) 고민: 성분 근거 우선, 제품명 소구는 보조
   const byGroup = new Map<string, string[]>();
-  for (const c of a.concerns) {
+  for (const c of concernsOf(a)) {
     if (p.concerns.includes(c)) {
       score += 24;
       const hit = p.hits.find((h) => GROUPS[h.group].kind === "benefit" && conGroups[c].includes(h.group));

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { questions, QUICK_KEYS, DETAIL_KEYS, type Answers, type MineItem } from "@/lib/quiz";
+import { questions, QUICK_KEYS, DETAIL_KEYS, isAsked, type Answers, type MineItem } from "@/lib/quiz";
 import { addScan, loadAnswers, saveAnswers } from "@/lib/store";
 import { track } from "@/lib/track";
 import type { Concern } from "@/lib/model";
@@ -44,7 +44,7 @@ export default function CheckPage() {
     setStart("quiz");
     track("scan_used", { skin: r.skinType });
   };
-  const list = questions.filter((x) => (phase === "quick" ? QUICK_KEYS : DETAIL_KEYS).includes(x.key));
+  const list = questions.filter((x) => (phase === "quick" ? QUICK_KEYS : DETAIL_KEYS).includes(x.key) && isAsked(x.key, a));
   const q = list[i];
   const last = i === list.length - 1;
 
@@ -180,8 +180,8 @@ export default function CheckPage() {
           <div className="mt-8 grid gap-3">
             <button type="button" onClick={() => { track("quick_done"); finish(a); }} className="btn-primary h-14 text-[16px]">바로 결과 보기</button>
             <button type="button" onClick={goDetail} className="rounded-[14px] border-2 border-ink bg-white px-5 py-4 text-left transition-colors hover:bg-fog">
-              <span className="block text-[16px] font-bold">더 정확하게 (질문 5개 더, 약 40초)</span>
-              <span className="mt-1 block text-[13.5px] text-steel">예민도 · 면도 · 지금 쓰는 제품 · 루틴 단계 · 선크림 취향</span>
+              <span className="block text-[16px] font-bold">더 정확하게 (질문 5~6개 더, 약 40초)</span>
+              <span className="mt-1 block text-[13.5px] text-steel">유분·수분 구분 · 예민도 · 면도 · 지금 쓰는 제품 · 루틴 단계 · 선크림 취향</span>
             </button>
           </div>
         </div>

@@ -21,7 +21,7 @@ export default function LoginPage() {
       <div className="page max-w-[520px] py-20">
         <h1 className="h1">로그인, 준비 중입니다</h1>
         <p className="mt-3 leading-7 text-steel">지금은 로그인 없이 쓸 수 있습니다. 진단 결과와 체크 기록은 이 브라우저에 저장됩니다.</p>
-        <Link href="/check/" className="btn-primary mt-8">1분 진단 시작</Link>
+        <Link href="/check/" className="btn-primary mt-8">진단 시작</Link>
       </div>
     );
   }
