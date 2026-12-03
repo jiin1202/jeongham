@@ -1,7 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import BrandLogo from "@/components/BrandLogo";
 import { categoryLabel, type Category } from "@/lib/model";
 
 type Row = { name: string; count: number; px: boolean; forMen: number; avgPrice: number; bestRank: number; categories: Category[] };
@@ -109,9 +108,8 @@ export default function BrandList({ brands }: { brands: Row[] }) {
               {s.items.map((b) => (
                 <li key={b.name}>
                   <Link href={brandHref(b.name)} className="group flex h-full flex-col gap-3 rounded-2xl border border-line bg-white p-4 transition-colors hover:border-ink">
-                    <BrandLogo name={b.name} size={52} />
                     <span className="min-w-0">
-                      <span className="block truncate text-[15.5px] font-bold">{b.name}</span>
+                      <span className="block truncate text-[17px] font-extrabold tracking-[-0.03em]">{b.name}</span>
                       <span className="mt-0.5 block text-[12.5px] tabular-nums text-steel">제품 {b.count}개 · 평균 {won(b.avgPrice)}</span>
                     </span>
                     <span className="mt-auto flex flex-wrap gap-1 text-[11.5px] font-semibold">

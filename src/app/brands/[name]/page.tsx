@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductThumb from "@/components/ProductThumb";
-import BrandLogo from "@/components/BrandLogo";
 import FitLine from "@/components/FitLine";
 import { brands, productsOf } from "@/lib/brands";
 import { categoryLabel, concernLabel, type Category } from "@/lib/model";
@@ -29,10 +28,7 @@ export default function BrandPage({ params }: { params: { name: string } }) {
   return (
     <div className="page pb-10 pt-10 sm:pt-14">
       <Link href="/brands/" className="text-[14px] text-steel hover:text-ink">브랜드 전체</Link>
-      <div className="mt-4 flex items-center gap-4">
-        <BrandLogo name={name} size={64} />
-        <h1 className="h1">{name}</h1>
-      </div>
+      <h1 className="h1 mt-4">{name}</h1>
       <p className="mt-3 text-[15px] leading-7 text-steel">
         제품 {list.length}개, 정가 {Math.min(...prices).toLocaleString()}원~{Math.max(...prices).toLocaleString()}원
         {groups.length > 1 ? `. ${groups.map((g) => `${categoryLabel[g.c]} ${g.items.length}`).join(", ")}` : ""}
