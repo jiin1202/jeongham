@@ -25,7 +25,7 @@ export const GUIDE_META: Record<string, { topic: GuideTopic; hue: "red" | "viole
   "retinol-101": { topic: "성분·선케어", hue: "indigo", emoji: "🌙", photo: "evening" },
   "dry-skin": { topic: "피부 타입", hue: "orange", emoji: "💧", photo: "hero-morning" },
   "oily-skin": { topic: "피부 타입", hue: "blue", emoji: "✨", photo: "step-wash" },
-  sensitive: { topic: "피부 타입", hue: "pink", emoji: "🌿", local: "민감한 피부 패치 테스트 순서" },
+  sensitive: { topic: "피부 타입", hue: "pink", emoji: "🌿", local: "제품을 팔 안쪽에 발라 패치 테스트를 하는 남성" },
   pores: { topic: "고민", hue: "violet", emoji: "🔍", local: "모공이 도드라져 보이는 20대 남성의 얼굴 근접 사진" },
   exfoliate: { topic: "성분·선케어", hue: "green", emoji: "🧽", local: "각질 제거 전후 피부 단면을 보여 주는 설명 그림" },
 };
