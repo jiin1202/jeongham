@@ -155,7 +155,11 @@ export default function LogPage() {
           </div>
           {cam && <CameraShot onFile={take} onClose={() => setCam(false)} />}
         </div>
-        <button type="button" onClick={submit} disabled={busy} className="btn-primary h-12 w-full disabled:opacity-50">{busy ? "저장하는 중…" : logs.some((l) => l.day === t) ? "오늘 기록 고치기" : "기록하기"}</button>
+        <div className="sticky bottom-3 z-10 -mx-2 rounded-2xl bg-white/90 p-2 shadow-[0_8px_28px_-6px_rgba(15,23,42,0.35)] ring-1 ring-line backdrop-blur">
+          <button type="button" onClick={submit} disabled={busy} className="btn-dark h-14 w-full text-[17px] disabled:opacity-50">
+            {busy ? "저장하는 중…" : logs.some((l) => l.day === t) ? "오늘 기록 고치기" : "오늘 피부 기록하기"}
+          </button>
+        </div>
         {msg && <p role="status" className={`rounded-xl px-4 py-3 text-[14px] ${msg.ok ? "bg-lemon-wash text-lemon-ink" : "bg-rose-wash text-rose"}`}>{msg.t}</p>}
       </section>
 
