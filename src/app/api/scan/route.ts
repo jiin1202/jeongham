@@ -6,7 +6,7 @@ import type { ScanResult, ScanSignals } from "@/lib/scan";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
-const MODELS = [process.env.OPENAI_VISION_MODEL, process.env.OPENAI_MODEL, "gpt-5.4-mini", "gpt-4.1-mini"].filter(Boolean) as string[];
+const MODELS = [process.env.OPENAI_VISION_MODEL, process.env.OPENAI_MODEL, "gpt-5.4", "gpt-5.4-mini", "gpt-4.1-mini"].filter(Boolean) as string[];
 const BASE = (process.env.OPENAI_BASE_URL || "https://api.openai.com/v1").replace(/\/$/, "");
 
 const SYSTEM = `너는 남성 스킨케어 서비스의 사진 분석 도우미야. 얼굴 사진에서 '눈에 보이는 피부 특징'만 추정한다.
