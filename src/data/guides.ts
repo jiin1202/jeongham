@@ -16,8 +16,8 @@ export type Guide = {
 
 export type GuideTopic = "기본" | "피부 타입" | "고민" | "성분·선케어";
 export const TOPICS: GuideTopic[] = ["기본", "피부 타입", "고민", "성분·선케어"];
-/** 가이드 표지: 주제, 색, 이모지, 사진(AI 이미지 이름, 없으면 색 타일만) */
-export const GUIDE_META: Record<string, { topic: GuideTopic; hue: "red" | "violet" | "blue" | "orange" | "pink" | "green" | "indigo" | "gray"; emoji: string; photo?: string }> = {
+/** 가이드 표지: 주제, 색, 이모지, 사진(photo: Supabase AI 이미지 이름, local: public/guide/<주소>.webp의 대체 글, 없으면 색 타일만) */
+export const GUIDE_META: Record<string, { topic: GuideTopic; hue: "red" | "violet" | "blue" | "orange" | "pink" | "green" | "indigo" | "gray"; emoji: string; photo?: string; local?: string }> = {
   "routine-order": { topic: "기본", hue: "green", emoji: "🧴", photo: "step-moist" },
   "after-shave": { topic: "기본", hue: "indigo", emoji: "🪒", photo: "after-shave" },
   sunscreen: { topic: "성분·선케어", hue: "orange", emoji: "☀️", photo: "step-sun" },
@@ -25,9 +25,9 @@ export const GUIDE_META: Record<string, { topic: GuideTopic; hue: "red" | "viole
   "retinol-101": { topic: "성분·선케어", hue: "indigo", emoji: "🌙", photo: "evening" },
   "dry-skin": { topic: "피부 타입", hue: "orange", emoji: "💧", photo: "hero-morning" },
   "oily-skin": { topic: "피부 타입", hue: "blue", emoji: "✨", photo: "step-wash" },
-  sensitive: { topic: "피부 타입", hue: "pink", emoji: "🌿" },
-  pores: { topic: "고민", hue: "violet", emoji: "🔍" },
-  exfoliate: { topic: "성분·선케어", hue: "green", emoji: "🧽" },
+  sensitive: { topic: "피부 타입", hue: "pink", emoji: "🌿", local: "민감한 피부 패치 테스트 순서" },
+  pores: { topic: "고민", hue: "violet", emoji: "🔍", local: "모공이 도드라져 보이는 20대 남성의 얼굴 근접 사진" },
+  exfoliate: { topic: "성분·선케어", hue: "green", emoji: "🧽", local: "각질 제거 전후 피부 단면을 보여 주는 설명 그림" },
 };
 
 export const guides: Guide[] = [
