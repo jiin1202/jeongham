@@ -126,9 +126,12 @@ export async function POST(req: Request) {
     : null;
   const good = ones.filter((o) => o.result.ok);
   const issues = ones.map((o) => o.result.issue); // 판단별 품질 문제(측정·점검용)
-  // 사진 품질 문제(ok=false)만 있으면 첫 결과의 안내를 그대로 쓴다
-  if (!good.length) {
-    const r = ones[0].result;
+  // 사진 품질 문제(ok=false)만 있거나, 판단이 2번 이상 이어졌는데 통과한 게 1번뿐이면(애매한 사진) 점수를 내지 않고 품질 안내를 쓴다.
+  // 3번 중 1번만 통과한 사진의 점수는 흔들림이 크다(측정: 최대 35%p)
+  if (!good.length || (ones.length >= 2 && good.length < 2)) {
+    const r = (ones.find((o) => !o.result.ok) ?? ones[0]).result;
+    r.ok = false;
+    if (r.issue === "none") r.issue = "not_frontal";
     r.v = 2;
     return NextResponse.json({ result: r, model: ones[0].model, ms: Date.now() - t0, usage, runs: ones.length, issues });
   }
@@ -147,7 +150,8 @@ export async function POST(req: Request) {
     skinType: majority(skinTypes),
     skinTypes,
     signals,
-    confidence: rs.map((r) => r.confidence).sort((a, b) => CONF_ORDER.indexOf(a) - CONF_ORDER.indexOf(b))[0],
+    // 3번 중 일부만 통과했으면 확신도를 낮춘다
+    confidence: good.length < ones.length ? "low" : rs.map((r) => r.confidence).sort((a, b) => CONF_ORDER.indexOf(a) - CONF_ORDER.indexOf(b))[0],
     v: 2,
   };
   return NextResponse.json({ result, model: good[0].model, ms: Date.now() - t0, usage, runs: rs.length, spread, skinTypes, issues });

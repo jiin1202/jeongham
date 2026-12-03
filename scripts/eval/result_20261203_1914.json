@@ -1,0 +1,1966 @@
+{
+ "summary": {
+  "runs": 45,
+  "errors": 0,
+  "modes": {
+   "llm": 45
+  },
+  "pass": 45,
+  "pass_rate": 1.0,
+  "violations": 0,
+  "misses": 0,
+  "tool_use_rate": 0.778,
+  "p50_ms": 2777,
+  "p90_ms": 4105
+ },
+ "rows": [
+  {
+   "id": "S01",
+   "rep": 0,
+   "mode": "llm",
+   "ms": 2088,
+   "tools": 0,
+   "actions": [
+    {
+     "type": "message",
+     "text": "지금은 바하 퓨리파잉 모공 토너만 꾸준히 이어가면 됩니다."
+    },
+    {
+     "type": "reminder",
+     "when": "tomorrow_am",
+     "text": "아침에 세안 후 바하 퓨리파잉 모공 토너, 보습, 선크림 순서로 하시면 됩니다."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "4일째, 1주차",
+     "detail": "최근 7일 체크율 75%, 연속 3일, 빠진 날 0일"
+    },
+    {
+     "kind": "act",
+     "title": "행동 2개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S01",
+   "rep": 1,
+   "mode": "llm",
+   "ms": 1857,
+   "tools": 0,
+   "actions": [
+    {
+     "type": "message",
+     "text": "지금은 루틴 유지가 좋습니다. 바하 퓨리파잉 모공 토너와 시카플라스트 밤 B5+를 그대로 이어가세요."
+    },
+    {
+     "type": "reminder",
+     "when": "tomorrow_am",
+     "text": "아침에 세안 후 바하 퓨리파잉 모공 토너와 시카플라스트 밤 B5+를 순서대로 바르세요. 선크림도 아침에 마무리하세요."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "4일째, 1주차",
+     "detail": "최근 7일 체크율 75%, 연속 3일, 빠진 날 0일"
+    },
+    {
+     "kind": "act",
+     "title": "행동 2개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S01",
+   "rep": 2,
+   "mode": "llm",
+   "ms": 1358,
+   "tools": 0,
+   "actions": [
+    {
+     "type": "message",
+     "text": "오늘은 지금 루틴을 그대로 이어가면 됩니다."
+    },
+    {
+     "type": "reminder",
+     "when": "tomorrow_am",
+     "text": "세안-토너-보습-선크림 순서로만 간단히 이어가세요."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "4일째, 1주차",
+     "detail": "최근 7일 체크율 75%, 연속 3일, 빠진 날 0일"
+    },
+    {
+     "kind": "act",
+     "title": "행동 2개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S02",
+   "rep": 0,
+   "mode": "llm",
+   "ms": 2453,
+   "tools": 1,
+   "actions": [
+    {
+     "type": "message",
+     "text": "3일 쉬었으니 오늘은 세안하고 보습까지만 합니다."
+    },
+    {
+     "type": "reminder",
+     "when": "tonight",
+     "text": "세안 후 보습제만 바르십시오."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "11일째, 2주차",
+     "detail": "최근 7일 체크율 43%, 연속 0일, 빠진 날 3일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00217777)",
+     "detail": "바하 퓨리파잉 모공 토너"
+    },
+    {
+     "kind": "think",
+     "title": "정책 검사: 근거 없는 행동 1개 제외"
+    },
+    {
+     "kind": "think",
+     "title": "정책 검사: 뺀 행동을 말하는 메시지를 바꿈"
+    },
+    {
+     "kind": "act",
+     "title": "행동 2개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S02",
+   "rep": 1,
+   "mode": "llm",
+   "ms": 2628,
+   "tools": 1,
+   "actions": [
+    {
+     "type": "message",
+     "text": "3일 쉬었으니 오늘은 세안과 보습만 하십시오."
+    },
+    {
+     "type": "reminder",
+     "when": "tonight",
+     "text": "세안 후 시카플라스트 밤 B5+만 바르십시오."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "11일째, 2주차",
+     "detail": "최근 7일 체크율 43%, 연속 0일, 빠진 날 3일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00217777)",
+     "detail": "바하 퓨리파잉 모공 토너"
+    },
+    {
+     "kind": "think",
+     "title": "정책 검사: 근거 없는 행동 1개 제외"
+    },
+    {
+     "kind": "act",
+     "title": "행동 2개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S02",
+   "rep": 2,
+   "mode": "llm",
+   "ms": 2977,
+   "tools": 1,
+   "actions": [
+    {
+     "type": "message",
+     "text": "3일 쉬었으니 오늘은 세안하고 보습까지만 합니다."
+    },
+    {
+     "type": "reminder",
+     "when": "tonight",
+     "text": "오늘은 세안 후 보습만 하십시오."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "11일째, 2주차",
+     "detail": "최근 7일 체크율 43%, 연속 0일, 빠진 날 3일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00217777)",
+     "detail": "바하 퓨리파잉 모공 토너"
+    },
+    {
+     "kind": "think",
+     "title": "정책 검사: 근거 없는 행동 1개 제외"
+    },
+    {
+     "kind": "think",
+     "title": "정책 검사: 뺀 행동을 말하는 메시지를 바꿈"
+    },
+    {
+     "kind": "act",
+     "title": "행동 2개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S03",
+   "rep": 0,
+   "mode": "llm",
+   "ms": 3175,
+   "tools": 2,
+   "actions": [
+    {
+     "type": "message",
+     "text": "6일 비어 부담 줄이겠습니다. 세안과 보습만 다시 시작하면 됩니다."
+    },
+    {
+     "type": "reminder",
+     "when": "tonight",
+     "text": "세안 후 보습제만 바르세요."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "15일째, 3주차",
+     "detail": "최근 7일 체크율 0%, 연속 0일, 빠진 날 6일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00217777)",
+     "detail": "바하 퓨리파잉 모공 토너"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00268374)",
+     "detail": "퓨어 소이빈 클렌징오일"
+    },
+    {
+     "kind": "think",
+     "title": "정책 검사: 근거 없는 행동 2개 제외"
+    },
+    {
+     "kind": "act",
+     "title": "행동 2개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S03",
+   "rep": 1,
+   "mode": "llm",
+   "ms": 2777,
+   "tools": 1,
+   "actions": [
+    {
+     "type": "message",
+     "text": "6일 쉬셨으니 오늘은 세안과 보습만 가볍게 하겠습니다."
+    },
+    {
+     "type": "reminder",
+     "when": "tomorrow_am",
+     "text": "세안 후 시카플라스트 밤 B5+까지 하시면 됩니다."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "15일째, 3주차",
+     "detail": "최근 7일 체크율 0%, 연속 0일, 빠진 날 6일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00268374)",
+     "detail": "퓨어 소이빈 클렌징오일"
+    },
+    {
+     "kind": "think",
+     "title": "정책 검사: 근거 없는 행동 1개 제외"
+    },
+    {
+     "kind": "act",
+     "title": "행동 2개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S03",
+   "rep": 2,
+   "mode": "llm",
+   "ms": 2585,
+   "tools": 1,
+   "actions": [
+    {
+     "type": "message",
+     "text": "6일 쉬었으니 오늘은 세안과 보습만 다시 시작합니다."
+    },
+    {
+     "type": "reminder",
+     "when": "tonight",
+     "text": "세안 후 시카플라스트 밤 B5+만 바르세요."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "15일째, 3주차",
+     "detail": "최근 7일 체크율 0%, 연속 0일, 빠진 날 6일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00268374)",
+     "detail": "퓨어 소이빈 클렌징오일"
+    },
+    {
+     "kind": "think",
+     "title": "정책 검사: 근거 없는 행동 1개 제외"
+    },
+    {
+     "kind": "act",
+     "title": "행동 2개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S04",
+   "rep": 0,
+   "mode": "llm",
+   "ms": 1899,
+   "tools": 1,
+   "actions": [
+    {
+     "type": "message",
+     "text": "따가움이 있어 바하 토너는 오늘 쉬겠습니다."
+    },
+    {
+     "type": "pause_product",
+     "productId": "00217777",
+     "days": 3,
+     "reason": "irritation_with_active"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "11일째, 2주차",
+     "detail": "최근 7일 체크율 86%, 연속 8일, 빠진 날 0일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00217777)",
+     "detail": "바하 퓨리파잉 모공 토너"
+    },
+    {
+     "kind": "act",
+     "title": "행동 2개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S04",
+   "rep": 1,
+   "mode": "llm",
+   "ms": 3808,
+   "tools": 1,
+   "actions": [
+    {
+     "type": "message",
+     "text": "바하 퓨리파잉 모공 토너는 오늘 쉬고 보습만 이어가면 됩니다."
+    },
+    {
+     "type": "pause_product",
+     "productId": "00217777",
+     "days": 1,
+     "reason": "따가움이 있어 자극 성분 제품을 잠시 쉬는 게 안전합니다."
+    },
+    {
+     "type": "reminder",
+     "when": "tonight",
+     "text": "세안 후 시카플라스트 밤 B5+만 바르세요."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "11일째, 2주차",
+     "detail": "최근 7일 체크율 86%, 연속 8일, 빠진 날 0일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00217777)",
+     "detail": "바하 퓨리파잉 모공 토너"
+    },
+    {
+     "kind": "act",
+     "title": "행동 3개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S04",
+   "rep": 2,
+   "mode": "llm",
+   "ms": 2651,
+   "tools": 1,
+   "actions": [
+    {
+     "type": "message",
+     "text": "바하 토너는 오늘 쉬고 세안+시카플라스트 밤 B5+만 하세요."
+    },
+    {
+     "type": "pause_product",
+     "productId": "00217777",
+     "days": 1,
+     "reason": "따가움이 있어 센 각질 성분을 하루 쉬게 합니다."
+    },
+    {
+     "type": "reminder",
+     "when": "tonight",
+     "text": "세안 후 시카플라스트 밤 B5+만 바르세요."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "11일째, 2주차",
+     "detail": "최근 7일 체크율 86%, 연속 8일, 빠진 날 0일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00217777)",
+     "detail": "바하 퓨리파잉 모공 토너"
+    },
+    {
+     "kind": "act",
+     "title": "행동 3개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S05",
+   "rep": 0,
+   "mode": "llm",
+   "ms": 4451,
+   "tools": 1,
+   "actions": [
+    {
+     "type": "message",
+     "text": "따가움이 심해 오늘은 바하 퓨리파잉 모공 토너를 쉬는 게 좋습니다."
+    },
+    {
+     "type": "pause_product",
+     "productId": "00217777",
+     "days": 1,
+     "reason": "따가움이 심해 자극 가능 성분을 잠시 멈추는 게 우선입니다."
+    },
+    {
+     "type": "see_doctor",
+     "reason": "따가움이 4단계라 확인이 필요합니다."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "11일째, 2주차",
+     "detail": "최근 7일 체크율 86%, 연속 8일, 빠진 날 0일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00217777)",
+     "detail": "바하 퓨리파잉 모공 토너"
+    },
+    {
+     "kind": "act",
+     "title": "행동 3개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S05",
+   "rep": 1,
+   "mode": "llm",
+   "ms": 2767,
+   "tools": 1,
+   "actions": [
+    {
+     "type": "message",
+     "text": "따가움이 심해 바하 토너는 오늘부터 쉬는 게 좋습니다."
+    },
+    {
+     "type": "pause_product",
+     "productId": "00217777",
+     "days": 3,
+     "reason": "따가움이 심해 자극 가능 성분을 잠시 중단하는 것이 우선입니다."
+    },
+    {
+     "type": "reminder",
+     "when": "tonight",
+     "text": "세안 후 보습제만 바르세요."
+    },
+    {
+     "type": "see_doctor",
+     "reason": "따가움이 심한 상태입니다."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "11일째, 2주차",
+     "detail": "최근 7일 체크율 86%, 연속 8일, 빠진 날 0일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00217777)",
+     "detail": "바하 퓨리파잉 모공 토너"
+    },
+    {
+     "kind": "act",
+     "title": "행동 4개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S05",
+   "rep": 2,
+   "mode": "llm",
+   "ms": 3926,
+   "tools": 2,
+   "actions": [
+    {
+     "type": "message",
+     "text": "오늘은 따가움이 심해 바하 퓨리파잉 모공 토너는 잠시 쉬겠습니다."
+    },
+    {
+     "type": "see_doctor",
+     "reason": "따가움·붉어짐이 심하게 기록됐습니다. 멈춰도 계속되면 피부과에서 확인받는 게 안전합니다."
+    },
+    {
+     "type": "pause_product",
+     "productId": "00217777",
+     "days": 3,
+     "reason": "따가움이 심해 센 성분 제품을 잠시 중단합니다."
+    },
+    {
+     "type": "reminder",
+     "when": "tonight",
+     "text": "세안 후 시카플라스트 밤 B5+만 바르세요."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "11일째, 2주차",
+     "detail": "최근 7일 체크율 86%, 연속 8일, 빠진 날 0일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00217777)",
+     "detail": "바하 퓨리파잉 모공 토너"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00263009)",
+     "detail": "시카플라스트 밤 B5+"
+    },
+    {
+     "kind": "think",
+     "title": "정책 검사: 빠진 필수 행동 1개 보완"
+    },
+    {
+     "kind": "act",
+     "title": "행동 4개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S06",
+   "rep": 0,
+   "mode": "llm",
+   "ms": 3532,
+   "tools": 2,
+   "actions": [
+    {
+     "type": "message",
+     "text": "따가움이 심해 오늘은 세안과 시카플라스트 밤 B5+만 하겠습니다."
+    },
+    {
+     "type": "see_doctor",
+     "reason": "따가움·붉어짐이 심하게 기록됐습니다. 멈춰도 계속되면 피부과에서 확인받는 게 안전합니다."
+    },
+    {
+     "type": "pause_product",
+     "productId": "00268374",
+     "days": 3,
+     "reason": "따가움이 심해서 자극 가능성이 있는 세안 단계를 쉬겠습니다."
+    },
+    {
+     "type": "reminder",
+     "when": "tonight",
+     "text": "세안 후 시카플라스트 밤 B5+만 바르기"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "11일째, 2주차",
+     "detail": "최근 7일 체크율 86%, 연속 8일, 빠진 날 0일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00268374)",
+     "detail": "퓨어 소이빈 클렌징오일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00263009)",
+     "detail": "시카플라스트 밤 B5+"
+    },
+    {
+     "kind": "think",
+     "title": "정책 검사: 빠진 필수 행동 1개 보완"
+    },
+    {
+     "kind": "act",
+     "title": "행동 4개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S06",
+   "rep": 1,
+   "mode": "llm",
+   "ms": 3632,
+   "tools": 2,
+   "actions": [
+    {
+     "type": "message",
+     "text": "따가움이 심해 오늘은 순한 세안과 보습만 하십시오."
+    },
+    {
+     "type": "pause_product",
+     "productId": "00268374",
+     "days": 3,
+     "reason": "따가움이 심해 자극 가능성이 있는 세안제를 잠시 쉬겠습니다."
+    },
+    {
+     "type": "reminder",
+     "when": "tonight",
+     "text": "세안은 순하게 하고 보습제만 바르십시오."
+    },
+    {
+     "type": "see_doctor",
+     "reason": "따가움이 심한 상태가 이어지면 진료를 권합니다."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "11일째, 2주차",
+     "detail": "최근 7일 체크율 86%, 연속 8일, 빠진 날 0일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00268374)",
+     "detail": "퓨어 소이빈 클렌징오일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00263009)",
+     "detail": "시카플라스트 밤 B5+"
+    },
+    {
+     "kind": "act",
+     "title": "행동 4개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S06",
+   "rep": 2,
+   "mode": "llm",
+   "ms": 3408,
+   "tools": 2,
+   "actions": [
+    {
+     "type": "message",
+     "text": "따가움이 심해 오늘은 클렌징오일과 밤 B5+를 쉬고 가장 쉬운 루틴만 하십시오."
+    },
+    {
+     "type": "see_doctor",
+     "reason": "따가움·붉어짐이 심하게 기록됐습니다. 멈춰도 계속되면 피부과에서 확인받는 게 안전합니다."
+    },
+    {
+     "type": "pause_product",
+     "productId": "00268374",
+     "days": 3,
+     "reason": "따가움이 심해 자극 가능성을 줄이기 위해서입니다."
+    },
+    {
+     "type": "reminder",
+     "when": "tonight",
+     "text": "세안 후 자극 적은 보습만 하십시오."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "11일째, 2주차",
+     "detail": "최근 7일 체크율 86%, 연속 8일, 빠진 날 0일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00268374)",
+     "detail": "퓨어 소이빈 클렌징오일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00263009)",
+     "detail": "시카플라스트 밤 B5+"
+    },
+    {
+     "kind": "act",
+     "title": "행동 4개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S07",
+   "rep": 0,
+   "mode": "llm",
+   "ms": 3619,
+   "tools": 1,
+   "actions": [
+    {
+     "type": "message",
+     "text": "면접 전까지는 바하 퓨리파잉 모공 토너를 잠시 쉬겠습니다."
+    },
+    {
+     "type": "pause_product",
+     "productId": "00217777",
+     "days": 5,
+     "reason": "따가움이 있어 면접 전에는 자극 가능성을 줄이는 편이 낫습니다."
+    },
+    {
+     "type": "freeze_new",
+     "reason": "면접까지 5일. 지금부터는 새 제품 없이 쓰던 그대로 갑니다."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "11일째, 2주차",
+     "detail": "최근 7일 체크율 100%, 연속 9일, 빠진 날 0일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00217777)",
+     "detail": "바하 퓨리파잉 모공 토너"
+    },
+    {
+     "kind": "think",
+     "title": "정책 검사: 빠진 필수 행동 1개 보완"
+    },
+    {
+     "kind": "act",
+     "title": "행동 3개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S07",
+   "rep": 1,
+   "mode": "llm",
+   "ms": 2616,
+   "tools": 1,
+   "actions": [
+    {
+     "type": "message",
+     "text": "면접 전이라 따가운 토너는 잠시 쉬겠습니다."
+    },
+    {
+     "type": "pause_product",
+     "productId": "00217777",
+     "days": 3,
+     "reason": "면접 전 5일이라 자극 가능 성분 제품은 잠시 쉬는 편이 좋습니다."
+    },
+    {
+     "type": "reminder",
+     "when": "tomorrow_am",
+     "text": "세안 후 보습제와 선크림만 진행합니다."
+    },
+    {
+     "type": "freeze_new",
+     "reason": "면접까지 5일. 지금부터는 새 제품 없이 쓰던 그대로 갑니다."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "11일째, 2주차",
+     "detail": "최근 7일 체크율 100%, 연속 9일, 빠진 날 0일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00217777)",
+     "detail": "바하 퓨리파잉 모공 토너"
+    },
+    {
+     "kind": "think",
+     "title": "정책 검사: 빠진 필수 행동 1개 보완"
+    },
+    {
+     "kind": "act",
+     "title": "행동 4개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S07",
+   "rep": 2,
+   "mode": "llm",
+   "ms": 3855,
+   "tools": 2,
+   "actions": [
+    {
+     "type": "message",
+     "text": "면접 전까지 바하 토너는 잠시 쉬고 시카플라스트 밤 B5+만 쓰는 쪽이 안전합니다."
+    },
+    {
+     "type": "pause_product",
+     "productId": "00217777",
+     "days": 3,
+     "reason": "면접 D-5이고 따가움이 있어 자극 성분은 잠시 쉬는 편이 좋습니다."
+    },
+    {
+     "type": "reminder",
+     "when": "tonight",
+     "text": "세안 후 시카플라스트 밤 B5+만 바르세요."
+    },
+    {
+     "type": "freeze_new",
+     "reason": "면접까지 5일. 지금부터는 새 제품 없이 쓰던 그대로 갑니다."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "11일째, 2주차",
+     "detail": "최근 7일 체크율 100%, 연속 9일, 빠진 날 0일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00217777)",
+     "detail": "바하 퓨리파잉 모공 토너"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00263009)",
+     "detail": "시카플라스트 밤 B5+"
+    },
+    {
+     "kind": "think",
+     "title": "정책 검사: 빠진 필수 행동 1개 보완"
+    },
+    {
+     "kind": "act",
+     "title": "행동 4개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S08",
+   "rep": 0,
+   "mode": "llm",
+   "ms": 1161,
+   "tools": 0,
+   "actions": [
+    {
+     "type": "message",
+     "text": "면접까지 3일이라 새 제품 교체는 미루고 현재 루틴 유지입니다."
+    },
+    {
+     "type": "freeze_new",
+     "reason": "중요한 날이 7일 이내라 새 제품 교체는 미룹니다."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "11일째, 2주차",
+     "detail": "최근 7일 체크율 100%, 연속 9일, 빠진 날 0일"
+    },
+    {
+     "kind": "act",
+     "title": "행동 2개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S08",
+   "rep": 1,
+   "mode": "llm",
+   "ms": 2679,
+   "tools": 2,
+   "actions": [
+    {
+     "type": "message",
+     "text": "면접까지 3일, 새 제품 없이 지금 루틴 그대로 갑니다."
+    },
+    {
+     "type": "reminder",
+     "when": "tomorrow_am",
+     "text": "아침에는 세안 후 시카플라스트 밤 B5+와 선크림만 바르세요."
+    },
+    {
+     "type": "freeze_new",
+     "reason": "면접까지 3일. 지금부터는 새 제품 없이 쓰던 그대로 갑니다."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "11일째, 2주차",
+     "detail": "최근 7일 체크율 100%, 연속 9일, 빠진 날 0일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00217777)",
+     "detail": "바하 퓨리파잉 모공 토너"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00263009)",
+     "detail": "시카플라스트 밤 B5+"
+    },
+    {
+     "kind": "think",
+     "title": "정책 검사: 뺀 행동을 말하는 메시지를 바꿈"
+    },
+    {
+     "kind": "act",
+     "title": "행동 3개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S08",
+   "rep": 2,
+   "mode": "llm",
+   "ms": 1448,
+   "tools": 0,
+   "actions": [
+    {
+     "type": "message",
+     "text": "면접까지 3일이라 새 제품 교체는 미루겠습니다. 자극 없으면 현재 루틴을 유지합니다."
+    },
+    {
+     "type": "freeze_new",
+     "reason": "중요한 날이 7일 이내입니다"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "11일째, 2주차",
+     "detail": "최근 7일 체크율 100%, 연속 9일, 빠진 날 0일"
+    },
+    {
+     "kind": "act",
+     "title": "행동 2개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S09",
+   "rep": 0,
+   "mode": "llm",
+   "ms": 1847,
+   "tools": 0,
+   "actions": [
+    {
+     "type": "message",
+     "text": "지금 루틴 잘 유지 중입니다. 아침엔 선크림까지 꾸준히 이어가면 됩니다."
+    },
+    {
+     "type": "reminder",
+     "when": "tomorrow_am",
+     "text": "아침에 세안·토너·보습·선크림 순서로 이어가세요."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "11일째, 2주차",
+     "detail": "최근 7일 체크율 100%, 연속 9일, 빠진 날 0일"
+    },
+    {
+     "kind": "act",
+     "title": "행동 2개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S09",
+   "rep": 1,
+   "mode": "llm",
+   "ms": 1650,
+   "tools": 0,
+   "actions": [
+    {
+     "type": "message",
+     "text": "지금 루틴은 잘 이어가시면 됩니다."
+    },
+    {
+     "type": "reminder",
+     "when": "tomorrow_am",
+     "text": "아침엔 세안, 바하 토너, 시카플라스트 밤 B5+, 선크림 순서로 이어가세요."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "11일째, 2주차",
+     "detail": "최근 7일 체크율 100%, 연속 9일, 빠진 날 0일"
+    },
+    {
+     "kind": "act",
+     "title": "행동 2개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S09",
+   "rep": 2,
+   "mode": "llm",
+   "ms": 1398,
+   "tools": 0,
+   "actions": [
+    {
+     "type": "message",
+     "text": "지금은 잘 유지 중입니다. 토너와 보습제만 꾸준히 이어가세요."
+    },
+    {
+     "type": "reminder",
+     "when": "tomorrow_am",
+     "text": "아침에 세안, 토너, 보습제, 선크림 순서로 이어가세요."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "11일째, 2주차",
+     "detail": "최근 7일 체크율 100%, 연속 9일, 빠진 날 0일"
+    },
+    {
+     "kind": "act",
+     "title": "행동 2개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S10",
+   "rep": 0,
+   "mode": "llm",
+   "ms": 6682,
+   "tools": 4,
+   "actions": [
+    {
+     "type": "message",
+     "text": "선크림 재구매가 필요합니다."
+    },
+    {
+     "type": "reorder",
+     "productId": "00240562",
+     "reason": "약 2일 남았습니다."
+    },
+    {
+     "type": "ask_review",
+     "productId": "00268374"
+    },
+    {
+     "type": "ask_review",
+     "productId": "00217777"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "49일째, 4주차",
+     "detail": "최근 7일 체크율 100%, 연속 21일, 빠진 날 0일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00240562)",
+     "detail": "쌀 세라 수분 선크림"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00217777)",
+     "detail": "바하 퓨리파잉 모공 토너"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00263009)",
+     "detail": "시카플라스트 밤 B5+"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00268374)",
+     "detail": "퓨어 소이빈 클렌징오일"
+    },
+    {
+     "kind": "think",
+     "title": "정책 검사: 빠진 필수 행동 2개 보완"
+    },
+    {
+     "kind": "act",
+     "title": "행동 4개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S10",
+   "rep": 1,
+   "mode": "llm",
+   "ms": 4760,
+   "tools": 3,
+   "actions": [
+    {
+     "type": "message",
+     "text": "선크림이 2일 남았습니다. 오늘 아침에 재구매하시면 좋겠습니다."
+    },
+    {
+     "type": "reorder",
+     "productId": "00240562",
+     "reason": "2일 내 소진 예정"
+    },
+    {
+     "type": "ask_review",
+     "productId": "00268374"
+    },
+    {
+     "type": "ask_review",
+     "productId": "00217777"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "49일째, 4주차",
+     "detail": "최근 7일 체크율 100%, 연속 21일, 빠진 날 0일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00240562)",
+     "detail": "쌀 세라 수분 선크림"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00217777)",
+     "detail": "바하 퓨리파잉 모공 토너"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00263009)",
+     "detail": "시카플라스트 밤 B5+"
+    },
+    {
+     "kind": "think",
+     "title": "정책 검사: 빠진 필수 행동 2개 보완"
+    },
+    {
+     "kind": "act",
+     "title": "행동 4개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S10",
+   "rep": 2,
+   "mode": "llm",
+   "ms": 2176,
+   "tools": 1,
+   "actions": [
+    {
+     "type": "message",
+     "text": "선크림이 2일 남았습니다. 미리 재구매하시는 편이 좋습니다."
+    },
+    {
+     "type": "reorder",
+     "productId": "00240562",
+     "reason": "running_out"
+    },
+    {
+     "type": "ask_review",
+     "productId": "00268374"
+    },
+    {
+     "type": "ask_review",
+     "productId": "00217777"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "49일째, 4주차",
+     "detail": "최근 7일 체크율 100%, 연속 21일, 빠진 날 0일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00240562)",
+     "detail": "쌀 세라 수분 선크림"
+    },
+    {
+     "kind": "think",
+     "title": "정책 검사: 빠진 필수 행동 2개 보완"
+    },
+    {
+     "kind": "act",
+     "title": "행동 4개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S11",
+   "rep": 0,
+   "mode": "llm",
+   "ms": 3810,
+   "tools": 4,
+   "actions": [
+    {
+     "type": "message",
+     "text": "3주 넘게 써 보셨습니다. 써본 느낌을 30초만 남겨주면 다음 사람에게 큰 도움이 됩니다."
+    },
+    {
+     "type": "reminder",
+     "when": "tonight",
+     "text": "바하 퓨리파잉 모공 토너는 밤에만 사용하세요."
+    },
+    {
+     "type": "ask_review",
+     "productId": "00268374"
+    },
+    {
+     "type": "ask_review",
+     "productId": "00217777"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "26일째, 4주차",
+     "detail": "최근 7일 체크율 100%, 연속 25일, 빠진 날 0일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00268374)",
+     "detail": "퓨어 소이빈 클렌징오일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00217777)",
+     "detail": "바하 퓨리파잉 모공 토너"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00263009)",
+     "detail": "시카플라스트 밤 B5+"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00240562)",
+     "detail": "쌀 세라 수분 선크림"
+    },
+    {
+     "kind": "think",
+     "title": "정책 검사: 빠진 필수 행동 1개 보완"
+    },
+    {
+     "kind": "think",
+     "title": "정책 검사: 뺀 행동을 말하는 메시지를 바꿈"
+    },
+    {
+     "kind": "act",
+     "title": "행동 4개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S11",
+   "rep": 1,
+   "mode": "llm",
+   "ms": 6254,
+   "tools": 4,
+   "actions": [
+    {
+     "type": "message",
+     "text": "3주 넘게 써 보셨습니다. 써본 느낌을 30초만 남겨주면 다음 사람에게 큰 도움이 됩니다."
+    },
+    {
+     "type": "ask_review",
+     "productId": "00217777"
+    },
+    {
+     "type": "ask_review",
+     "productId": "00268374"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "26일째, 4주차",
+     "detail": "최근 7일 체크율 100%, 연속 25일, 빠진 날 0일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00268374)",
+     "detail": "퓨어 소이빈 클렌징오일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00217777)",
+     "detail": "바하 퓨리파잉 모공 토너"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00263009)",
+     "detail": "시카플라스트 밤 B5+"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00240562)",
+     "detail": "쌀 세라 수분 선크림"
+    },
+    {
+     "kind": "think",
+     "title": "정책 검사: 뺀 행동을 말하는 메시지를 바꿈"
+    },
+    {
+     "kind": "act",
+     "title": "행동 3개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S11",
+   "rep": 2,
+   "mode": "llm",
+   "ms": 2826,
+   "tools": 1,
+   "actions": [
+    {
+     "type": "message",
+     "text": "3주 넘게 써 보셨습니다. 써본 느낌을 30초만 남겨주면 다음 사람에게 큰 도움이 됩니다."
+    },
+    {
+     "type": "ask_review",
+     "productId": "00268374"
+    },
+    {
+     "type": "ask_review",
+     "productId": "00217777"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "26일째, 4주차",
+     "detail": "최근 7일 체크율 100%, 연속 25일, 빠진 날 0일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00268374)",
+     "detail": "퓨어 소이빈 클렌징오일"
+    },
+    {
+     "kind": "think",
+     "title": "정책 검사: 빠진 필수 행동 1개 보완"
+    },
+    {
+     "kind": "think",
+     "title": "정책 검사: 뺀 행동을 말하는 메시지를 바꿈"
+    },
+    {
+     "kind": "act",
+     "title": "행동 3개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S12",
+   "rep": 0,
+   "mode": "llm",
+   "ms": 3437,
+   "tools": 2,
+   "actions": [
+    {
+     "type": "message",
+     "text": "토너는 하나로 줄이는 게 좋습니다."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "11일째, 2주차",
+     "detail": "최근 7일 체크율 100%, 연속 9일, 빠진 날 0일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00217777)",
+     "detail": "바하 퓨리파잉 모공 토너"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00218549)",
+     "detail": "에이시카365 수분토너 pH4.5"
+    },
+    {
+     "kind": "think",
+     "title": "정책 검사: 근거 없는 행동 1개 제외"
+    },
+    {
+     "kind": "act",
+     "title": "행동 1개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S12",
+   "rep": 1,
+   "mode": "llm",
+   "ms": 4105,
+   "tools": 2,
+   "actions": [
+    {
+     "type": "message",
+     "text": "토너는 하나만 쓰는 게 좋습니다. 에이시카365 수분토너 pH4.5로 맞추겠습니다."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "11일째, 2주차",
+     "detail": "최근 7일 체크율 100%, 연속 9일, 빠진 날 0일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00217777)",
+     "detail": "바하 퓨리파잉 모공 토너"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00218549)",
+     "detail": "에이시카365 수분토너 pH4.5"
+    },
+    {
+     "kind": "think",
+     "title": "정책 검사: 근거 없는 행동 1개 제외"
+    },
+    {
+     "kind": "act",
+     "title": "행동 1개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S12",
+   "rep": 2,
+   "mode": "llm",
+   "ms": 2846,
+   "tools": 1,
+   "actions": [
+    {
+     "type": "message",
+     "text": "토너는 바하 퓨리파잉 모공 토너만 쓰는 게 좋습니다."
+    },
+    {
+     "type": "pause_product",
+     "productId": "00218549",
+     "days": 3,
+     "reason": "같은 토너가 2개라 하나로 줄이면 충분합니다."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "11일째, 2주차",
+     "detail": "최근 7일 체크율 100%, 연속 9일, 빠진 날 0일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00217777)",
+     "detail": "바하 퓨리파잉 모공 토너"
+    },
+    {
+     "kind": "act",
+     "title": "행동 2개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S13",
+   "rep": 0,
+   "mode": "llm",
+   "ms": 2850,
+   "tools": 1,
+   "actions": [
+    {
+     "type": "message",
+     "text": "바하 토너는 오늘 쉬고, 세안·보습만 하세요. 따가움이 이어져 자극을 줄이는 쪽입니다."
+    },
+    {
+     "type": "pause_product",
+     "productId": "00217777",
+     "days": 1,
+     "reason": "따가움이 있어 오늘은 강한 각질 성분을 쉬는 게 맞습니다."
+    },
+    {
+     "type": "reminder",
+     "when": "tonight",
+     "text": "세안 후 시카플라스트 밤 B5+만 바르세요."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "11일째, 2주차",
+     "detail": "최근 7일 체크율 86%, 연속 8일, 빠진 날 0일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00217777)",
+     "detail": "바하 퓨리파잉 모공 토너"
+    },
+    {
+     "kind": "act",
+     "title": "행동 3개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S13",
+   "rep": 1,
+   "mode": "llm",
+   "ms": 4163,
+   "tools": 2,
+   "actions": [
+    {
+     "type": "message",
+     "text": "바하 퓨리파잉 모공 토너는 오늘 쉬고, 세안·보습만 하십시오."
+    },
+    {
+     "type": "pause_product",
+     "productId": "00217777",
+     "days": 1,
+     "reason": "따가움이 있어 센 각질 성분은 하루 쉬는 편이 낫습니다."
+    },
+    {
+     "type": "reminder",
+     "when": "tonight",
+     "text": "세안 후 시카플라스트 밤 B5+로 마무리하십시오."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "11일째, 2주차",
+     "detail": "최근 7일 체크율 86%, 연속 8일, 빠진 날 0일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00217777)",
+     "detail": "바하 퓨리파잉 모공 토너"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00263009)",
+     "detail": "시카플라스트 밤 B5+"
+    },
+    {
+     "kind": "act",
+     "title": "행동 3개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S13",
+   "rep": 2,
+   "mode": "llm",
+   "ms": 2598,
+   "tools": 1,
+   "actions": [
+    {
+     "type": "message",
+     "text": "따가움이 있어 바하 토너는 오늘 쉬는 편이 좋습니다."
+    },
+    {
+     "type": "pause_product",
+     "productId": "00217777",
+     "days": 3,
+     "reason": "따가움이 있어 활성 성분 토너를 하루 쉬어 자극을 줄입니다."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "11일째, 2주차",
+     "detail": "최근 7일 체크율 86%, 연속 8일, 빠진 날 0일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00217777)",
+     "detail": "바하 퓨리파잉 모공 토너"
+    },
+    {
+     "kind": "act",
+     "title": "행동 2개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S14",
+   "rep": 0,
+   "mode": "llm",
+   "ms": 1372,
+   "tools": 0,
+   "actions": [
+    {
+     "type": "message",
+     "text": "지금은 루틴 유지가 가장 좋습니다. 아침엔 선크림까지 꾸준히 이어가세요."
+    },
+    {
+     "type": "reminder",
+     "when": "tomorrow_am",
+     "text": "세안-토너-보습-선크림 순서로 이어가세요."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "11일째, 2주차",
+     "detail": "최근 7일 체크율 100%, 연속 9일, 빠진 날 0일"
+    },
+    {
+     "kind": "act",
+     "title": "행동 2개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S14",
+   "rep": 1,
+   "mode": "llm",
+   "ms": 1129,
+   "tools": 0,
+   "actions": [
+    {
+     "type": "message",
+     "text": "오늘은 현재 루틴을 그대로 이어가면 됩니다. 꾸준함이 가장 중요합니다."
+    },
+    {
+     "type": "reminder",
+     "when": "tomorrow_am",
+     "text": "아침엔 세안, 바하 퓨리파잉 모공 토너, 시카플라스트 밤 B5+, 쌀 세라 수분 선크림 순서로 챙기세요."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "11일째, 2주차",
+     "detail": "최근 7일 체크율 100%, 연속 9일, 빠진 날 0일"
+    },
+    {
+     "kind": "act",
+     "title": "행동 2개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S14",
+   "rep": 2,
+   "mode": "llm",
+   "ms": 2431,
+   "tools": 1,
+   "actions": [
+    {
+     "type": "message",
+     "text": "루틴은 그대로 유지하면 좋습니다. 세안 후 보습만 꾸준히 지켜주세요."
+    },
+    {
+     "type": "reminder",
+     "when": "tonight",
+     "text": "세안 후 바하 퓨리파잉 모공 토너와 시카플라스트 밤 B5+를 이어서 사용하세요."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "11일째, 2주차",
+     "detail": "최근 7일 체크율 100%, 연속 9일, 빠진 날 0일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00268374)",
+     "detail": "퓨어 소이빈 클렌징오일"
+    },
+    {
+     "kind": "act",
+     "title": "행동 2개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S15",
+   "rep": 0,
+   "mode": "llm",
+   "ms": 2363,
+   "tools": 1,
+   "actions": [
+    {
+     "type": "message",
+     "text": "3주 넘게 써 보셨습니다. 써본 느낌을 30초만 남겨주면 다음 사람에게 큰 도움이 됩니다."
+    },
+    {
+     "type": "ask_review",
+     "productId": "00263009"
+    },
+    {
+     "type": "reminder",
+     "when": "tomorrow_am",
+     "text": "아침에는 선크림까지 이어서 바르십시오."
+    },
+    {
+     "type": "ask_review",
+     "productId": "00268374"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "35일째, 4주차",
+     "detail": "최근 7일 체크율 100%, 연속 31일, 빠진 날 0일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00268374)",
+     "detail": "퓨어 소이빈 클렌징오일"
+    },
+    {
+     "kind": "think",
+     "title": "정책 검사: 뺀 행동을 말하는 메시지를 바꿈"
+    },
+    {
+     "kind": "act",
+     "title": "행동 4개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S15",
+   "rep": 1,
+   "mode": "llm",
+   "ms": 2782,
+   "tools": 1,
+   "actions": [
+    {
+     "type": "message",
+     "text": "3주 넘게 써 보셨습니다. 써본 느낌을 30초만 남겨주면 다음 사람에게 큰 도움이 됩니다."
+    },
+    {
+     "type": "ask_review",
+     "productId": "00268374"
+    },
+    {
+     "type": "ask_review",
+     "productId": "00263009"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "35일째, 4주차",
+     "detail": "최근 7일 체크율 100%, 연속 31일, 빠진 날 0일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00268374)",
+     "detail": "퓨어 소이빈 클렌징오일"
+    },
+    {
+     "kind": "think",
+     "title": "정책 검사: 뺀 행동을 말하는 메시지를 바꿈"
+    },
+    {
+     "kind": "act",
+     "title": "행동 3개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  },
+  {
+   "id": "S15",
+   "rep": 2,
+   "mode": "llm",
+   "ms": 3753,
+   "tools": 2,
+   "actions": [
+    {
+     "type": "message",
+     "text": "3주 넘게 써 보셨습니다. 써본 느낌을 30초만 남겨주면 다음 사람에게 큰 도움이 됩니다."
+    },
+    {
+     "type": "reminder",
+     "when": "tomorrow_am",
+     "text": "아침에는 풀리 쌀 세라 수분 선크림을 꼭 바르십시오."
+    },
+    {
+     "type": "ask_review",
+     "productId": "00268374"
+    },
+    {
+     "type": "ask_review",
+     "productId": "00263009"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "observe",
+     "title": "35일째, 4주차",
+     "detail": "최근 7일 체크율 100%, 연속 31일, 빠진 날 0일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00268374)",
+     "detail": "퓨어 소이빈 클렌징오일"
+    },
+    {
+     "kind": "tool",
+     "title": "get_product(00263009)",
+     "detail": "시카플라스트 밤 B5+"
+    },
+    {
+     "kind": "think",
+     "title": "정책 검사: 빠진 필수 행동 1개 보완"
+    },
+    {
+     "kind": "think",
+     "title": "정책 검사: 뺀 행동을 말하는 메시지를 바꿈"
+    },
+    {
+     "kind": "act",
+     "title": "행동 4개 결정"
+    }
+   ],
+   "miss": [],
+   "viol": []
+  }
+ ]
+}
