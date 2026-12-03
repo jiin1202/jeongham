@@ -27,6 +27,7 @@ const GROUPS: { id: string; label: string; items: Item[] }[] = [
     ],
   },
 ];
+const home: Item = { href: "/", label: "홈", desc: "처음 화면", icon: "M4 11l8-7 8 7M6 10v9h4v-5h4v5h4v-9" };
 const direct: Item[] = [
   { href: "/guide", label: "가이드", desc: "근거 있는 스킨케어 정보", icon: "M5 4h10a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h10" },
   { href: "/me", label: "내 루틴", desc: "4주 루틴과 오늘 할 일", icon: "M4 12h4l3-7 3 14 3-7h3" },
@@ -69,7 +70,7 @@ export default function Header() {
       document.removeEventListener("keydown", esc);
     };
   }, []);
-  const on = (h: string) => !!path?.startsWith(h);
+  const on = (h: string) => (h === "/" ? path === "/" : !!path?.startsWith(h));
   const tab = (active: boolean) => `flex items-center gap-1 rounded-lg px-3 py-2 text-[14.5px] ${active ? "font-bold text-ink" : "text-steel hover:text-ink"}`;
   return (
     <header ref={bar} className="sticky top-0 z-30 border-b border-line/70 bg-white/95 backdrop-blur">
@@ -79,6 +80,9 @@ export default function Header() {
             <Logo />
           </Link>
           <nav aria-label="주 메뉴" className="hidden items-center sm:flex">
+            <Link href="/" className={tab(on("/"))} aria-current={on("/") ? "page" : undefined}>
+              {home.label}
+            </Link>
             {GROUPS.map((g) => (
               <div key={g.id} className="relative">
                 <button type="button" aria-expanded={open === g.id} aria-haspopup="true" onClick={() => setOpen(open === g.id ? null : g.id)} className={tab(g.items.some((m) => on(m.href)) || open === g.id)}>
@@ -155,7 +159,7 @@ export default function Header() {
           <section>
             <h2 className="px-1 pb-1.5 text-[12px] font-bold text-mist">바로가기</h2>
             <ul className="grid grid-cols-2 gap-2">
-              {[...direct, ...(cloudEnabled ? [{ href: "/login", label: user ? "계정" : "로그인", desc: "", icon: "M12 12a4 4 0 100-8 4 4 0 000 8zM5 20a7 7 0 0114 0" }] : [])].map((n) => (
+              {[home, ...direct, ...(cloudEnabled ? [{ href: "/login", label: user ? "계정" : "로그인", desc: "", icon: "M12 12a4 4 0 100-8 4 4 0 000 8zM5 20a7 7 0 0114 0" }] : [])].map((n) => (
                 <li key={n.href}>
                   <Link href={n.href} className={`flex items-center gap-2 rounded-xl border-2 px-3 py-3 text-[15px] font-bold ${on(n.href) ? "border-ink" : "border-line"}`}>
                     <Icon d={n.icon} className="shrink-0" />
