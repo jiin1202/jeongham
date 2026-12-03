@@ -5,6 +5,7 @@ import Link from "next/link";
 import { loadLogs, today, type SkinLog } from "@/lib/store";
 import { photoUrl, saveLog } from "@/lib/sync";
 import AiPhoto from "@/components/AiPhoto";
+import CameraShot from "@/components/CameraShot";
 import { useAuth } from "@/lib/auth";
 import { cloudEnabled } from "@/lib/supabase";
 import { track } from "@/lib/track";
@@ -71,9 +72,16 @@ export default function LogPage() {
     return () => window.removeEventListener("jh-store", load);
   }, [t]);
 
+  const [cam, setCam] = useState(false);
+
   const pick = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const fl = e.target.files?.[0];
+    take(e.target.files?.[0]);
+    e.target.value = "";
+  };
+
+  const take = async (fl: File | undefined) => {
     if (!fl) return;
+    setCam(false);
     try {
       const b = await resize(fl);
       setFile(b);
@@ -139,11 +147,13 @@ export default function LogPage() {
         <div>
           <p className="text-[14px] font-semibold">사진 <span className="font-normal text-mist">(선택)</span></p>
           <p className="mt-1 text-[13px] text-steel">같은 장소, 같은 조명에서 정면으로 찍으면 비교가 정확합니다. {cloudEnabled && user ? "사진은 본인 계정에서만 볼 수 있습니다." : "사진은 이 브라우저에만 저장됩니다."}</p>
-          <input ref={inp} type="file" accept="image/*" capture="user" onChange={pick} className="sr-only" id="ph" />
+          <input ref={inp} type="file" accept="image/*" onChange={pick} className="sr-only" id="ph" />
           <div className="mt-3 flex items-center gap-3">
-            <label htmlFor="ph" className="btn-ghost h-10 cursor-pointer px-4 text-[14px]">{preview ? "다시 찍기" : "사진 추가"}</label>
+            <button type="button" onClick={() => setCam(true)} className="btn-ghost h-10 px-4 text-[14px]">{preview ? "다시 촬영" : "촬영하기"}</button>
+            <label htmlFor="ph" className="btn-ghost h-10 cursor-pointer px-4 text-[14px]">앨범에서 고르기</label>
             {preview && <img src={preview} alt="오늘 찍은 사진 미리보기" className="h-16 w-12 rounded-lg object-cover" />}
           </div>
+          {cam && <CameraShot onFile={take} onClose={() => setCam(false)} />}
         </div>
         <button type="button" onClick={submit} disabled={busy} className="btn-primary h-12 w-full disabled:opacity-50">{busy ? "저장하는 중…" : logs.some((l) => l.day === t) ? "오늘 기록 고치기" : "기록하기"}</button>
         {msg && <p role="status" className={`rounded-xl px-4 py-3 text-[14px] ${msg.ok ? "bg-lemon-wash text-lemon-ink" : "bg-rose-wash text-rose"}`}>{msg.t}</p>}
