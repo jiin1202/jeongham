@@ -13,7 +13,7 @@ const GROUPS: { id: string; label: string; items: Item[] }[] = [
     label: "제품",
     items: [
       { href: "/products", label: "전체 제품", desc: "검색, 필터, 피부 타입별 추천순", icon: "M11 4a7 7 0 105 12l4 4M11 7a4 4 0 110 8 4 4 0 010-8" },
-      { href: "/brands", label: "브랜드별", desc: "로고로 찾고 제품을 모아 봅니다", icon: "M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10" },
+      { href: "/brands", label: "브랜드별", desc: "이름으로 찾고 제품을 모아 봅니다", icon: "M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10" },
       { href: "/saved", label: "찜·비교", desc: "담아 둔 제품을 나란히 봅니다", icon: "M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z" },
     ],
   },

@@ -2,7 +2,6 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import BrandLogo from "@/components/BrandLogo";
-import { BRAND_LOGO } from "@/data/brandLogos";
 import { categoryLabel, type Category } from "@/lib/model";
 
 type Row = { name: string; count: number; px: boolean; forMen: number; avgPrice: number; bestRank: number; categories: Category[] };
@@ -32,14 +31,13 @@ const won = (n: number) => `${(Math.round(n / 100) / 100).toLocaleString()}만 �
 export default function BrandList({ brands }: { brands: Row[] }) {
   const [q, setQ] = useState("");
   const [px, setPx] = useState(false);
-  const [logo, setLogo] = useState(false);
   const [cat, setCat] = useState<Category | "all">("all");
   const [sort, setSort] = useState<Sort>("name");
 
   const list = useMemo(() => {
     const k = q.trim().replace(/\s/g, "").toLowerCase();
     const out = brands.filter(
-      (b) => (!k || b.name.replace(/\s/g, "").toLowerCase().includes(k)) && (!px || b.px) && (!logo || !!BRAND_LOGO[b.name]) && (cat === "all" || b.categories.includes(cat))
+      (b) => (!k || b.name.replace(/\s/g, "").toLowerCase().includes(k)) && (!px || b.px) && (cat === "all" || b.categories.includes(cat))
     );
     const by: Record<Sort, (a: Row, b: Row) => number> = {
       name: (a, b) => a.name.localeCompare(b.name, "ko"),
@@ -50,7 +48,7 @@ export default function BrandList({ brands }: { brands: Row[] }) {
       men: (a, b) => b.forMen - a.forMen || b.count - a.count,
     };
     return [...out].sort(by[sort]).filter((b) => sort !== "men" || b.forMen > 0);
-  }, [q, px, logo, cat, sort, brands]);
+  }, [q, px, cat, sort, brands]);
 
   // 가나다순일 때만 초성별로 묶어 보여 줍니다
   const sections = useMemo(() => {
@@ -85,7 +83,6 @@ export default function BrandList({ brands }: { brands: Row[] }) {
             {SORTS.map((s) => <option key={s.v} value={s.v}>{s.label}</option>)}
           </select>
         </label>
-        <button type="button" aria-pressed={logo} onClick={() => setLogo(!logo)} className={`${chip(logo)} py-2`}>로고 있는 브랜드만</button>
         <button type="button" aria-pressed={px} onClick={() => setPx(!px)} className={`${chip(px)} py-2`}>PX에서도 파는 브랜드만</button>
         <span className="ml-auto text-[13.5px] text-steel" aria-live="polite"><b className="text-ink">{list.length}</b>곳</span>
       </div>
