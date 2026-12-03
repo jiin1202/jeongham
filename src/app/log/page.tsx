@@ -184,6 +184,15 @@ export default function LogPage() {
           <p className="text-[14px] font-semibold">사진 <span className="font-normal text-mist">(선택)</span></p>
           <p className="mt-1 text-[13px] text-steel">같은 장소, 같은 조명에서 정면으로 찍으면 비교가 정확합니다. {cloudEnabled && user ? "사진은 본인 계정에서만 볼 수 있습니다." : "사진은 이 브라우저에만 저장됩니다."}</p>
           <input ref={inp} type="file" accept="image/*" onChange={pick} className="sr-only" id="ph" />
+          {!preview && !cam && (
+            <div className="mt-3 flex items-center gap-3 rounded-2xl bg-fog p-3">
+              {/* eslint-disable-next-line @next/next/no-img-element -- 정적 안내 사진(public) */}
+              <img src="/example/scan-guide.webp" alt="촬영 예시: 밝은 곳에서 정면, 이마가 보이는 맨얼굴" className="h-20 w-16 shrink-0 rounded-xl object-cover object-[50%_30%]" />
+              <p className="text-[13px] leading-5 text-steel">
+                <b className="text-ink">이렇게 찍으면 비교가 정확합니다.</b> 같은 곳에서 정면, 밝은 빛, 이마가 보이게. <span className="text-mist">(AI로 만든 예시)</span>
+              </p>
+            </div>
+          )}
           <div className="mt-3 flex items-center gap-3">
             <button type="button" onClick={() => setCam(true)} className="btn-ghost h-10 px-4 text-[14px]">{preview ? "다시 촬영" : "촬영하기"}</button>
             <label htmlFor="ph" className="btn-ghost h-10 cursor-pointer px-4 text-[14px]">앨범에서 고르기</label>

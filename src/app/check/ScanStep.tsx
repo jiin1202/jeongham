@@ -181,18 +181,40 @@ export default function ScanStep({ onDone, onSkip, mode = "check", last }: Props
           : "AI가 번들거림·붉은기·트러블 같은 보이는 특징을 추정해서 다음 질문의 답을 미리 골라 둡니다. 참고값이라 직접 고칠 수 있습니다."}
       </p>
 
-      <ul className="mt-5 grid gap-1.5 rounded-[14px] bg-fog px-5 py-4 text-[14px] text-steel">
-        <li>· 세안 30분~1시간 뒤, 아무것도 바르지 않은 맨얼굴</li>
-        <li>· 정면, 밝은 곳(창가 자연광이 가장 좋습니다)</li>
-        <li>· 필터·보정 없이, 모자·안경은 벗고 이마가 보이게</li>
-        {mode === "rescan" && <li className="font-semibold text-ink">· 처음과 같은 장소·조명·시간대에서 찍어야 비교가 정확합니다</li>}
-      </ul>
+      <div className="mt-6 grid gap-5">
+        <figure className="relative mx-auto w-full max-w-[300px] overflow-hidden rounded-[22px] bg-fog">
+          {/* eslint-disable-next-line @next/next/no-img-element -- 정적 안내 사진(public) */}
+          <img src="/example/scan-guide.webp" alt="이렇게 찍으면 좋은 예시: 밝은 곳에서 정면, 이마가 보이는 맨얼굴" className="aspect-[4/5] w-full object-cover object-[50%_30%]" />
+          <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-4 pb-3 pt-10 text-white">
+            <span className="block text-[14px] font-bold">이렇게 찍습니다</span>
+            <span className="block text-[11.5px] text-white/75">AI로 만든 예시 이미지</span>
+          </figcaption>
+        </figure>
+        <ol className="grid gap-2.5">
+          {[
+            { t: "세안하고 30분~1시간 뒤", d: "아무것도 바르지 않은 맨얼굴이어야 번들거림이 제대로 보입니다." },
+            { t: "정면으로, 밝은 곳에서", d: "창가 자연광이 가장 좋습니다. 얼굴이 한쪽만 어두우면 결과가 흔들립니다." },
+            { t: "보정 없이, 이마가 보이게", d: "필터는 끄고 모자·안경은 벗습니다. 앞머리는 머리띠로 올리면 좋습니다." },
+          ].map((x, i) => (
+            <li key={x.t} className="flex gap-3.5 rounded-2xl border border-line bg-white p-4">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink text-[14px] font-extrabold text-lemon">{i + 1}</span>
+              <span>
+                <b className="block text-[15.5px] tracking-[-0.02em]">{x.t}</b>
+                <span className="mt-0.5 block text-[13.5px] leading-6 text-steel">{x.d}</span>
+              </span>
+            </li>
+          ))}
+          {mode === "rescan" && (
+            <li className="rounded-2xl bg-lemon-wash px-4 py-3 text-[14px] font-semibold text-lemon-ink">처음과 같은 장소·조명·시간대에서 찍어야 비교가 정확합니다.</li>
+          )}
+        </ol>
+      </div>
 
-      <label className="mt-5 flex items-start gap-3 rounded-[14px] border-2 border-line p-4 text-[14px] leading-6">
-        <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1 h-5 w-5 accent-ink" />
+      <label className={`mt-6 flex cursor-pointer items-start gap-3 rounded-2xl border-2 p-4 text-[14px] leading-6 transition-colors ${agree ? "border-ink bg-fog/60" : "border-line"}`}>
+        <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-ink" />
         <span>
-          만 14세 이상이고, 사진이 분석을 위해 AI 서비스(OpenAI)로 보내지는 데 동의합니다.
-          <span className="block text-[13px] text-steel">정함은 사진을 저장하지 않습니다. 분석이 끝나면 추정값(피부 타입·특징 점수)만 이 기기에 남습니다.</span>
+          <b className="font-semibold">만 14세 이상이고, 사진이 분석을 위해 AI 서비스(OpenAI)로 보내지는 데 동의합니다.</b>
+          <span className="mt-0.5 block text-[13px] text-steel">정함은 사진을 저장하지 않습니다. 분석이 끝나면 추정값(피부 타입·특징 점수)만 이 기기에 남습니다.</span>
         </span>
       </label>
 
@@ -213,10 +235,13 @@ export default function ScanStep({ onDone, onSkip, mode = "check", last }: Props
           </div>
         </div>
       ) : !preview ? (
-        <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
-          <button type="button" disabled={!agree} onClick={startCam} className="btn-primary h-14 text-[16px] disabled:opacity-40">바로 촬영하기</button>
-          <button type="button" disabled={!agree} onClick={() => input.current?.click()} className="btn h-14 text-[15px] disabled:opacity-40">앨범에서 고르기</button>
-          <button type="button" onClick={onSkip} className="btn h-14 text-[15px]">{mode === "rescan" ? "다음에 하겠습니다" : "사진 없이 질문으로 하겠습니다"}</button>
+        <div className="mt-4">
+          <div className="grid gap-2.5 sm:grid-cols-[1.4fr_1fr]">
+            <button type="button" disabled={!agree} onClick={startCam} className="btn-dark h-14 text-[16px] disabled:opacity-40">바로 촬영하기</button>
+            <button type="button" disabled={!agree} onClick={() => input.current?.click()} className="btn h-14 text-[15px] disabled:opacity-40">앨범에서 고르기</button>
+          </div>
+          {!agree && <p className="mt-2 text-center text-[12.5px] text-mist">위 동의에 체크하면 촬영할 수 있습니다.</p>}
+          <button type="button" onClick={onSkip} className="mt-4 block w-full text-center text-[14.5px] font-semibold text-steel underline underline-offset-4 hover:text-ink">{mode === "rescan" ? "다음에 하겠습니다" : "사진 없이 질문으로 하겠습니다"}</button>
         </div>
       ) : (
         <div className="mt-5">
