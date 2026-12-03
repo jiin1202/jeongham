@@ -2,16 +2,21 @@
 /* eslint-disable @next/next/no-img-element -- 사용자 사진(blob/서명 URL)이라 next/image 최적화 대상이 아님 */
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { loadLogs, today, type SkinLog } from "@/lib/store";
+import { addScan, loadLogs, today, type SkinLog } from "@/lib/store";
 import { photoUrl, saveLog } from "@/lib/sync";
 import AiPhoto from "@/components/AiPhoto";
 import CameraShot from "@/components/CameraShot";
+import ScanSummary from "@/components/ScanSummary";
+import { ISSUE_TEXT, SIGNAL_LABEL, skinTypeAgreed, toPct, type ScanResult, type ScanSignals } from "@/lib/scan";
 import { useAuth } from "@/lib/auth";
 import { cloudEnabled } from "@/lib/supabase";
 import { track } from "@/lib/track";
 
 const LEVEL = ["없음", "조금", "보통", "심함"];
 const OVERALL = ["", "나쁩니다", "별로입니다", "보통입니다", "좋습니다", "아주 좋습니다"];
+
+// 사진 추정 퍼센트를 기록 칸(0~3단계)으로 옮깁니다
+const toLevel = (pct: number) => (pct < 20 ? 0 : pct < 45 ? 1 : pct < 70 ? 2 : 3);
 
 async function resize(file: File, max = 720): Promise<Blob> {
   const img = await createImageBitmap(file);
@@ -73,6 +78,33 @@ export default function LogPage() {
   }, [t]);
 
   const [cam, setCam] = useState(false);
+  const [agree, setAgree] = useState(false);
+  const [res, setRes] = useState<ScanResult | null>(null);
+  const [scanBusy, setScanBusy] = useState(false);
+  const [scanErr, setScanErr] = useState<string | null>(null);
+
+  const diagnose = async () => {
+    if (!file) return;
+    setScanBusy(true);
+    setScanErr(null);
+    try {
+      const r = await fetch("/api/scan/", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ image: await toDataUrl(file) }) });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error);
+      setRes(j.result);
+      track("log_scan_done", { ok: j.result.ok, issue: j.result.issue });
+    } catch (e) {
+      setScanErr((e as Error).message || "사진을 분석하지 못했습니다. 잠시 뒤 다시 눌러 주십시오.");
+    }
+    setScanBusy(false);
+  };
+
+  const fillFromScan = () => {
+    if (!res?.ok) return;
+    const p: ScanSignals = toPct(res.signals, res.v);
+    setF({ ...f, trouble: toLevel(p.blemishes), oil: toLevel(Math.max(p.shine, p.tzoneShine)), dry: toLevel(p.dryness), irritation: toLevel(p.redness) });
+    setMsg({ ok: true, t: "사진 진단 결과로 항목을 채웠습니다. 실제 느낌과 다르면 직접 고쳐 주십시오." });
+  };
 
   const pick = async (e: React.ChangeEvent<HTMLInputElement>) => {
     take(e.target.files?.[0]);
@@ -82,6 +114,8 @@ export default function LogPage() {
   const take = async (fl: File | undefined) => {
     if (!fl) return;
     setCam(false);
+    setRes(null);
+    setScanErr(null);
     try {
       const b = await resize(fl);
       setFile(b);
@@ -100,8 +134,10 @@ export default function LogPage() {
     const ok = await saveLog(log, cloud && file ? file : undefined);
     setBusy(false);
     track("skin_log", { photo: !!file });
+    if (res?.ok) addScan(res);
     setFile(null);
     setPreview(null);
+    setRes(null);
     setMsg(ok ? { ok: true, t: "오늘 피부를 기록했습니다." } : { ok: false, t: "브라우저 저장 공간이 가득 찼습니다. 로그인하면 사진을 계정에 저장할 수 있습니다." });
   };
 
@@ -154,6 +190,52 @@ export default function LogPage() {
             {preview && <img src={preview} alt="오늘 찍은 사진 미리보기" className="h-16 w-12 rounded-lg object-cover" />}
           </div>
           {cam && <CameraShot onFile={take} onClose={() => setCam(false)} />}
+          {preview && !res && (
+            <div className="mt-4 rounded-2xl border border-line bg-fog/60 p-4">
+              <p className="text-[15px] font-bold">이 사진으로 오늘 피부를 진단받을 수 있습니다</p>
+              <p className="mt-1 text-[13px] leading-5 text-steel">번들거림, 모공, 붉은기 같은 보이는 상태를 AI가 추정합니다. 진단이 아니라 참고값입니다.</p>
+              <label className="mt-3 flex items-start gap-2 text-[13px] leading-5">
+                <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-5 w-5 accent-ink" />
+                분석을 위해 이 사진을 AI 서버로 보내는 데 동의합니다. 분석 서버에는 저장하지 않습니다.
+              </label>
+              <button type="button" onClick={diagnose} disabled={!agree || scanBusy} className="btn-dark mt-3 h-12 w-full text-[15px] disabled:opacity-40">
+                {scanBusy ? "분석하는 중… (10초쯤)" : "피부 진단 받기"}
+              </button>
+              {scanErr && <p role="alert" className="mt-2 text-[13px] text-rose">{scanErr}</p>}
+            </div>
+          )}
+          {res && !res.ok && (
+            <p className="mt-4 rounded-xl bg-rose-wash px-4 py-3 text-[14px] leading-6 text-rose">
+              {ISSUE_TEXT[res.issue]} 다시 찍으면 진단을 받을 수 있습니다.
+            </p>
+          )}
+          {res?.ok && (
+            <div className="mt-4">
+              <h3 className="text-[16px] font-bold">오늘 사진으로 본 피부</h3>
+              <ul className="mt-3 space-y-2">
+                {(Object.entries(toPct(res.signals, res.v)) as [keyof ScanSignals, number][])
+                  .sort((a, b) => b[1] - a[1])
+                  .slice(0, 5)
+                  .map(([k, v]) => (
+                    <li key={k} className="flex items-center gap-3 text-[14px]">
+                      <span className="w-28 shrink-0 text-steel">{SIGNAL_LABEL[k]}</span>
+                      <span className="h-2 flex-1 overflow-hidden rounded-full bg-fog" role="img" aria-label={`${SIGNAL_LABEL[k]} ${v}%`}>
+                        <span className="block h-full rounded-full bg-lemon-deep" style={{ width: `${v}%` }} />
+                      </span>
+                      <b className="w-11 text-right text-[13px] tabular-nums">{v}%</b>
+                    </li>
+                  ))}
+              </ul>
+              {res.notes.length > 0 && (
+                <ul className="mt-3 space-y-1 rounded-xl bg-fog px-4 py-3 text-[14px]">
+                  {res.notes.map((n) => <li key={n}>· {n}</li>)}
+                </ul>
+              )}
+              <ScanSummary signals={res.signals} v={res.v} skinType={res.skinType} agreed={skinTypeAgreed(res)} />
+              <button type="button" onClick={fillFromScan} className="btn mt-3 h-11 w-full text-[14.5px]">진단 결과로 위 항목 채우기</button>
+              <p className="mt-2 text-[12.5px] text-mist">기록하면 이 결과도 함께 저장되어, 나중에 다시 찍었을 때 변화를 비교할 수 있습니다. AI 추정치라 참고용입니다.</p>
+            </div>
+          )}
         </div>
         <div className="sticky bottom-3 z-10 -mx-2 rounded-2xl bg-white/90 p-2 shadow-[0_8px_28px_-6px_rgba(15,23,42,0.35)] ring-1 ring-line backdrop-blur">
           <button type="button" onClick={submit} disabled={busy} className="btn-dark h-14 w-full text-[17px] disabled:opacity-50">
