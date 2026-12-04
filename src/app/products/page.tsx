@@ -465,8 +465,8 @@ export default function ProductsPage() {
                         </span>
                       </span>
                       <span className="flex flex-1 flex-col p-3.5 sm:p-4">
-                        <span className="text-[14px] text-steel">{p.brand}</span>
-                        <span className="mt-0.5 line-clamp-2 min-h-[2.6em] text-[16.5px] font-semibold leading-[1.3]">{p.name}</span>
+                        <span className="text-[13px] font-medium text-steel">{p.brand}</span>
+                        <span className="mt-1 line-clamp-2 min-h-[2.6em] text-[19.5px] font-extrabold leading-[1.3] tracking-[-0.02em]">{p.name}</span>
                         <FitLine p={p} className="mt-2 self-start" />
                         {p.concerns.length > 0 && (
                           <span className="mt-2.5 flex flex-wrap gap-1">

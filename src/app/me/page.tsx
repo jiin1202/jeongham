@@ -15,6 +15,8 @@ import { cloudEnabled } from "@/lib/supabase";
 import { track } from "@/lib/track";
 import Reminders from "@/components/Reminders";
 import ScanCompare from "@/components/ScanCompare";
+import { useProfile } from "@/components/useProfile";
+import { MY_NAME } from "@/lib/nav";
 
 const DAY = 86400000;
 const parse = (s: string) => new Date(s + "T00:00:00");
@@ -52,6 +54,8 @@ function Stars({ value, onChange, label }: { value: number; onChange: (v: number
 }
 
 export default function MePage() {
+  const profile = useProfile();
+  const nick = profile.nickname ?? MY_NAME;
   const { user } = useAuth();
   const [s, setS] = useState<Saved | null>(null);
   const [fb, setFb] = useState<Feedback>({});
@@ -125,7 +129,7 @@ export default function MePage() {
   if (!s) {
     return (
       <div className="page max-w-[560px] py-24">
-        <h1 className="h1">내 루틴, 아직 정해지지 않았습니다</h1>
+        <h1 className="h1">{nick}의 루틴, 아직 정해지지 않았습니다</h1>
         <p className="mt-3 leading-7 text-steel">진단 결과에서 &lsquo;이 루틴으로 정함&rsquo;을 누르면 여기서 매일 체크하고 재구매 시점을 받아볼 수 있습니다.</p>
         <div className="mt-8 flex flex-wrap gap-2">
           <Link href="/check/" className="btn-primary">진단 시작</Link>
@@ -182,7 +186,7 @@ export default function MePage() {
         </div>
       )}
       <p className="text-[17px] text-steel">{skinTypeLabel[skinTypeOf(s.answers)]} 피부 루틴, {daysIn + 1}일째</p>
-      <h1 className="h1 mt-2">{streak > 0 ? `내 루틴, ${streak}일째 이어가는 중입니다` : "내 루틴, 오늘부터 시작합니다"}</h1>
+      <h1 className="h1 mt-2">{streak > 0 ? `${nick}의 루틴, ${streak}일째 이어가는 중입니다` : `${nick}의 루틴, 오늘부터 시작합니다`}</h1>
 
       <section className="mt-8 grid grid-cols-2 gap-3">
         {(["am", "pm"] as const).map((k) => {
