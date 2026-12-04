@@ -32,6 +32,6 @@ npm run dev        # http://localhost:3000
 6. GitHub 저장소 Settings → Secrets에 `CRON_SECRET`, `SITE_URL` 추가(푸시 알림 매시간 실행)
 
 ## 데이터
-- 출처: 올리브영 온라인몰 랭킹(스킨케어·클렌징·선케어·맨즈) 및 상품정보 고시, 2026-11-17 조회
+- 출처: 올리브영 온라인몰 랭킹(스킨케어·클렌징·선케어·맨즈) 및 상품정보 고시, 2026-11-05~20 조회
 - 갱신: 수집 결과(`scripts/raw_min.json`) → `python3 scripts/build_products.py scripts/raw_min.json`
 - 기획세트 중 고시정보에 전성분이 없는 29개 제품은 분석할 수 없어 제외
