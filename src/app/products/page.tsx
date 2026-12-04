@@ -37,8 +37,8 @@ type View = "all" | "mine" | "good" | "bad" | "wish";
 const VIEWS: { v: View; label: string; plus?: boolean }[] = [
   { v: "all", label: "전체" },
   { v: "mine", label: "나에게 추천" },
-  { v: "good", label: "나와 맞는 제품", plus: true },
-  { v: "bad", label: "안 맞는 제품", plus: true },
+  { v: "good", label: "나와 맞는 제품" },
+  { v: "bad", label: "안 맞는 제품" },
   { v: "wish", label: "찜한 제품" },
 ];
 
