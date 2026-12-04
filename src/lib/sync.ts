@@ -3,6 +3,14 @@
 import { supabase } from "./supabase";
 import {
   loadFeedback,
+  loadFitMarks,
+  loadScans,
+  loadWish,
+  saveFitMarks,
+  saveScansLocal,
+  saveWish,
+  type FitMark,
+  type ScanRecord,
   loadLogs,
   loadSaved,
   saveFeedbackLocal,
@@ -92,6 +100,7 @@ export async function pullFromCloud(u: string) {
     );
     saveLogsLocal(Array.from(merged.values()).sort((a, b) => a.day.localeCompare(b.day)));
   }
+  await pullMySkin(u);
   const { data: fb } = await supabase.from("feedback").select("product_id,rating,comment").eq("user_id", u);
   if (fb?.length) {
     const f = loadFeedback();
@@ -99,6 +108,69 @@ export async function pullFromCloud(u: string) {
     saveFeedbackLocal(f);
   }
 }
+
+// ── 내 피부 기록(맞음/안 맞음, 찜, 스캔 추정값): 로그인하면 기기 사이에 이어진다 ──
+// 테이블이 아직 없으면(마이그레이션 전) 조용히 건너뛰고 이 기기에만 저장한다.
+async function pullMySkin(u: string) {
+  if (!supabase) return;
+  const fm = await supabase.from("fit_marks").select("product_id,mark").eq("user_id", u);
+  if (!fm.error) {
+    const local = loadFitMarks();
+    const cloud: Record<string, FitMark> = {};
+    (fm.data ?? []).forEach((x: { product_id: string; mark: FitMark }) => (cloud[x.product_id] = x.mark));
+    const merged = { ...local, ...cloud };
+    if (JSON.stringify(merged) !== JSON.stringify(local)) saveFitMarks(merged);
+    const up = Object.entries(local).filter(([id]) => !cloud[id]).map(([product_id, mark]) => ({ user_id: u, product_id, mark }));
+    if (up.length) await supabase.from("fit_marks").upsert(up);
+  }
+  const wl = await supabase.from("wishlist").select("product_id,created_at").eq("user_id", u).order("created_at", { ascending: false });
+  if (!wl.error) {
+    const local = loadWish();
+    const cloud = (wl.data ?? []).map((x: { product_id: string }) => x.product_id);
+    const merged = [...local, ...cloud.filter((id) => !local.includes(id))];
+    if (merged.length !== local.length) saveWish(merged);
+    const up = local.filter((id) => !cloud.includes(id)).map((product_id) => ({ user_id: u, product_id }));
+    if (up.length) await supabase.from("wishlist").upsert(up);
+  }
+  const sc = await supabase.from("scans").select("at,data").eq("user_id", u).order("at");
+  if (!sc.error) {
+    const local = loadScans();
+    const byAt = new Map<string, ScanRecord>(local.map((x) => [x.at, x]));
+    const cloudAt = new Set<string>();
+    (sc.data ?? []).forEach((x: { at: string; data: Omit<ScanRecord, "at"> }) => {
+      cloudAt.add(x.at);
+      if (!byAt.has(x.at)) byAt.set(x.at, { ...x.data, at: x.at });
+    });
+    const mergedList = Array.from(byAt.values()).sort((a, b) => a.at.localeCompare(b.at));
+    if (mergedList.length !== local.length) saveScansLocal(mergedList);
+    const up = local.filter((x) => !cloudAt.has(x.at)).map(({ at, ...data }) => ({ user_id: u, at, data }));
+    if (up.length) await supabase.from("scans").upsert(up);
+  }
+}
+
+/** 이 기기의 변화(추가·삭제)를 클라우드에 반영한다. 로그인했을 때만 부른다 */
+export async function pushMySkin(u: string, prev: MySkin, next: MySkin) {
+  if (!supabase) return;
+  const db = supabase;
+  // 맞음/안 맞음
+  const fmUp = Object.entries(next.marks).filter(([id, m]) => prev.marks[id] !== m).map(([product_id, mark]) => ({ user_id: u, product_id, mark, updated_at: new Date().toISOString() }));
+  const fmDel = Object.keys(prev.marks).filter((id) => !next.marks[id]);
+  if (fmUp.length) await db.from("fit_marks").upsert(fmUp);
+  if (fmDel.length) await db.from("fit_marks").delete().eq("user_id", u).in("product_id", fmDel);
+  // 찜
+  const wUp = next.wish.filter((id) => !prev.wish.includes(id)).map((product_id) => ({ user_id: u, product_id }));
+  const wDel = prev.wish.filter((id) => !next.wish.includes(id));
+  if (wUp.length) await db.from("wishlist").upsert(wUp);
+  if (wDel.length) await db.from("wishlist").delete().eq("user_id", u).in("product_id", wDel);
+  // 스캔 추정값
+  const prevAt = new Map(prev.scans.map((x) => [x.at, JSON.stringify(x)]));
+  const sUp = next.scans.filter((x) => prevAt.get(x.at) !== JSON.stringify(x)).map(({ at, ...data }) => ({ user_id: u, at, data, updated_at: new Date().toISOString() }));
+  const sDel = prev.scans.filter((x) => !next.scans.some((y) => y.at === x.at)).map((x) => x.at);
+  if (sUp.length) await db.from("scans").upsert(sUp);
+  if (sDel.length) await db.from("scans").delete().eq("user_id", u).in("at", sDel);
+}
+export type MySkin = { marks: Record<string, FitMark>; wish: string[]; scans: ScanRecord[] };
+export const snapshotMySkin = (): MySkin => ({ marks: loadFitMarks(), wish: loadWish(), scans: loadScans() });
 
 export async function fetchRatings() {
   if (!supabase) return {};

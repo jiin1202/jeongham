@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import CompareBar from "@/components/CompareBar";
 import Footer from "@/components/Footer";
 import { AuthProvider } from "@/lib/auth";
+import CloudSync from "@/components/CloudSync";
 
 export const metadata: Metadata = {
   title: "정함 – 비교는 끝, 루틴은 정함",
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main>{children}</main>
           <Footer />
           <CompareBar />
+          <CloudSync />
         </AuthProvider>
       </body>
     </html>

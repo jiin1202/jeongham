@@ -80,27 +80,30 @@ export default function ComparePage() {
   return (
     <div className="page pb-16 pt-10 sm:pt-14">
       <h1 className="h1">제품 비교, 나란히 보여 드립니다</h1>
-      <p className="mt-2 text-[15px] text-steel">같은 기준으로 나란히 놓고, 항목마다 더 나은 쪽에 노란 표시를 했습니다.</p>
+      <p className="mt-2 text-[15px] text-steel">같은 기준으로 나란히 놓고, 항목마다 더 나은 쪽에 노란 표시를 했습니다. 남색 선이 제품 사이의 경계입니다.</p>
       {mixedCats && <p className="mt-3 rounded-xl bg-amber-wash px-4 py-2.5 text-[13.5px] text-amber">종류가 다른 제품이 섞여 있습니다. 같은 종류끼리 비교해야 정확합니다.</p>}
 
-      <div className="mt-6 overflow-x-auto">
-        <table className="w-full min-w-[520px] border-separate border-spacing-0 text-left text-[14px]">
+      <div className="mt-6 overflow-x-auto rounded-[20px] border-2 border-ink">
+        <table className="w-full min-w-[560px] border-separate border-spacing-0 text-left text-[14px]">
           <thead>
             <tr>
-              <th className="sticky left-0 z-10 w-[84px] bg-white sm:w-[120px]" />
+              <th className="sticky left-0 z-10 w-[84px] bg-ink sm:w-[120px]" />
               {items.map((p) => (
-                <th key={p.id} className="min-w-[150px] px-3 pb-4 align-top font-normal">
+                <th key={p.id} className="min-w-[170px] border-l-2 border-white/25 bg-ink px-4 pb-5 pt-5 align-top font-normal text-white">
                   <Link href={`/p/${p.id}/`} className="block">
-                    <ProductThumb p={p} className="h-24 w-24" />
-                    <span className="mt-2 block text-[12.5px] text-steel">{categoryLabel[p.category]}, {p.brand}</span>
-                    <span className="block text-[15px] font-bold leading-snug">{p.name}</span>
+                    <ProductThumb p={p} className="h-24 w-24 !border-0" />
+                    <span className="mt-3 block text-[12.5px] font-bold text-lemon">{categoryLabel[p.category]} · {p.brand}</span>
+                    <span className="mt-0.5 block text-[18px] font-extrabold leading-snug tracking-[-0.02em] sm:text-[20px]">{p.name}</span>
                   </Link>
-                  <button type="button" onClick={() => toggleCompare(p.id)} className="mt-2 text-[12.5px] text-steel underline underline-offset-2 hover:text-ink">빼기</button>
+                  <span className="mt-3 flex flex-wrap items-center gap-2">
+                    <a href={buyUrl(p.goodsNo)} target="_blank" rel="noopener noreferrer" onClick={() => track("click_buy", { id: p.id, from: "compare" })} className="rounded-lg bg-lemon px-2.5 py-1.5 text-[12px] font-bold text-ink hover:bg-lemon-deep">올리브영 ↗</a>
+                    <button type="button" onClick={() => toggleCompare(p.id)} className="text-[12px] text-white/70 underline underline-offset-2 hover:text-white">빼기</button>
+                  </span>
                 </th>
               ))}
               {items.length < 3 && (
-                <th className="px-3 pb-4 align-top">
-                  <Link href={`/products/?c=${items[0].category}`} className="flex h-24 w-24 items-center justify-center rounded-2xl border-2 border-dashed border-line text-[13px] font-semibold text-steel hover:border-ink hover:text-ink">+ 담기</Link>
+                <th className="border-l-2 border-white/25 bg-ink px-4 pb-5 pt-5 align-top">
+                  <Link href={`/products/?c=${items[0].category}`} className="flex h-24 w-24 items-center justify-center rounded-2xl border-2 border-dashed border-white/40 text-[13px] font-semibold text-white/80 hover:border-lemon hover:text-lemon">+ 담기</Link>
                 </th>
               )}
             </tr>
@@ -108,19 +111,11 @@ export default function ComparePage() {
           <tbody>
             {rows.map((r) => (
               <tr key={r.k}>
-                <th scope="row" className="sticky left-0 z-10 border-t border-line bg-white py-3 pr-2 align-top text-[12.5px] font-semibold text-steel sm:text-[13px]">{r.k}</th>
-                {items.map((p) => <td key={p.id} className="border-t border-line px-3 py-3 align-top">{r.cell(p)}</td>)}
-                {items.length < 3 && <td className="border-t border-line" />}
+                <th scope="row" className="sticky left-0 z-10 border-t border-line bg-fog py-3 pl-3 pr-2 align-top text-[12.5px] font-bold text-ink sm:text-[13px]">{r.k}</th>
+                {items.map((p, i) => <td key={p.id} className={`border-l-2 border-t border-l-ink border-t-line px-4 py-3 align-top ${i % 2 ? "bg-[#F4F7FB]" : "bg-white"}`}>{r.cell(p)}</td>)}
+                {items.length < 3 && <td className="border-l-2 border-t border-l-ink border-t-line bg-white" />}
               </tr>
             ))}
-            <tr>
-              <th />
-              {items.map((p) => (
-                <td key={p.id} className="px-3 pt-4">
-                  <a href={buyUrl(p.goodsNo)} target="_blank" rel="noopener noreferrer" onClick={() => track("click_buy", { id: p.id, from: "compare" })} className="btn-primary h-10 w-full px-3 text-[13px]">올리브영에서 보기</a>
-                </td>
-              ))}
-            </tr>
           </tbody>
         </table>
       </div>

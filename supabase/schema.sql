@@ -316,3 +316,6 @@ returns jsonb language sql security definer set search_path = public as $$
   );
 $$;
 grant execute on function product_notes_summary(text) to anon, authenticated;
+
+-- ── 내 피부 기록(맞음/안 맞음, 찜, 스캔 추정값). 같은 내용: migrations_2026-12-04_my_skin.sql ──
+-- 새 프로젝트라면 위 마이그레이션 파일을 한 번 실행한다.

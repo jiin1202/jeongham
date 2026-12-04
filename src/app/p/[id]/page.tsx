@@ -10,6 +10,7 @@ import ProductActions from "./ProductActions";
 import PeerResults from "./PeerResults";
 import ProductNotes from "./ProductNotes";
 import PickButtons from "@/components/PickButtons";
+import FitMarkButtons from "@/components/FitMark";
 import { cheaperAlternatives } from "@/lib/alternatives";
 import { GROUPS as ING_GROUPS } from "@/data/ingredients";
 // 성분 분석 데이터만 근거로 만든 한 줄 요약(운영자 페이지에서 GPT 생성 + 과장 표현 검사)
@@ -106,6 +107,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
           </dl>
           <ProductActions id={p.id} goodsNo={p.goodsNo} />
           <div className="mt-2"><PickButtons id={p.id} size="lg" /></div>
+          <div className="mt-3"><FitMarkButtons id={p.id} /></div>
         </div>
       </header>
 

@@ -157,3 +157,10 @@ export function addScan(r: ScanResult) {
   write(SK, [...list, rec].slice(-20));
 }
 export const clearScans = () => write(SK, []);
+export const saveScansLocal = (l: ScanRecord[]) => write(SK, l.slice(-20));
+
+// ── 내 제품 기록: 써 보니 맞았는지(good) 안 맞았는지(bad). 이 기기에만 저장 ──
+export type FitMark = "good" | "bad";
+const FK = "jh.fitmarks";
+export const loadFitMarks = () => read<Record<string, FitMark>>(FK) ?? {};
+export const saveFitMarks = (m: Record<string, FitMark>) => write(FK, m);

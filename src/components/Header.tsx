@@ -79,20 +79,31 @@ export default function Header() {
                 )}
               </div>
             ))}
-            {direct.map((n) => (
-              <Link key={n.href} href={n.href} className={tab(on(n.href))}>
-                {n.label}
-              </Link>
-            ))}
+            {direct.map((n) =>
+              n.href === "/plus" ? (
+                <Link key={n.href} href={n.href} className={`ml-1 flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[14px] font-extrabold ${on(n.href) ? "bg-ink text-lemon" : "bg-lemon text-ink hover:bg-lemon-deep"}`}>
+                  <span aria-hidden="true">★</span>
+                  {n.label}
+                </Link>
+              ) : (
+                <Link key={n.href} href={n.href} className={tab(on(n.href))}>
+                  {n.label}
+                </Link>
+              ),
+            )}
           </nav>
         </div>
         <div className="flex items-center gap-1 text-[14px]">
+          <Link href="/my" aria-label="내 피부" className={`flex items-center gap-1.5 rounded-full border-2 px-3 py-1.5 font-bold ${on("/my") ? "border-ink bg-ink text-white" : "border-line text-ink hover:border-ink"}`}>
+            <Icon d="M12 12a4 4 0 100-8 4 4 0 000 8zM5 20a7 7 0 0114 0" size={18} />
+            <span className="hidden sm:inline">내 피부</span>
+          </Link>
           {cloudEnabled && (
-            <Link href="/login" className={`hidden rounded-lg px-3 py-2 sm:block ${on("/login") ? "font-bold text-ink" : "text-steel hover:text-ink"}`}>
+            <Link href="/login" className={`hidden rounded-lg px-3 py-2 lg:block ${on("/login") ? "font-bold text-ink" : "text-steel hover:text-ink"}`}>
               {user ? "계정" : "로그인"}
             </Link>
           )}
-          <Link href="/check?scan=1" className="rounded-[10px] bg-ink px-3.5 py-2 font-bold text-white hover:bg-ink/85">
+          <Link href="/check?scan=1" className="whitespace-nowrap rounded-[10px] bg-ink px-3.5 py-2 font-bold text-white hover:bg-ink/85">
             사진 진단
           </Link>
           <button type="button" aria-label="메뉴" aria-expanded={open === "menu"} onClick={() => setOpen(open === "menu" ? null : "menu")} className="flex h-9 w-9 items-center justify-center rounded-lg text-ink hover:bg-fog sm:hidden">
@@ -128,9 +139,9 @@ export default function Header() {
           <section>
             <h2 className="px-1 pb-1.5 text-[12px] font-bold text-mist">바로가기</h2>
             <ul className="grid grid-cols-2 gap-2">
-              {[home, ...direct, ...(cloudEnabled ? [{ href: "/login", label: user ? "계정" : "로그인", desc: "", icon: "M12 12a4 4 0 100-8 4 4 0 000 8zM5 20a7 7 0 0114 0" }] : [])].map((n) => (
+              {[home, { href: "/my", label: "내 피부", desc: "", icon: "M12 12a4 4 0 100-8 4 4 0 000 8zM5 20a7 7 0 0114 0" }, ...direct, ...(cloudEnabled ? [{ href: "/login", label: user ? "계정" : "로그인", desc: "", icon: "M12 12a4 4 0 100-8 4 4 0 000 8zM5 20a7 7 0 0114 0" }] : [])].map((n) => (
                 <li key={n.href}>
-                  <Link href={n.href} className={`flex items-center gap-2 rounded-xl border-2 px-3 py-3 text-[15px] font-bold ${on(n.href) ? "border-ink" : "border-line"}`}>
+                  <Link href={n.href} className={`flex items-center gap-2 rounded-xl border-2 px-3 py-3 text-[15px] font-bold ${n.href === "/plus" ? "border-lemon-deep bg-lemon" : on(n.href) ? "border-ink" : "border-line"}`}>
                     <Icon d={n.icon} className="shrink-0" />
                     {n.label}
                   </Link>
