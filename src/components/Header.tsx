@@ -5,51 +5,19 @@ import { usePathname } from "next/navigation";
 import { useAuth } from "@/lib/auth";
 import { cloudEnabled } from "@/lib/supabase";
 
-// 메뉴는 두 묶음(제품 / 진단·상담)과 바로가기(가이드, 내 루틴)로 나누고, 항목마다 한 줄 설명을 붙입니다.
-type Item = { href: string; label: string; desc: string; icon: string };
-const GROUPS: { id: string; label: string; items: Item[] }[] = [
-  {
-    id: "find",
-    label: "제품",
-    items: [
-      { href: "/products", label: "전체 제품", desc: "검색, 필터, 피부 타입별 추천순", icon: "M11 4a7 7 0 105 12l4 4M11 7a4 4 0 110 8 4 4 0 010-8" },
-      { href: "/brands", label: "브랜드별", desc: "이름으로 찾고 제품을 모아 봅니다", icon: "M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10" },
-      { href: "/saved", label: "찜·비교", desc: "담아 둔 제품을 나란히 봅니다", icon: "M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z" },
-    ],
-  },
-  {
-    id: "care",
-    label: "진단·상담",
-    items: [
-      { href: "/counsel", label: "고민 상담", desc: "상황을 말하면 맞는 제품을 찾습니다", icon: "M5 5h14v10H9l-4 4z" },
-      { href: "/mine", label: "쓰는 제품 검사", desc: "지금 쓰는 순서와 궁합을 확인합니다", icon: "M5 12l4 4 10-10M4 5h6M4 19h6" },
-      { href: "/scan", label: "피부 스캔 기록", desc: "다시 찍어 변화를 비교합니다", icon: "M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3M9 10h.01M15 10h.01M9 15c1.5 1.2 4.5 1.2 6 0" },
-    ],
-  },
-];
-const home: Item = { href: "/", label: "홈", desc: "처음 화면", icon: "M4 11l8-7 8 7M6 10v9h4v-5h4v5h4v-9" };
-const direct: Item[] = [
-  { href: "/guide", label: "가이드", desc: "근거 있는 스킨케어 정보", icon: "M5 4h10a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h10" },
-  { href: "/me", label: "내 루틴", desc: "4주 루틴과 오늘 할 일", icon: "M4 12h4l3-7 3 14 3-7h3" },
-  { href: "/plus", label: "플러스", desc: "더 꼼꼼한 관리 기능(준비 중)", icon: "M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" },
-];
+import { GROUPS, HOME as home, DIRECT as direct } from "@/lib/nav";
+import NavIcon from "./NavIcon";
 
-function Icon({ d, className = "" }: { d: string; className?: string }) {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" className={className}>
-      <path d={d} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
+const Icon = NavIcon;
 
 export function Logo({ className = "" }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2 ${className}`}>
-      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
-        <rect x="1" y="1" width="20" height="20" rx="6" fill="none" stroke="#1C2430" strokeWidth="2" />
-        <path d="M6 11.5l3.2 3.2L16 7.8" fill="none" stroke="#E8B800" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    <span className={`inline-flex items-center gap-2.5 ${className}`}>
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+        <rect width="30" height="30" rx="9" fill="#FFE347" />
+        <path d="M8 15.5l4.6 4.6L22 10" fill="none" stroke="#1C2430" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <span className="text-[19px] font-extrabold tracking-[-0.04em]">정함</span>
+      <span className="text-[22px] font-extrabold leading-none tracking-[-0.05em]">정함</span>
     </span>
   );
 }
