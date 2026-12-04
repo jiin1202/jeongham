@@ -16,7 +16,7 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="bg-ink text-white">
-        <div className="page grid gap-12 pb-16 pt-12 sm:pt-20 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:pb-24">
+        <div className="page grid grid-cols-[minmax(0,1fr)] gap-12 pb-16 pt-12 sm:pt-20 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:pb-24">
           <div>
             <p className="text-[14px] font-bold text-lemon">비교는 끝. 루틴은 정함.</p>
             <h1 className="mt-4 text-[42px] font-extrabold leading-[1.1] tracking-[-0.05em] sm:text-[64px]">
