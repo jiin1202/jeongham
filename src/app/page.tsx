@@ -109,7 +109,7 @@ const TOUR: { title: string; sub: string; tone: string; items: { href: string; l
     items: [
       { href: "/guide", label: "가이드", d: "세안, 면도, 선크림처럼 근거를 밝힌 스킨케어 글 11편입니다." },
       { href: "/me", label: "내 루틴", d: "아침·저녁 체크, 피부 기록, 코치의 먼저 연락이 모이는 곳입니다." },
-      { href: "/plus", label: "정함 플러스", d: "내 피부 기록장과 재구매 알림 같은 유료 기능을 준비 중입니다." },
+      { href: "/plus", label: "정함 플러스", d: "기록 보관과 재구매 알림 같은 유료 기능을 준비 중입니다." },
     ],
   },
 ];

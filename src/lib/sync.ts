@@ -4,6 +4,9 @@ import { supabase } from "./supabase";
 import {
   loadFeedback,
   loadFitMarks,
+  loadProfile,
+  saveProfileLocal,
+  type Profile,
   loadScans,
   loadWish,
   saveFitMarks,
@@ -123,6 +126,18 @@ async function pullMySkin(u: string) {
     const up = Object.entries(local).filter(([id]) => !cloud[id]).map(([product_id, mark]) => ({ user_id: u, product_id, mark }));
     if (up.length) await supabase.from("fit_marks").upsert(up);
   }
+  // 프로필: 더 나중에 고친 쪽이 이긴다
+  const pr = await supabase.from("profiles").select("nickname,bio,age,skin_type,worries,avatar,updated_at").eq("id", u).maybeSingle();
+  if (!pr.error) {
+    const local = loadProfile();
+    const c = pr.data as { nickname: string | null; bio: string | null; age: string | null; skin_type: string | null; worries: string[] | null; avatar: string | null; updated_at: string | null } | null;
+    const cloudAt = c?.updated_at ?? "";
+    if (c && cloudAt > (local.updatedAt ?? "")) {
+      saveProfileLocal({ nickname: c.nickname ?? undefined, bio: c.bio ?? undefined, age: c.age ?? undefined, skinType: (c.skin_type as Profile["skinType"]) ?? undefined, worries: (c.worries as Profile["worries"]) ?? undefined, avatar: c.avatar ?? undefined, updatedAt: cloudAt });
+    } else if (local.updatedAt && local.updatedAt > cloudAt) {
+      await supabase.from("profiles").upsert(profileRow(u, local));
+    }
+  }
   const wl = await supabase.from("wishlist").select("product_id,created_at").eq("user_id", u).order("created_at", { ascending: false });
   if (!wl.error) {
     const local = loadWish();
@@ -148,10 +163,14 @@ async function pullMySkin(u: string) {
   }
 }
 
+const profileRow = (u: string, p: Profile) => ({ id: u, nickname: p.nickname ?? null, bio: p.bio ?? null, age: p.age ?? null, skin_type: p.skinType ?? null, worries: p.worries ?? null, avatar: p.avatar ?? null, updated_at: p.updatedAt ?? new Date().toISOString() });
+
 /** 이 기기의 변화(추가·삭제)를 클라우드에 반영한다. 로그인했을 때만 부른다 */
 export async function pushMySkin(u: string, prev: MySkin, next: MySkin) {
   if (!supabase) return;
   const db = supabase;
+  // 프로필
+  if (JSON.stringify(prev.profile) !== JSON.stringify(next.profile) && next.profile.updatedAt) await db.from("profiles").upsert(profileRow(u, next.profile));
   // 맞음/안 맞음
   const fmUp = Object.entries(next.marks).filter(([id, m]) => prev.marks[id] !== m).map(([product_id, mark]) => ({ user_id: u, product_id, mark, updated_at: new Date().toISOString() }));
   const fmDel = Object.keys(prev.marks).filter((id) => !next.marks[id]);
@@ -169,8 +188,8 @@ export async function pushMySkin(u: string, prev: MySkin, next: MySkin) {
   if (sUp.length) await db.from("scans").upsert(sUp);
   if (sDel.length) await db.from("scans").delete().eq("user_id", u).in("at", sDel);
 }
-export type MySkin = { marks: Record<string, FitMark>; wish: string[]; scans: ScanRecord[] };
-export const snapshotMySkin = (): MySkin => ({ marks: loadFitMarks(), wish: loadWish(), scans: loadScans() });
+export type MySkin = { marks: Record<string, FitMark>; wish: string[]; scans: ScanRecord[]; profile: Profile };
+export const snapshotMySkin = (): MySkin => ({ marks: loadFitMarks(), wish: loadWish(), scans: loadScans(), profile: loadProfile() });
 
 export async function fetchRatings() {
   if (!supabase) return {};

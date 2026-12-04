@@ -41,3 +41,13 @@ create policy "own scans" on scans for all using (auth.uid() = user_id) with che
 -- 새 프로젝트는 권한이 자동으로 붙지 않는다
 grant select, insert, update, delete on fit_marks, wishlist, scans to authenticated;
 grant all on fit_marks, wishlist, scans to service_role;
+
+-- ── 프로필(닉네임·한 줄 고민·나이·피부 타입·걱정·프로필 사진) ──
+-- 기존 profiles 표에 칸을 더한다. 프로필 사진은 256px로 줄인 작은 이미지(글자 형태)로 저장한다.
+alter table profiles add column if not exists bio text;
+alter table profiles add column if not exists age text;
+alter table profiles add column if not exists skin_type text;
+alter table profiles add column if not exists worries text[];
+alter table profiles add column if not exists avatar text;
+alter table profiles add column if not exists updated_at timestamptz default now();
+grant select, insert, update, delete on profiles to authenticated;

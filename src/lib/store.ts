@@ -164,3 +164,23 @@ export type FitMark = "good" | "bad";
 const FK = "jh.fitmarks";
 export const loadFitMarks = () => read<Record<string, FitMark>>(FK) ?? {};
 export const saveFitMarks = (m: Record<string, FitMark>) => write(FK, m);
+
+// ── 프로필(닉네임·한 줄 고민·사진·기본 정보). 로그인하면 클라우드에도 저장 ──
+import type { Concern, SkinType } from "./model";
+export type Profile = {
+  nickname?: string;
+  /** 요즘 피부 고민 한 줄 */
+  bio?: string;
+  /** 나이대 (예: 20대 초반) */
+  age?: string;
+  skinType?: SkinType | "unknown";
+  /** 지금 걱정되는 고민(최대 3개) */
+  worries?: Concern[];
+  /** 프로필 사진(256px JPEG dataURL). 내가 고른 사진만 */
+  avatar?: string;
+  updatedAt?: string;
+};
+const PRK = "jh.profile";
+export const loadProfile = () => read<Profile>(PRK) ?? {};
+export const saveProfile = (p: Profile) => write(PRK, { ...p, updatedAt: new Date().toISOString() });
+export const saveProfileLocal = (p: Profile) => write(PRK, p);

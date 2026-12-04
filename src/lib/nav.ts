@@ -1,4 +1,7 @@
 // 상단 메뉴와 홈의 기능 소개가 같은 데이터를 씁니다(메뉴를 바꾸면 홈도 같이 바뀝니다).
+/** 내 공간(프로필·기록) 이름. 바꾸려면 여기만 고치면 헤더·페이지에 모두 반영된다 */
+export const MY_NAME = "마이정함";
+
 export type Item = { href: string; label: string; desc: string; icon: string };
 
 export const GROUPS: { id: string; label: string; items: Item[] }[] = [

@@ -5,7 +5,9 @@ import { usePathname } from "next/navigation";
 import { useAuth } from "@/lib/auth";
 import { cloudEnabled } from "@/lib/supabase";
 
-import { GROUPS, HOME as home, DIRECT as direct } from "@/lib/nav";
+import { GROUPS, HOME as home, DIRECT as direct, MY_NAME } from "@/lib/nav";
+import Avatar from "./Avatar";
+import { useProfile } from "./useProfile";
 import NavIcon from "./NavIcon";
 
 const Icon = NavIcon;
@@ -25,6 +27,7 @@ export function Logo({ className = "" }: { className?: string }) {
 export default function Header() {
   const path = usePathname();
   const { user } = useAuth();
+  const profile = useProfile();
   const [open, setOpen] = useState<string | null>(null);
   const bar = useRef<HTMLElement>(null);
   useEffect(() => setOpen(null), [path]);
@@ -94,9 +97,9 @@ export default function Header() {
           </nav>
         </div>
         <div className="flex items-center gap-1 text-[14px]">
-          <Link href="/my" aria-label="내 피부" className={`flex items-center gap-1.5 rounded-full border-2 px-3 py-1.5 font-bold ${on("/my") ? "border-ink bg-ink text-white" : "border-line text-ink hover:border-ink"}`}>
-            <Icon d="M12 12a4 4 0 100-8 4 4 0 000 8zM5 20a7 7 0 0114 0" size={18} />
-            <span className="hidden sm:inline">내 피부</span>
+          <Link href="/my" aria-label={MY_NAME} className={`flex items-center gap-1.5 rounded-full border-2 py-1 pl-1 pr-1 font-bold sm:pr-3.5 ${on("/my") ? "border-ink bg-ink text-white" : "border-line text-ink hover:border-ink"}`}>
+            <Avatar src={profile.avatar} name={profile.nickname} size={28} />
+            <span className="hidden max-w-[110px] truncate sm:inline">{profile.nickname ?? MY_NAME}</span>
           </Link>
           {cloudEnabled && (
             <Link href="/login" className={`hidden rounded-lg px-3 py-2 lg:block ${on("/login") ? "font-bold text-ink" : "text-steel hover:text-ink"}`}>
@@ -139,7 +142,7 @@ export default function Header() {
           <section>
             <h2 className="px-1 pb-1.5 text-[12px] font-bold text-mist">바로가기</h2>
             <ul className="grid grid-cols-2 gap-2">
-              {[home, { href: "/my", label: "내 피부", desc: "", icon: "M12 12a4 4 0 100-8 4 4 0 000 8zM5 20a7 7 0 0114 0" }, ...direct, ...(cloudEnabled ? [{ href: "/login", label: user ? "계정" : "로그인", desc: "", icon: "M12 12a4 4 0 100-8 4 4 0 000 8zM5 20a7 7 0 0114 0" }] : [])].map((n) => (
+              {[home, { href: "/my", label: MY_NAME, desc: "", icon: "M12 12a4 4 0 100-8 4 4 0 000 8zM5 20a7 7 0 0114 0" }, ...direct, ...(cloudEnabled ? [{ href: "/login", label: user ? "계정" : "로그인", desc: "", icon: "M12 12a4 4 0 100-8 4 4 0 000 8zM5 20a7 7 0 0114 0" }] : [])].map((n) => (
                 <li key={n.href}>
                   <Link href={n.href} className={`flex items-center gap-2 rounded-xl border-2 px-3 py-3 text-[15px] font-bold ${n.href === "/plus" ? "border-lemon-deep bg-lemon" : on(n.href) ? "border-ink" : "border-line"}`}>
                     <Icon d={n.icon} className="shrink-0" />
