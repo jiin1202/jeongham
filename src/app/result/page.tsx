@@ -129,7 +129,7 @@ function ResultInner() {
   return (
     <div className="page max-w-[760px] pb-10 pt-10 sm:pt-14">
       {shared && (
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-lemon-wash px-5 py-4 text-[14px]">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-lemon-wash px-5 py-4 text-[16px]">
           <span className="font-semibold text-lemon-ink">친구가 공유한 루틴입니다.</span>
           <Link href="/check" className="font-semibold text-ink underline underline-offset-4">
             내 피부로 진단하기
@@ -137,11 +137,11 @@ function ResultInner() {
         </div>
       )}
 
-      <p className="text-[15px] text-steel">정함이 정한 루틴</p>
+      <p className="text-[17px] text-steel">정함이 정한 루틴</p>
       <h1 className="h1 mt-2">
         {skinTypeLabel[routine.skin]} 피부, {picks.length}단계면 충분합니다
       </h1>
-      <div className="mt-5 flex flex-wrap gap-2 text-[13px]">
+      <div className="mt-5 flex flex-wrap gap-2 text-[15px]">
         {answers.concerns.map((c) => (
           <span key={c} className={`rounded-full px-3 py-1.5 font-semibold ${HUE[CONCERN_HUE[c]].chip}`}>
             {concernLabel[c]} 고민
@@ -153,22 +153,22 @@ function ResultInner() {
         </span>
       </div>
 
-      {answers.tight === "yes" && <p className="mt-4 text-[14px] leading-6 text-steel">번들거리지만 속은 당기는 타입이라 수분 보습 성분을 더 반영했습니다.</p>}
-      {answers.shine === "yes" && answers.feel === "tight" && <p className="mt-4 text-[14px] leading-6 text-steel">당기면서 이마·코에는 유분이 올라오는 타입이라 복합성으로 보았습니다.</p>}
+      {answers.tight === "yes" && <p className="mt-4 text-[16px] leading-6 text-steel">번들거리지만 속은 당기는 타입이라 수분 보습 성분을 더 반영했습니다.</p>}
+      {answers.shine === "yes" && answers.feel === "tight" && <p className="mt-4 text-[16px] leading-6 text-steel">당기면서 이마·코에는 유분이 올라오는 타입이라 복합성으로 보았습니다.</p>}
       {!shared && answers.sensitive === undefined && (
         <Link href="/check?detail=1" className="mt-6 flex items-center justify-between gap-3 rounded-[14px] border-2 border-ink px-5 py-4 hover:bg-fog">
           <span>
-            <span className="block text-[15px] font-bold">더 정확하게 맞추기</span>
-            <span className="block text-[13px] text-steel">질문 5~6개 더, 약 40초. 지금 루틴은 빠른 답 기준입니다.</span>
+            <span className="block text-[17px] font-bold">더 정확하게 맞추기</span>
+            <span className="block text-[15px] text-steel">질문 5~6개 더, 약 40초. 지금 루틴은 빠른 답 기준입니다.</span>
           </span>
-          <span aria-hidden="true" className="text-[18px]">→</span>
+          <span aria-hidden="true" className="text-[21px]">→</span>
         </Link>
       )}
 
       {answers.scan?.ok && (
         <section className="mt-6 rounded-2xl border border-line p-5" aria-labelledby="scan-sum-h">
-          <h2 id="scan-sum-h" className="text-[15px] font-bold">사진 스캔으로 본 피부 <span className="text-[12.5px] font-normal text-mist">({answers.scan.at} · AI 추정, 참고용)</span></h2>
-          <p className="mt-2 text-[14px]">
+          <h2 id="scan-sum-h" className="text-[17px] font-bold">사진 스캔으로 본 피부 <span className="text-[14px] font-normal text-mist">({answers.scan.at} · AI 추정, 참고용)</span></h2>
+          <p className="mt-2 text-[16px]">
             겉보기 {answers.scan.ageRange}, <b>{skinTypeLabel[answers.scan.skinType]}</b> 쪽으로 보입니다.
             {" "}
             {(Object.entries(toPct(answers.scan.signals, answers.scan.v)) as [keyof typeof SIGNAL_LABEL, number][])
@@ -180,21 +180,21 @@ function ResultInner() {
             {Object.values(toPct(answers.scan.signals, answers.scan.v)).some((v) => v >= NOTICE_PCT) ? "가 눈에 띕니다." : "."}
           </p>
           {skinTypeAgreed(answers.scan) && skinTypeLabel[answers.scan.skinType] !== skinTypeLabel[routine.skin] && (
-            <p className="mt-1.5 text-[13px] text-steel">질문에서 {skinTypeLabel[routine.skin]}로 답해서, 루틴은 답한 쪽 기준으로 정했습니다.</p>
+            <p className="mt-1.5 text-[15px] text-steel">질문에서 {skinTypeLabel[routine.skin]}로 답해서, 루틴은 답한 쪽 기준으로 정했습니다.</p>
           )}
           <ScanSummary signals={answers.scan.signals} v={answers.scan.v} skinType={answers.scan.skinType} agreed={skinTypeAgreed(answers.scan)} />
         </section>
       )}
 
-      <p className="mt-6 border-l-2 border-lemon-deep pl-4 text-[14px] leading-6 text-steel">
+      <p className="mt-6 border-l-2 border-lemon-deep pl-4 text-[16px] leading-6 text-steel">
         전성분을 분석한 제품 {products.length}개 중 이 루틴 단계에 해당하는 {routine.candidates}개를 비교했고,
         {routine.excluded > 0 ? ` 자극이 겹칠 수 있는 ${routine.excluded}개는 뺐습니다.` : " 자극 우려로 뺀 제품은 없습니다."} 예산 안에서 점수가 가장 높은 조합입니다.
       </p>
 
       {review && (
         <section className="mt-10" aria-labelledby="review-h">
-          <h2 id="review-h" className="text-[22px] font-bold tracking-[-0.03em]">먼저, 지금 루틴부터 보겠습니다</h2>
-          <p className="mt-2 text-[15px] leading-7 text-steel">{review.summary}</p>
+          <h2 id="review-h" className="text-[26px] font-bold tracking-[-0.03em]">먼저, 지금 루틴부터 보겠습니다</h2>
+          <p className="mt-2 text-[17px] leading-7 text-steel">{review.summary}</p>
           <ol className="mt-4 space-y-2">
             {review.items.map((r, i) => {
               const tag = { good: "잘 맞습니다", caution: "조정하면 좋습니다", bad: "바꾸는 게 좋습니다", unknown: "성분 확인 못 함" }[r.level];
@@ -202,14 +202,14 @@ function ResultInner() {
               return (
                 <li key={i} className="rounded-2xl border border-line p-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <p className="text-[15px] font-semibold">
+                    <p className="text-[17px] font-semibold">
                       <span className="mr-2 text-steel">{i + 1}.</span>
                       {r.product ? `${r.product.brand} ${r.product.name}` : r.item.label || categoryLabel[r.item.cat]}
-                      <span className="ml-2 text-[12.5px] font-normal text-steel">{categoryLabel[r.item.cat]}</span>
+                      <span className="ml-2 text-[14px] font-normal text-steel">{categoryLabel[r.item.cat]}</span>
                     </p>
-                    <span className={`rounded-full px-2.5 py-1 text-[12.5px] font-semibold ${color}`}>{tag}</span>
+                    <span className={`rounded-full px-2.5 py-1 text-[14px] font-semibold ${color}`}>{tag}</span>
                   </div>
-                  <ul className="mt-2 space-y-1 text-[13.5px] leading-6 text-steel">
+                  <ul className="mt-2 space-y-1 text-[15px] leading-6 text-steel">
                     {r.notes.map((n) => <li key={n}>{n}</li>)}
                   </ul>
                 </li>
@@ -217,13 +217,13 @@ function ResultInner() {
             })}
           </ol>
           {(review.orderIssues.length > 0 || review.missing.length > 0) && (
-            <ul className="mt-3 space-y-2 rounded-2xl bg-amber-wash p-4 text-[14px] leading-6 text-[#6B4300]">
+            <ul className="mt-3 space-y-2 rounded-2xl bg-amber-wash p-4 text-[16px] leading-6 text-[#6B4300]">
               {review.orderIssues.map((x) => <li key={x}>순서: {x}</li>)}
               {review.missing.map((m) => <li key={m.cat}>빠진 단계: {m.why}</li>)}
             </ul>
           )}
-          <h2 className="mt-10 text-[22px] font-bold tracking-[-0.03em]">그래서 이렇게 바꾸면 좋습니다</h2>
-          <p className="mt-2 text-[14px] text-steel">잘 맞는 제품은 다 쓸 때까지 그대로 쓰고, 그 단계는 다 쓴 다음에 아래 제품으로 바꾸면 됩니다.</p>
+          <h2 className="mt-10 text-[26px] font-bold tracking-[-0.03em]">그래서 이렇게 바꾸면 좋습니다</h2>
+          <p className="mt-2 text-[16px] text-steel">잘 맞는 제품은 다 쓸 때까지 그대로 쓰고, 그 단계는 다 쓴 다음에 아래 제품으로 바꾸면 됩니다.</p>
         </section>
       )}
 
@@ -236,46 +236,46 @@ function ResultInner() {
               <div className="flex gap-4">
                 <Link href={`/p/${p.id}/`} className="relative shrink-0 self-start" aria-label={`${p.brand} ${p.name} 성분 보기`}>
                   <ProductThumb p={p} className="h-[88px] w-[88px] sm:h-[120px] sm:w-[120px]" priority={idx < 2} />
-                  <span className="absolute -left-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full bg-lemon text-[13px] font-bold text-ink ring-2 ring-white">
+                  <span className="absolute -left-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full bg-lemon text-[15px] font-bold text-ink ring-2 ring-white">
                     {idx + 1}
                   </span>
                 </Link>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <p className="text-[13px] font-semibold text-lemon-ink">
+                    <p className="text-[15px] font-semibold text-lemon-ink">
                       {categoryLabel[p.category]}
                       {p.category === "sun" ? ", 아침에만" : ""}
                     </p>
-                    <p className="text-[15px] font-bold tabular-nums">
+                    <p className="text-[17px] font-bold tabular-nums">
                       {won(p.price)}
                       {p.priceFrom && <span className="font-normal text-steel">~</span>}
                     </p>
                   </div>
-                  <h2 className="mt-1 text-[19px] font-bold leading-snug tracking-[-0.02em]">
+                  <h2 className="mt-1 text-[22px] font-bold leading-snug tracking-[-0.02em]">
                     <Link href={`/brands/${encodeURIComponent(p.brand)}/`} className="text-steel hover:text-ink hover:underline">{p.brand}</Link> {p.name}
                   </h2>
                   <FitLine p={p} className="mt-1.5" />
-                  {PX_BRANDS.has(p.brand) && <p className="mt-1 text-[12.5px] font-semibold text-lemon-ink" title={pxNote}>PX에서는 보통 더 싸게 살 수 있습니다(지점마다 다름)</p>}
+                  {PX_BRANDS.has(p.brand) && <p className="mt-1 text-[14px] font-semibold text-lemon-ink" title={pxNote}>PX에서는 보통 더 싸게 살 수 있습니다(지점마다 다름)</p>}
                   {keptName(p.category) && (
-                    <p className="mt-2 rounded-lg bg-lemon-wash px-3 py-2 text-[13px] text-lemon-ink">
+                    <p className="mt-2 rounded-lg bg-lemon-wash px-3 py-2 text-[15px] text-lemon-ink">
                       지금 쓰는 제품({keptName(p.category)})이 잘 맞습니다. 다 쓸 때까지 그대로 쓰고, 다 쓰면 이걸로 바꿉니다.
                     </p>
                   )}
-                  <p className="mt-0.5 text-[13px] text-mist">
+                  <p className="mt-0.5 text-[15px] text-mist">
                     {p.volumeEstimated ? "용량 정보 없음" : `${p.volume}${/g/i.test(p.volumeText) ? "g" : "ml"}`}
                     {p.units > 1 ? ` × ${p.units}개 구성` : ""}
                   </p>
                   <ul className="mt-3 flex flex-wrap gap-1.5">
                     {pk.reasons.map((r) => (
-                      <li key={r} className="rounded-md bg-lemon-wash px-2 py-1 text-[12.5px] font-medium text-lemon-ink">
+                      <li key={r} className="rounded-md bg-lemon-wash px-2 py-1 text-[14px] font-medium text-lemon-ink">
                         {r}
                       </li>
                     ))}
                   </ul>
                   {pk.warnings.map((w) => (
-                    <p key={w} className="mt-2 text-[13px] text-amber">{w}</p>
+                    <p key={w} className="mt-2 text-[15px] text-amber">{w}</p>
                   ))}
-                  <div className="mt-4 flex flex-wrap gap-2 text-[13.5px]">
+                  <div className="mt-4 flex flex-wrap gap-2 text-[15px]">
                     <Link href={`/p/${p.id}/`} className="rounded-lg border border-line px-3 py-2 font-medium hover:border-ink">
                       성분 보기
                     </Link>
@@ -288,10 +288,10 @@ function ResultInner() {
                   </div>
                   {open === idx && (
                     <div className="mt-3 rounded-2xl bg-fog p-3">
-                      {alts.length === 0 && <p className="px-2 py-2 text-[14px] text-steel">이 조건에 맞는 다른 후보가 없습니다.</p>}
+                      {alts.length === 0 && <p className="px-2 py-2 text-[16px] text-steel">이 조건에 맞는 다른 후보가 없습니다.</p>}
                       {alts.map(({ p: ap, same }, ai) => (
                         <div key={ap.id}>
-                        {same && !alts[ai - 1]?.same && <p className="px-3 pb-1 pt-3 text-[12.5px] font-semibold text-steel">같은 브랜드({ap.brand})에서 고르면</p>}
+                        {same && !alts[ai - 1]?.same && <p className="px-3 pb-1 pt-3 text-[14px] font-semibold text-steel">같은 브랜드({ap.brand})에서 고르면</p>}
                         <button
                           type="button"
                           onClick={() => {
@@ -300,14 +300,14 @@ function ResultInner() {
                           }}
                           className="flex w-full items-center justify-between gap-3 rounded-xl px-3 py-3 text-left hover:bg-white"
                         >
-                          <span className="flex min-w-0 items-center gap-3 text-[14.5px]">
+                          <span className="flex min-w-0 items-center gap-3 text-[16.5px]">
                             <ProductThumb p={ap} size={48} />
                             <span className="min-w-0">
                               <span className="block"><span className="text-steel">{ap.brand}</span> <span className="font-semibold">{ap.name}</span></span>
                               <FitLine p={ap} className="mt-1" />
                             </span>
                           </span>
-                          <span className="shrink-0 text-[13.5px] tabular-nums text-steel">{won(ap.price)}로 바꾸기</span>
+                          <span className="shrink-0 text-[15px] tabular-nums text-steel">{won(ap.price)}로 바꾸기</span>
                         </button>
                         </div>
                       ))}
@@ -321,16 +321,16 @@ function ResultInner() {
       </ol>
 
       <div className="mt-6 flex items-baseline justify-between">
-        <span className="text-[15px] text-steel">합계(정상가)</span>
+        <span className="text-[17px] text-steel">합계(정상가)</span>
         <span className="text-[24px] font-extrabold tabular-nums tracking-[-0.02em]">
           {won(total)}
-          {total > budget && <span className="ml-2 align-middle text-[13px] font-semibold text-amber">예산 초과</span>}
+          {total > budget && <span className="ml-2 align-middle text-[15px] font-semibold text-amber">예산 초과</span>}
         </span>
       </div>
       {totalNow < total && (
         <div className="mt-2 flex items-baseline justify-between">
-          <span className="text-[14px] text-steel">지금 살 것(잘 맞는 제품은 다 쓴 다음에)</span>
-          <span className="text-[18px] font-bold tabular-nums">{won(totalNow)}</span>
+          <span className="text-[16px] text-steel">지금 살 것(잘 맞는 제품은 다 쓴 다음에)</span>
+          <span className="text-[21px] font-bold tabular-nums">{won(totalNow)}</span>
         </div>
       )}
 
@@ -340,24 +340,24 @@ function ResultInner() {
         if (order.length === 0) return null;
         return (
           <section className="mt-8 rounded-2xl border border-line p-5" aria-labelledby="buy-order-h">
-            <h2 id="buy-order-h" className="text-[16px] font-bold tracking-[-0.02em]">{over ? "예산이 모자라면 이 순서로 사십시오" : "한 번에 다 사기 부담되면 이 순서로"}</h2>
-            <p className="mt-1 text-[13px] text-steel">피부에 미치는 영향이 큰 단계부터입니다. 지금 쓰는 제품이 같은 단계에 있으면 다 쓸 때까지 그대로 써도 됩니다.</p>
+            <h2 id="buy-order-h" className="text-[18px] font-bold tracking-[-0.02em]">{over ? "예산이 모자라면 이 순서로 사십시오" : "한 번에 다 사기 부담되면 이 순서로"}</h2>
+            <p className="mt-1 text-[15px] text-steel">피부에 미치는 영향이 큰 단계부터입니다. 지금 쓰는 제품이 같은 단계에 있으면 다 쓸 때까지 그대로 써도 됩니다.</p>
             <ol className="mt-4 space-y-3">
               {order.map((o) => (
                 <li key={o.pick.product.id} className={`flex gap-3 ${o.withinBudget || budget >= 999999 ? "" : "opacity-60"}`}>
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-lemon text-[12.5px] font-bold">{o.order}</span>
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-lemon text-[14px] font-bold">{o.order}</span>
                   <div className="min-w-0 flex-1">
-                    <p className="flex flex-wrap items-baseline justify-between gap-x-3 text-[14px]">
+                    <p className="flex flex-wrap items-baseline justify-between gap-x-3 text-[16px]">
                       <span className="font-semibold">{categoryLabel[o.pick.product.category]} <span className="font-normal text-steel">{o.pick.product.brand} {o.pick.product.name}</span></span>
                       <span className="tabular-nums text-steel">누적 {won(o.cumulative)}</span>
                     </p>
-                    <p className="mt-0.5 text-[13px] leading-5 text-steel">{o.why}</p>
+                    <p className="mt-0.5 text-[15px] leading-5 text-steel">{o.why}</p>
                   </div>
                 </li>
               ))}
             </ol>
             {over && budget < 999999 && (
-              <p className="mt-4 text-[13px] text-steel">흐리게 표시된 단계부터 예산({won(budget)})을 넘습니다. 앞 단계만으로 시작하고, 다 써갈 때 하나씩 더해도 충분합니다.</p>
+              <p className="mt-4 text-[15px] text-steel">흐리게 표시된 단계부터 예산({won(budget)})을 넘습니다. 앞 단계만으로 시작하고, 다 써갈 때 하나씩 더해도 충분합니다.</p>
             )}
           </section>
         );
@@ -365,21 +365,21 @@ function ResultInner() {
 
       <section className="mt-10 grid gap-4 sm:grid-cols-2">
         <div className="rounded-2xl border border-line p-5">
-          <h3 className="text-[15px] font-bold">아침</h3>
-          <p className="mt-2 text-[14px] leading-6 text-steel">
+          <h3 className="text-[17px] font-bold">아침</h3>
+          <p className="mt-2 text-[16px] leading-6 text-steel">
             {picks.map((p) => categoryLabel[p.product.category]).join(" → ")}
           </p>
         </div>
         <div className="rounded-2xl border border-line p-5">
-          <h3 className="text-[15px] font-bold">저녁</h3>
-          <p className="mt-2 text-[14px] leading-6 text-steel">
+          <h3 className="text-[17px] font-bold">저녁</h3>
+          <p className="mt-2 text-[16px] leading-6 text-steel">
             {picks.filter((p) => p.product.category !== "sun").map((p) => categoryLabel[p.product.category]).join(" → ")}
           </p>
         </div>
       </section>
 
       {routine.notes.length > 0 && (
-        <ul className="mt-6 space-y-2 rounded-2xl bg-amber-wash p-5 text-[14px] leading-6 text-[#6B4300]">
+        <ul className="mt-6 space-y-2 rounded-2xl bg-amber-wash p-5 text-[16px] leading-6 text-[#6B4300]">
           {routine.notes.map((n) => (
             <li key={n}>{n}</li>
           ))}
@@ -388,36 +388,36 @@ function ResultInner() {
 
       {answers.concerns.length > 0 && (
         <section className="mt-12" aria-labelledby="plan-h">
-          <h2 id="plan-h" className="text-[19px] font-bold tracking-[-0.02em]">고민별로 이렇게 풀어갑니다</h2>
-          <p className="mt-1 text-[13.5px] text-steel">화장품으로 할 수 있는 범위만 적었습니다. 아래 &lsquo;이럴 땐&rsquo;에 해당하면 진료가 먼저입니다.</p>
+          <h2 id="plan-h" className="text-[22px] font-bold tracking-[-0.02em]">고민별로 이렇게 풀어갑니다</h2>
+          <p className="mt-1 text-[15px] text-steel">화장품으로 할 수 있는 범위만 적었습니다. 아래 &lsquo;이럴 땐&rsquo;에 해당하면 진료가 먼저입니다.</p>
           <div className="mt-4 space-y-4">
             {answers.concerns.map((c) => {
               const pl = CONCERN_PLAN[c];
               const who = picks.filter((pk) => pk.product.concerns.includes(c));
               return (
                 <article key={c} className="rounded-2xl border border-line p-5">
-                  <h3 className="text-[16px] font-bold">{concernLabel[c]}: {pl.goal}</h3>
-                  <p className="mt-2 text-[14px] leading-6">
+                  <h3 className="text-[18px] font-bold">{concernLabel[c]}: {pl.goal}</h3>
+                  <p className="mt-2 text-[16px] leading-6">
                     <span className="font-semibold">맡는 성분</span> <span className="text-steel">{pl.ingredients}</span>
                   </p>
                   {who.length > 0 && (
-                    <p className="mt-1 text-[14px] leading-6">
+                    <p className="mt-1 text-[16px] leading-6">
                       <span className="font-semibold">이 루틴에서는</span>{" "}
                       <span className="text-steel">{who.map((pk) => `${pk.product.brand} ${pk.product.name}`).join(", ")}</span>
                     </p>
                   )}
                   <div className="mt-3 grid gap-3 sm:grid-cols-2">
                     <div>
-                      <p className="text-[13px] font-semibold">쓰는 법</p>
-                      <ul className="mt-1 list-disc space-y-1 pl-5 text-[13.5px] leading-6 text-steel">{pl.how.map((x) => <li key={x}>{x}</li>)}</ul>
+                      <p className="text-[15px] font-semibold">쓰는 법</p>
+                      <ul className="mt-1 list-disc space-y-1 pl-5 text-[15px] leading-6 text-steel">{pl.how.map((x) => <li key={x}>{x}</li>)}</ul>
                     </div>
                     <div>
-                      <p className="text-[13px] font-semibold">생활에서</p>
-                      <ul className="mt-1 list-disc space-y-1 pl-5 text-[13.5px] leading-6 text-steel">{pl.habits.map((x) => <li key={x}>{x}</li>)}</ul>
+                      <p className="text-[15px] font-semibold">생활에서</p>
+                      <ul className="mt-1 list-disc space-y-1 pl-5 text-[15px] leading-6 text-steel">{pl.habits.map((x) => <li key={x}>{x}</li>)}</ul>
                     </div>
                   </div>
-                  <p className="mt-3 text-[13.5px] leading-6"><span className="font-semibold">언제쯤</span> <span className="text-steel">{pl.when}</span></p>
-                  <p className="mt-1 text-[13.5px] leading-6 text-rose"><span className="font-semibold">이럴 땐</span> {pl.stop}</p>
+                  <p className="mt-3 text-[15px] leading-6"><span className="font-semibold">언제쯤</span> <span className="text-steel">{pl.when}</span></p>
+                  <p className="mt-1 text-[15px] leading-6 text-rose"><span className="font-semibold">이럴 땐</span> {pl.stop}</p>
                 </article>
               );
             })}
@@ -427,8 +427,8 @@ function ResultInner() {
 
       {routine.special.length > 0 && (
         <section className="mt-12">
-          <h2 className="text-[19px] font-bold tracking-[-0.02em]">가끔 더하면 좋은 것</h2>
-          <p className="mt-1 text-[13.5px] text-steel">매일 할 필요는 없습니다. 위 루틴에 익숙해진 다음, 고민이 신경 쓰이는 날 하나씩 더해 보십시오. 합계엔 넣지 않았습니다.</p>
+          <h2 className="text-[22px] font-bold tracking-[-0.02em]">가끔 더하면 좋은 것</h2>
+          <p className="mt-1 text-[15px] text-steel">매일 할 필요는 없습니다. 위 루틴에 익숙해진 다음, 고민이 신경 쓰이는 날 하나씩 더해 보십시오. 합계엔 넣지 않았습니다.</p>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {routine.special.map((pk) => {
               const p = pk.product;
@@ -438,10 +438,10 @@ function ResultInner() {
                   <Link href={`/p/${p.id}/`} className="flex h-full gap-3 rounded-2xl border border-line p-4 hover:border-ink">
                     <ProductThumb p={p} size={64} />
                     <span className="min-w-0">
-                      <span className="block text-[12.5px] font-semibold text-lemon-ink">{categoryLabel[p.category]}, {when}</span>
-                      <span className="mt-0.5 block text-[15px] font-bold leading-snug"><span className="font-medium text-steel">{p.brand}</span> {p.name}</span>
+                      <span className="block text-[14px] font-semibold text-lemon-ink">{categoryLabel[p.category]}, {when}</span>
+                      <span className="mt-0.5 block text-[17px] font-bold leading-snug"><span className="font-medium text-steel">{p.brand}</span> {p.name}</span>
                       <FitLine p={p} className="mt-1.5" />
-                      <span className="mt-1.5 block text-[13px] tabular-nums text-steel">{won(p.price)}{p.priceFrom ? "~" : ""}</span>
+                      <span className="mt-1.5 block text-[15px] tabular-nums text-steel">{won(p.price)}{p.priceFrom ? "~" : ""}</span>
                     </span>
                   </Link>
                 </li>
@@ -463,7 +463,7 @@ function ResultInner() {
         </Link>
       </div>
       {toast && (
-        <p role="status" className="fixed bottom-24 left-1/2 z-40 -translate-x-1/2 rounded-full bg-ink px-4 py-2 text-[14px] text-white">
+        <p role="status" className="fixed bottom-24 left-1/2 z-40 -translate-x-1/2 rounded-full bg-ink px-4 py-2 text-[16px] text-white">
           {toast}
         </p>
       )}

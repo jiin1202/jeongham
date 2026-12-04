@@ -56,17 +56,17 @@ export default function CameraShot({ onFile, onClose }: { onFile: (f: File) => v
   return (
     <div className="mt-3 overflow-hidden rounded-2xl bg-ink">
       {err ? (
-        <p className="px-4 py-6 text-[14px] leading-6 text-white/80">{err}</p>
+        <p className="px-4 py-6 text-[16px] leading-6 text-white/80">{err}</p>
       ) : (
         <video ref={video} playsInline muted aria-label="카메라 미리보기" className="aspect-[3/4] max-h-[420px] w-full -scale-x-100 object-cover" />
       )}
       <div className="grid grid-cols-2 gap-2 p-3">
         {!err && (
-          <button type="button" onClick={snap} className="btn-primary h-11 text-[15px]">
+          <button type="button" onClick={snap} className="btn-primary h-11 text-[17px]">
             촬영
           </button>
         )}
-        <button type="button" onClick={onClose} className={`btn h-11 bg-white/10 text-[15px] text-white ${err ? "col-span-2" : ""}`}>
+        <button type="button" onClick={onClose} className={`btn h-11 bg-white/10 text-[17px] text-white ${err ? "col-span-2" : ""}`}>
           취소
         </button>
       </div>

@@ -21,7 +21,7 @@ export default function PlusPage() {
       <section className="relative overflow-hidden bg-ink text-white">
         <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-[420px] w-[420px] rounded-full bg-lemon/15 blur-3xl" />
         <div className="page relative pb-14 pt-12 sm:pb-20 sm:pt-20">
-          <p className="inline-flex items-center gap-2 rounded-full bg-lemon px-3 py-1 text-[13px] font-extrabold text-ink">
+          <p className="inline-flex items-center gap-2 rounded-full bg-lemon px-3 py-1 text-[15px] font-extrabold text-ink">
             <Brand /> 플러스 · 준비 중
           </p>
           <h1 className="mt-4 max-w-3xl text-[36px] font-extrabold leading-[1.12] tracking-[-0.045em] sm:text-[60px]">
@@ -29,10 +29,10 @@ export default function PlusPage() {
             <br />
             내 피부 기록은 <span className="text-lemon">플러스</span>에 남깁니다.
           </h1>
-          <p className="mt-5 max-w-xl text-[16px] leading-7 text-white/70">진단, 추천, 비교, 루틴 체크는 앞으로도 무료로 둡니다. 계속 쓰는 사람에게 필요한 기능만 유료로 준비하고 있습니다. 구매 링크에 수수료를 붙이지 않는 원칙은 그대로입니다.</p>
+          <p className="mt-5 max-w-xl text-[18px] leading-7 text-white/70">진단, 추천, 비교, 루틴 체크는 앞으로도 무료로 둡니다. 계속 쓰는 사람에게 필요한 기능만 유료로 준비하고 있습니다. 구매 링크에 수수료를 붙이지 않는 원칙은 그대로입니다.</p>
           <div className="mt-8 flex flex-wrap items-end gap-x-3 gap-y-1">
             <p className="text-[56px] font-extrabold leading-none tabular-nums tracking-[-0.05em] text-lemon sm:text-[72px]">월 1,900원</p>
-            <p className="pb-2 text-[14px] text-white/60">예정 가격 · 아직 결제할 수 없습니다</p>
+            <p className="pb-2 text-[16px] text-white/60">예정 가격 · 아직 결제할 수 없습니다</p>
           </div>
         </div>
       </section>
@@ -40,12 +40,12 @@ export default function PlusPage() {
       <div className="page pb-20 pt-12">
         <div className="grid gap-5 lg:grid-cols-[1fr_1.5fr]">
           <section className="self-start rounded-[24px] border border-line p-6 sm:p-7">
-            <h2 className="text-[22px] font-extrabold tracking-[-0.03em]">무료</h2>
-            <p className="mt-1 text-[14px] text-steel">지금 바로 모두 사용할 수 있습니다.</p>
+            <h2 className="text-[26px] font-extrabold tracking-[-0.03em]">무료</h2>
+            <p className="mt-1 text-[16px] text-steel">지금 바로 모두 사용할 수 있습니다.</p>
             <ul className="mt-5 space-y-3">
               {FREE.map((f) => (
-                <li key={f} className="flex gap-2.5 text-[15.5px] leading-6">
-                  <span aria-hidden="true" className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-lemon text-[12px] font-extrabold">✓</span>
+                <li key={f} className="flex gap-2.5 text-[17.5px] leading-6">
+                  <span aria-hidden="true" className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-lemon text-[13.5px] font-extrabold">✓</span>
                   {f}
                 </li>
               ))}
@@ -53,10 +53,10 @@ export default function PlusPage() {
           </section>
 
           <section className="rounded-[24px] bg-ink p-6 text-white sm:p-7">
-            <h2 className="text-[22px] font-extrabold tracking-[-0.03em]">
-              플러스 <span className="ml-1 rounded-full bg-lemon px-2.5 py-0.5 align-middle text-[12px] font-bold text-ink">준비 중</span>
+            <h2 className="text-[26px] font-extrabold tracking-[-0.03em]">
+              플러스 <span className="ml-1 rounded-full bg-lemon px-2.5 py-0.5 align-middle text-[13.5px] font-bold text-ink">준비 중</span>
             </h2>
-            <p className="mt-1 text-[14px] text-white/60">무료 기능에 더해 아래를 준비합니다.</p>
+            <p className="mt-1 text-[16px] text-white/60">무료 기능에 더해 아래를 준비합니다.</p>
             <ul className="mt-5 grid gap-3">
               {PLUS.map((f) => (
                 <li key={f.t} className="flex gap-4 rounded-2xl bg-white/[0.07] p-4">
@@ -67,7 +67,7 @@ export default function PlusPage() {
                   </span>
                   <span>
                     <span className="block text-[16.5px] font-bold">{f.t}</span>
-                    <span className="mt-1 block text-[14px] leading-6 text-white/65">{f.d}</span>
+                    <span className="mt-1 block text-[16px] leading-6 text-white/65">{f.d}</span>
                   </span>
                 </li>
               ))}
@@ -77,7 +77,7 @@ export default function PlusPage() {
 
         <PlusInterest features={PLUS.map((f) => f.t)} />
 
-        <p className="mt-10 text-[14px] text-steel">
+        <p className="mt-10 text-[16px] text-steel">
           브랜드 협업 계획은 <Link href="/partners/" className="font-semibold text-ink underline underline-offset-4">여기</Link>, 추천 기준은 <Link href="/standard/" className="font-semibold text-ink underline underline-offset-4">추천 기준</Link>에 공개해 두었습니다.
         </p>
       </div>

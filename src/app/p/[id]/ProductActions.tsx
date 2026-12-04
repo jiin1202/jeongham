@@ -25,7 +25,7 @@ export default function ProductActions({ id, goodsNo, fit }: { id: string; goods
     const p = byId.get(id)!;
     if (!a) {
       return (
-        <p className="mt-6 rounded-2xl bg-fog px-5 py-4 text-[14px] text-steel">
+        <p className="mt-6 rounded-2xl bg-fog px-5 py-4 text-[16px] text-steel">
           진단을 하면 이 제품이 내 피부에 맞는지 바로 알려 드립니다.{" "}
           <Link href="/check/" className="font-semibold text-ink underline underline-offset-4">진단하기</Link>
         </p>
@@ -34,7 +34,7 @@ export default function ProductActions({ id, goodsNo, fit }: { id: string; goods
     const s = scoreProduct(p, a);
     const good = s && s.score >= 30 && s.warnings.length === 0;
     return (
-      <div className={`mt-6 rounded-2xl px-5 py-4 text-[14px] leading-6 ${!s ? "bg-rose-wash" : good ? "bg-lemon-wash" : "bg-amber-wash"}`}>
+      <div className={`mt-6 rounded-2xl px-5 py-4 text-[16px] leading-6 ${!s ? "bg-rose-wash" : good ? "bg-lemon-wash" : "bg-amber-wash"}`}>
         <p className="font-bold">
           {skinTypeLabel[skinTypeOf(a)]} 피부 기준: {!s ? "추천에서 뺍니다" : good ? "잘 맞는 편입니다" : "써볼 만하지만 확인할 점이 있습니다"}
         </p>
@@ -53,9 +53,9 @@ export default function ProductActions({ id, goodsNo, fit }: { id: string; goods
   return (
     <div className="mt-5 space-y-2">
       {rating && rating.n >= 3 && (
-        <p className="text-[13px] text-steel">써본 정함 사용자 {rating.n}명 만족도 <b className="text-ink">{rating.avg.toFixed(1)}</b>/5</p>
+        <p className="text-[15px] text-steel">써본 정함 사용자 {rating.n}명 만족도 <b className="text-ink">{rating.avg.toFixed(1)}</b>/5</p>
       )}
-      <a href={buyUrl(goodsNo)} target="_blank" rel="noopener noreferrer" onClick={() => track("click_buy", { id, from: "product" })} className="btn-primary h-11 w-full text-[14px]">
+      <a href={buyUrl(goodsNo)} target="_blank" rel="noopener noreferrer" onClick={() => track("click_buy", { id, from: "product" })} className="btn-primary h-11 w-full text-[16px]">
         올리브영에서 보기
       </a>
       <button
@@ -66,11 +66,11 @@ export default function ProductActions({ id, goodsNo, fit }: { id: string; goods
           setMine(next);
           saveMine(next);
         }}
-        className={`btn h-11 w-full text-[14px] ${on ? "bg-lemon-wash text-lemon-ink" : "border border-line hover:border-ink"}`}
+        className={`btn h-11 w-full text-[16px] ${on ? "bg-lemon-wash text-lemon-ink" : "border border-line hover:border-ink"}`}
       >
         {on ? "쓰는 제품에 추가됨" : "지금 쓰는 제품에 추가"}
       </button>
-      {on && <Link href="/mine/" className="block text-center text-[13px] text-steel underline underline-offset-4">같이 쓰는 제품과 검사하기</Link>}
+      {on && <Link href="/mine/" className="block text-center text-[15px] text-steel underline underline-offset-4">같이 쓰는 제품과 검사하기</Link>}
     </div>
   );
 }

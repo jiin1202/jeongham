@@ -7,7 +7,7 @@ export default function FitLine({ p, size = "sm", className = "" }: { p: Product
   return (
     <span
       className={`inline-flex max-w-full items-center gap-1.5 rounded-md font-semibold ${HUE[fitHue(p)].chip} ${
-        lg ? "px-3 py-1.5 text-[15px]" : "px-2 py-0.5 text-[12.5px]"
+        lg ? "px-3 py-1.5 text-[17px]" : "px-2 py-0.5 text-[14px]"
       } ${className}`}
     >
       <svg width={lg ? 14 : 11} height={lg ? 14 : 11} viewBox="0 0 12 12" aria-hidden="true" className="shrink-0">

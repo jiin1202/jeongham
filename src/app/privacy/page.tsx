@@ -16,8 +16,8 @@ export default function Privacy() {
   return (
     <div className="page max-w-[720px] pb-10 pt-10 sm:pt-14">
       <h1 className="h1">개인정보, 이렇게 다룹니다</h1>
-      <p className="mt-3 text-[14px] text-steel">시행일 2026년 11월 17일. 정함은 대학 과제로 만든 시범 서비스입니다.</p>
-      <dl className="mt-8 divide-y divide-line border-y border-line text-[15px]">
+      <p className="mt-3 text-[16px] text-steel">시행일 2026년 11월 17일. 정함은 대학 과제로 만든 시범 서비스입니다.</p>
+      <dl className="mt-8 divide-y divide-line border-y border-line text-[17px]">
         {rows.map(([k, v]) => (
           <div key={k} className="grid gap-1 py-4 sm:grid-cols-[140px_1fr] sm:gap-6">
             <dt className="font-semibold">{k}</dt>

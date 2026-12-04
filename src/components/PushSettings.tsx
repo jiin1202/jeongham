@@ -116,7 +116,7 @@ export default function PushSettings({ amHour, pmHour, embedded }: Props = {}) {
         </button>
       )}
       {open && (
-        <div className={embedded ? "text-[14px]" : "mt-3 rounded-2xl border border-line p-5 text-[14px]"}>
+        <div className={embedded ? "text-[16px]" : "mt-3 rounded-2xl border border-line p-5 text-[16px]"}>
           {!user ? (
             <p className="text-steel">
               알림은 로그인해야 받을 수 있습니다. 어느 기기로 보낼지 알아야 하기 때문입니다.{" "}
@@ -144,16 +144,16 @@ export default function PushSettings({ amHour, pmHour, embedded }: Props = {}) {
               <div className="mt-4 flex flex-wrap gap-2">
                 {state === "on" ? (
                   <>
-                    <button type="button" onClick={saveHours} className="btn-primary h-10 px-4 text-[14px]">시간 저장</button>
-                    <button type="button" onClick={disable} className="btn h-10 px-4 text-[14px] text-steel hover:text-rose">알림 끄기</button>
+                    <button type="button" onClick={saveHours} className="btn-primary h-10 px-4 text-[16px]">시간 저장</button>
+                    <button type="button" onClick={disable} className="btn h-10 px-4 text-[16px] text-steel hover:text-rose">알림 끄기</button>
                   </>
                 ) : (
-                  <button type="button" onClick={enable} disabled={state === "busy"} className="btn-primary h-10 px-4 text-[14px] disabled:opacity-50">알림 켜기</button>
+                  <button type="button" onClick={enable} disabled={state === "busy"} className="btn-primary h-10 px-4 text-[16px] disabled:opacity-50">알림 켜기</button>
                 )}
               </div>
             </>
           )}
-          {msg && <p role="status" className="mt-3 text-[13px] text-steel">{msg}</p>}
+          {msg && <p role="status" className="mt-3 text-[15px] text-steel">{msg}</p>}
         </div>
       )}
     </div>

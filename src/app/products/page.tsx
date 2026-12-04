@@ -86,7 +86,7 @@ function glance(p: Product) {
 function Pager({ page, pages, go }: { page: number; pages: number; go: (n: number) => void }) {
   if (pages <= 1) return null;
   const nums = Array.from({ length: pages }, (_, i) => i + 1).filter((n) => n === 1 || n === pages || Math.abs(n - page) <= 2);
-  const btn = "flex h-10 min-w-10 items-center justify-center rounded-xl px-3 text-[14px] font-semibold";
+  const btn = "flex h-10 min-w-10 items-center justify-center rounded-xl px-3 text-[16px] font-semibold";
   return (
     <nav aria-label="페이지" className="mt-8 flex flex-wrap items-center justify-center gap-1.5">
       <button type="button" onClick={() => go(page - 1)} disabled={page === 1} className={`${btn} bg-fog text-steel disabled:opacity-40`}>이전</button>
@@ -214,7 +214,7 @@ export default function ProductsPage() {
   };
 
   const active = con.length + (skin ? 1 : 0) + tex.length + price.length + want.length + avoid.length + sun.length + (gentle ? 1 : 0) + (functional ? 1 : 0) + (men ? 1 : 0);
-  const chip = (on: boolean) => `rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors ${on ? "bg-lemon font-bold text-ink ring-1 ring-lemon-deep" : "bg-fog text-steel hover:text-ink"}`;
+  const chip = (on: boolean) => `rounded-full px-3 py-1.5 text-[15px] font-medium transition-colors ${on ? "bg-lemon font-bold text-ink ring-1 ring-lemon-deep" : "bg-fog text-steel hover:text-ink"}`;
   const reset = () => {
     setQ("");
     setCat("all");
@@ -265,7 +265,7 @@ export default function ProductsPage() {
         {concerns.map((c) => {
           const on = con.includes(c);
           return (
-            <button key={c} type="button" aria-pressed={on} onClick={() => setCon(toggle(con, c))} className={`rounded-full px-3 py-1.5 text-[13px] font-semibold transition-colors ${on ? HUE[CONCERN_HUE[c]].solid : `${HUE[CONCERN_HUE[c]].chip} opacity-80 hover:opacity-100`}`}>
+            <button key={c} type="button" aria-pressed={on} onClick={() => setCon(toggle(con, c))} className={`rounded-full px-3 py-1.5 text-[15px] font-semibold transition-colors ${on ? HUE[CONCERN_HUE[c]].solid : `${HUE[CONCERN_HUE[c]].chip} opacity-80 hover:opacity-100`}`}>
               {concernLabel[c]}
             </button>
           );
@@ -315,9 +315,9 @@ export default function ProductsPage() {
         <div aria-hidden="true" className="absolute -right-10 -top-12 h-52 w-52 rounded-full bg-white/35" />
         <div aria-hidden="true" className="absolute -bottom-16 right-24 hidden h-40 w-40 rounded-full bg-lemon-deep/40 sm:block" />
         <div className="relative">
-          <p className="text-[13px] font-extrabold tracking-wide text-ink/70">ALL PRODUCTS</p>
+          <p className="text-[15px] font-extrabold tracking-wide text-ink/70">ALL PRODUCTS</p>
           <h1 className="h1 mt-1">제품 {products.length}개, 전성분까지 확인했습니다</h1>
-          <p className="mt-3 max-w-md text-[15px] leading-7 text-ink/75">브랜드, 제품명, 성분 이름으로 검색하고 내 피부에 맞는 순서로 볼 수 있습니다.</p>
+          <p className="mt-3 max-w-md text-[17px] leading-7 text-ink/75">브랜드, 제품명, 성분 이름으로 검색하고 내 피부에 맞는 순서로 볼 수 있습니다.</p>
 
           {/* 검색 */}
           <div className="relative mt-6 max-w-xl">
@@ -325,7 +325,7 @@ export default function ProductsPage() {
               <path d="M11 4a7 7 0 105 12l4 4M11 4a7 7 0 110 14 7 7 0 010-14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
             </svg>
             <label htmlFor="pq" className="sr-only">제품 검색</label>
-            <input ref={searchRef} id="pq" value={q} onChange={(e) => setQ(e.target.value)} placeholder="브랜드, 제품명, 성분 검색" className="h-14 w-full rounded-[14px] border-2 border-ink bg-white pl-12 pr-12 text-[16px] outline-none placeholder:text-mist" />
+            <input ref={searchRef} id="pq" value={q} onChange={(e) => setQ(e.target.value)} placeholder="브랜드, 제품명, 성분 검색" className="h-14 w-full rounded-[14px] border-2 border-ink bg-white pl-12 pr-12 text-[18px] outline-none placeholder:text-mist" />
             {q && (
               <button type="button" aria-label="검색어 지우기" onClick={() => { setQ(""); searchRef.current?.focus(); }} className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-steel hover:bg-fog">
                 ✕
@@ -342,23 +342,23 @@ export default function ProductsPage() {
             const on = view === x.v;
             const n = x.v === "good" ? Object.values(marks).filter((m) => m === "good").length : x.v === "bad" ? Object.values(marks).filter((m) => m === "bad").length : x.v === "wish" ? wish.length : 0;
             return (
-              <button key={x.v} type="button" aria-pressed={on} onClick={() => setView(x.v)} className={`flex shrink-0 items-center gap-1.5 rounded-xl border-2 px-4 py-2.5 text-[14.5px] font-bold transition-colors ${on ? "border-ink bg-ink text-lemon" : x.plus ? "border-lemon-deep bg-lemon/40 text-ink hover:bg-lemon" : "border-line bg-white text-ink hover:border-ink"}`}>
+              <button key={x.v} type="button" aria-pressed={on} onClick={() => setView(x.v)} className={`flex shrink-0 items-center gap-1.5 rounded-xl border-2 px-4 py-2.5 text-[16.5px] font-bold transition-colors ${on ? "border-ink bg-ink text-lemon" : x.plus ? "border-lemon-deep bg-lemon/40 text-ink hover:bg-lemon" : "border-line bg-white text-ink hover:border-ink"}`}>
                 {x.label}
-                {n > 0 && <span className={`rounded-full px-1.5 text-[12px] ${on ? "bg-lemon text-ink" : "bg-ink text-white"}`}>{n}</span>}
-                {x.plus && <span className={`rounded px-1 text-[10px] font-extrabold ${on ? "bg-lemon text-ink" : "bg-ink text-lemon"}`}>PLUS</span>}
+                {n > 0 && <span className={`rounded-full px-1.5 text-[13.5px] ${on ? "bg-lemon text-ink" : "bg-ink text-white"}`}>{n}</span>}
+                {x.plus && <span className={`rounded px-1 text-[12px] font-extrabold ${on ? "bg-lemon text-ink" : "bg-ink text-lemon"}`}>PLUS</span>}
               </button>
             );
           })}
         </div>
       </div>
       {view === "mine" && !mineAns && (
-        <p className="mt-3 rounded-2xl border-2 border-dashed border-lemon-deep bg-lemon/20 px-4 py-4 text-[14.5px]">
+        <p className="mt-3 rounded-2xl border-2 border-dashed border-lemon-deep bg-lemon/20 px-4 py-4 text-[16.5px]">
           아직 진단 기록이 없습니다. 1분이면 내 피부에 맞는 순서로 정렬됩니다.{" "}
           <Link href="/check?scan=1" className="font-extrabold underline decoration-lemon-deep decoration-[3px] underline-offset-4">사진으로 진단하기</Link>
         </p>
       )}
       {(view === "good" || view === "bad") && list.length === 0 && (
-        <p className="mt-3 rounded-2xl border-2 border-dashed border-line px-4 py-4 text-[14.5px] text-steel">
+        <p className="mt-3 rounded-2xl border-2 border-dashed border-line px-4 py-4 text-[16.5px] text-steel">
           아직 {view === "good" ? "맞다고" : "안 맞는다고"} 기록한 제품이 없습니다. 제품 상세 페이지에서 &lsquo;나와 맞아요 / 안 맞아요&rsquo;를 눌러 두면 여기에 모입니다. 이 기록은 이 기기에만 저장됩니다.
         </p>
       )}
@@ -367,7 +367,7 @@ export default function ProductsPage() {
       <div className="-mx-5 mt-4 overflow-x-auto px-5 sm:mx-0 sm:px-0" role="group" aria-label="제품 종류">
         <div className="flex w-max gap-1.5 sm:w-auto sm:flex-wrap">
           {cats.map((c) => (
-            <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)} className={`shrink-0 rounded-full px-4 py-2 text-[14px] font-semibold transition-colors ${cat === c ? "bg-lemon text-ink ring-1 ring-lemon-deep" : "bg-fog text-steel hover:text-ink"}`}>
+            <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)} className={`shrink-0 rounded-full px-4 py-2 text-[16px] font-semibold transition-colors ${cat === c ? "bg-lemon text-ink ring-1 ring-lemon-deep" : "bg-fog text-steel hover:text-ink"}`}>
               {c === "all" ? "전체" : categoryLabel[c]}
             </button>
           ))}
@@ -376,24 +376,24 @@ export default function ProductsPage() {
 
       {/* 피부 타입 추천 */}
       <div className="mt-5 rounded-2xl border border-lemon-deep/50 bg-lemon/15 px-4 py-3.5 sm:px-5">
-        <p className="text-[13px] font-bold">내 피부 타입으로 보기</p>
+        <p className="text-[15px] font-bold">내 피부 타입으로 보기</p>
         <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="피부 타입 추천순">
           {SKIN_KEYS.map((k) => {
             const on = skinKey === k;
             return (
-              <button key={k} type="button" aria-pressed={on} onClick={() => setSort(on ? "rank" : (`skin-${k}` as Sort))} className={`flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13.5px] font-semibold transition-colors ${on ? HUE[SKIN_HUE[k]].solid : "bg-white text-ink ring-1 ring-line hover:ring-ink"}`}>
+              <button key={k} type="button" aria-pressed={on} onClick={() => setSort(on ? "rank" : (`skin-${k}` as Sort))} className={`flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[15px] font-semibold transition-colors ${on ? HUE[SKIN_HUE[k]].solid : "bg-white text-ink ring-1 ring-line hover:ring-ink"}`}>
                 {!on && <span className={`h-2 w-2 rounded-full ${HUE[SKIN_HUE[k]].dot}`} aria-hidden="true" />}
                 {SKIN_LABEL[k]} 추천순
               </button>
             );
           })}
         </div>
-        {skinKey && <p className="mt-2 text-[12.5px] text-steel">{SKIN_LABEL[skinKey]} 피부에 맞는 순서입니다. 성분, 제형, 제조사 표기를 기준으로 계산한 참고값입니다.</p>}
+        {skinKey && <p className="mt-2 text-[14px] text-steel">{SKIN_LABEL[skinKey]} 피부에 맞는 순서입니다. 성분, 제형, 제조사 표기를 기준으로 계산한 참고값입니다.</p>}
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[280px_1fr] lg:gap-8">
         <aside aria-label="필터">
-          <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex w-full items-center justify-between rounded-[14px] border-2 border-line px-4 py-3 text-[14.5px] font-bold lg:hidden">
+          <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex w-full items-center justify-between rounded-[14px] border-2 border-line px-4 py-3 text-[16.5px] font-bold lg:hidden">
             <span>필터{active > 0 ? ` · ${active}개 적용` : ""}</span>
             <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" className={`transition-transform ${open ? "rotate-180" : ""}`}>
               <path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
@@ -402,7 +402,7 @@ export default function ProductsPage() {
           <div className={`mt-3 lg:mt-0 ${open ? "block" : "hidden"} lg:block`}>
             {filters}
             {active > 0 && (
-              <button type="button" onClick={reset} className="mt-3 text-[13px] font-semibold underline underline-offset-4">
+              <button type="button" onClick={reset} className="mt-3 text-[15px] font-semibold underline underline-offset-4">
                 필터 모두 지우기
               </button>
             )}
@@ -411,10 +411,10 @@ export default function ProductsPage() {
 
         <section>
           <div ref={topRef} className="flex scroll-mt-24 flex-wrap items-center justify-between gap-3">
-            <p className="text-[14px] text-steel" aria-live="polite">
+            <p className="text-[16px] text-steel" aria-live="polite">
               <b className="text-ink">{list.length}</b>개{pages > 1 && ` 중 ${(page - 1) * PER_PAGE + 1}~${Math.min(page * PER_PAGE, list.length)}`}
             </p>
-            <label className="flex items-center gap-2 text-[14px]">
+            <label className="flex items-center gap-2 text-[16px]">
               <span className="text-steel">정렬</span>
               <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="h-10 rounded-xl border border-line bg-white px-3 font-semibold">
                 <optgroup label="기본">
@@ -431,7 +431,7 @@ export default function ProductsPage() {
             <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="적용한 필터">
               {applied.map((a) => (
                 <li key={a.key}>
-                  <button type="button" onClick={a.off} className="flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-[12.5px] font-semibold text-white" aria-label={`${a.label} 필터 해제`}>
+                  <button type="button" onClick={a.off} className="flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-[14px] font-semibold text-white" aria-label={`${a.label} 필터 해제`}>
                     {a.label}
                     <span aria-hidden="true" className="text-white/60">✕</span>
                   </button>
@@ -441,7 +441,7 @@ export default function ProductsPage() {
           )}
 
           {list.length === 0 ? (
-            <div className="mt-4 rounded-2xl border border-dashed border-line px-6 py-14 text-center text-[15px] text-steel">
+            <div className="mt-4 rounded-2xl border border-dashed border-line px-6 py-14 text-center text-[17px] text-steel">
               조건에 맞는 제품이 없습니다. 필터를 몇 개 빼 보십시오.{" "}
               <button type="button" onClick={reset} className="font-semibold text-ink underline underline-offset-4">모두 지우기</button>
             </div>
@@ -456,7 +456,7 @@ export default function ProductsPage() {
                       <span className="relative block bg-[#FFF8D0] p-4">
                         <ProductThumb p={p} className="mx-auto h-28 w-28 sm:h-36 sm:w-36" />
                         <span className="absolute bottom-2.5 right-2.5"><PickButtons id={p.id} /></span>
-                        <span className="absolute left-2.5 top-2.5 flex flex-wrap gap-1 text-[11px] font-semibold">
+                        <span className="absolute left-2.5 top-2.5 flex flex-wrap gap-1 text-[12.5px] font-semibold">
                           {marks[p.id] === "good" && <span className="rounded-md bg-tag-green-dot px-1.5 py-0.5 text-white">👍 맞아요</span>}
                           {marks[p.id] === "bad" && <span className="rounded-md bg-tag-red-dot px-1.5 py-0.5 text-white">👎 안 맞아요</span>}
                           <span className="rounded-md bg-white px-1.5 py-0.5 text-ink ring-1 ring-line">{categoryLabel[p.category]}</span>
@@ -465,13 +465,13 @@ export default function ProductsPage() {
                         </span>
                       </span>
                       <span className="flex flex-1 flex-col p-3.5 sm:p-4">
-                        <span className="text-[12.5px] text-steel">{p.brand}</span>
-                        <span className="mt-0.5 line-clamp-2 min-h-[2.6em] text-[14.5px] font-semibold leading-[1.3]">{p.name}</span>
+                        <span className="text-[14px] text-steel">{p.brand}</span>
+                        <span className="mt-0.5 line-clamp-2 min-h-[2.6em] text-[16.5px] font-semibold leading-[1.3]">{p.name}</span>
                         <FitLine p={p} className="mt-2 self-start" />
                         {p.concerns.length > 0 && (
                           <span className="mt-2.5 flex flex-wrap gap-1">
                             {p.concerns.slice(0, 3).map((c) => (
-                              <span key={c} className={`rounded px-1.5 py-0.5 text-[11.5px] font-semibold ${HUE[CONCERN_HUE[c]].chip}`}>{concernLabel[c]}</span>
+                              <span key={c} className={`rounded px-1.5 py-0.5 text-[13px] font-semibold ${HUE[CONCERN_HUE[c]].chip}`}>{concernLabel[c]}</span>
                             ))}
                           </span>
                         )}
@@ -480,25 +480,25 @@ export default function ProductsPage() {
                           const clash = Array.from(p.groups).filter((x) => badGroups.has(x)).map((x) => GROUPS[x].label.replace(/\(.*\)/, ""));
                           const like = keyBenefits(p).filter((h) => h.pos < 15 && goodGroups.has(h.group)).map((h) => GROUPS[h.group].label.replace(/\(.*\)/, ""));
                           if (clash.length)
-                            return <span className="mt-2 block rounded-lg bg-tag-red-bg px-2 py-1 text-[11.5px] font-bold leading-4 text-tag-red-fg">비추: 안 맞았던 제품과 같은 {clash.slice(0, 2).join("·")} 포함</span>;
+                            return <span className="mt-2 block rounded-lg bg-tag-red-bg px-2 py-1 text-[13px] font-bold leading-4 text-tag-red-fg">비추: 안 맞았던 제품과 같은 {clash.slice(0, 2).join("·")} 포함</span>;
                           if (like.length)
-                            return <span className="mt-2 block rounded-lg bg-tag-green-bg px-2 py-1 text-[11.5px] font-bold leading-4 text-tag-green-fg">추천: 맞았던 제품과 같은 {like.slice(0, 2).join("·")} 포함</span>;
+                            return <span className="mt-2 block rounded-lg bg-tag-green-bg px-2 py-1 text-[13px] font-bold leading-4 text-tag-green-fg">추천: 맞았던 제품과 같은 {like.slice(0, 2).join("·")} 포함</span>;
                           return null;
                         })()}
                         {g.ings.length > 0 && (
-                          <span className="mt-2 block text-[12px] text-steel">
+                          <span className="mt-2 block text-[13.5px] text-steel">
                             <span className="font-semibold text-ink">핵심 성분</span> {g.ings.join(" · ")}
                           </span>
                         )}
-                        <span className="mt-2 flex flex-wrap gap-1 text-[11.5px] font-medium">
+                        <span className="mt-2 flex flex-wrap gap-1 text-[13px] font-medium">
                           <span className="rounded bg-fog px-1.5 py-0.5 text-steel">{textureLabel[p.texture]}</span>
                           {g.flags.map((f) => (
                             <span key={f.t} className={`rounded px-1.5 py-0.5 ${f.tone === "good" ? "bg-tag-green-bg text-tag-green-fg" : f.tone === "warn" ? "bg-amber-wash text-amber" : "bg-fog text-steel"}`}>{f.t}</span>
                           ))}
                         </span>
                         <span className="mt-auto flex items-baseline justify-between gap-2 pt-3">
-                          <span className="rounded-md bg-lemon/70 px-1.5 text-[16px] font-extrabold tabular-nums">{priceOf(p).toLocaleString()}원</span>
-                          <span className="text-[11.5px] tabular-nums text-mist">{p.countUnit ? `1${p.countUnit}당` : "10ml당"} {Math.round(unit(p)).toLocaleString()}원</span>
+                          <span className="rounded-md bg-lemon/70 px-1.5 text-[18px] font-extrabold tabular-nums">{priceOf(p).toLocaleString()}원</span>
+                          <span className="text-[13px] tabular-nums text-mist">{p.countUnit ? `1${p.countUnit}당` : "10ml당"} {Math.round(unit(p)).toLocaleString()}원</span>
                         </span>
                       </span>
                     </Link>

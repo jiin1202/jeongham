@@ -20,7 +20,7 @@ export default function AiPhoto({ name, src, alt, className = "", imgClassName =
     <figure className={`relative overflow-hidden ${className}`}>
       <img ref={img} src={src ?? mediaUrl(name)} alt={alt ?? v?.alt ?? ""} loading={priority ? "eager" : "lazy"} onError={() => setFailed(true)} className={`h-full w-full object-cover ${imgClassName}`} />
       <span className="absolute bottom-2 right-2 rounded-md bg-black/45 px-1.5 py-0.5 text-[10.5px] font-medium text-white/90">AI로 만든 이미지</span>
-      {caption && <figcaption className="mt-2 text-[13.5px] text-steel">{caption}</figcaption>}
+      {caption && <figcaption className="mt-2 text-[15px] text-steel">{caption}</figcaption>}
     </figure>
   );
 }

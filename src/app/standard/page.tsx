@@ -16,39 +16,39 @@ export default function StandardPage() {
   return (
     <div className="page max-w-[760px] pb-10 pt-10 sm:pt-14">
       <h1 className="h1">추천 기준, 모두 공개합니다</h1>
-      <p className="mt-4 text-[16px] leading-8 text-steel">
+      <p className="mt-4 text-[18px] leading-8 text-steel">
         광고비를 받고 순위를 바꾸지 않습니다. 구매 링크에도 제휴 수수료를 붙이지 않습니다. 아래 다섯 가지 기준과, 써본 사람들이 남긴 만족도만으로 점수를 매깁니다.
       </p>
 
       <ol className="mt-10 space-y-6">
         {rules.map((r, i) => (
           <li key={r.t} className="flex gap-4">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-lemon-deep text-[14px] font-bold text-lemon-ink">{i + 1}</span>
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-lemon-deep text-[16px] font-bold text-lemon-ink">{i + 1}</span>
             <div>
-              <h2 className="text-[18px] font-bold">{r.t}</h2>
-              <p className="mt-1 text-[15px] leading-7 text-steel">{r.d}</p>
+              <h2 className="text-[21px] font-bold">{r.t}</h2>
+              <p className="mt-1 text-[17px] leading-7 text-steel">{r.d}</p>
             </div>
           </li>
         ))}
       </ol>
 
       <section className="mt-14 border-t border-line pt-10">
-        <h2 className="text-[22px] font-bold tracking-[-0.02em]">데이터 출처</h2>
-        <p className="mt-3 text-[15px] leading-7 text-steel">
+        <h2 className="text-[26px] font-bold tracking-[-0.02em]">데이터 출처</h2>
+        <p className="mt-3 text-[17px] leading-7 text-steel">
           올리브영 온라인몰의 판매 랭킹(스킨케어·클렌징·선케어·맨즈에딧·마스크팩)과 카테고리 목록에서 {RESEARCH_DATE}에 조회한 제품 {products.length}개입니다.
           가격은 할인 전 정상가이고, 1+1이나 리필 같은 기획 구성 가격일 수 있습니다. 각 제품의 &lsquo;화장품법에 따라 기재해야 하는 모든 성분&rsquo;, 용량, 제품 주요 사양(사용 대상 피부), 기능성 심사 여부를 상품 상세정보에서 그대로 가져와 분석했습니다.
         </p>
-        <p className="mt-3 text-[15px] leading-7 text-steel">
+        <p className="mt-3 text-[17px] leading-7 text-steel">
           &lsquo;PX에서도 판매&rsquo; 표시는 기사와 사용 후기에서 PX(군마트) 판매가 확인된 브랜드에만 붙였습니다(2026-11-24 조사). PX는 판매 목록과 가격이 공개되어 있지 않아 제품 단위로는 표시하지 않고, 가격도 시중 정가로만 보여 드립니다.
         </p>
-        <ul className="mt-2 list-disc space-y-1 pl-5 text-[13px] text-steel">
+        <ul className="mt-2 list-disc space-y-1 pl-5 text-[15px] text-steel">
           {PX_SOURCES.map((x) => (
             <li key={x.url}>
               <a href={x.url} target="_blank" rel="noreferrer" className="underline underline-offset-4">{x.title}</a>
             </li>
           ))}
         </ul>
-        <div className="mt-5 flex flex-wrap gap-2 text-[13px]">
+        <div className="mt-5 flex flex-wrap gap-2 text-[15px]">
           {(Object.keys(counts) as Category[]).map((c) => (
             <span key={c} className="rounded-full bg-fog px-3 py-1.5">
               {categoryLabel[c]} {counts[c]}개
@@ -58,9 +58,9 @@ export default function StandardPage() {
       </section>
 
       <section className="mt-10">
-        <h2 className="text-[22px] font-bold tracking-[-0.02em]">정함이 찾는 성분</h2>
-        <p className="mt-3 text-[15px] leading-7 text-steel">전성분에서 아래 이름이 보이면 해당 묶음으로 분류합니다.</p>
-        <dl className="mt-5 divide-y divide-line border-y border-line text-[14px]">
+        <h2 className="text-[26px] font-bold tracking-[-0.02em]">정함이 찾는 성분</h2>
+        <p className="mt-3 text-[17px] leading-7 text-steel">전성분에서 아래 이름이 보이면 해당 묶음으로 분류합니다.</p>
+        <dl className="mt-5 divide-y divide-line border-y border-line text-[16px]">
           {(Object.keys(GROUPS) as IngGroup[]).map((k) => (
             <div key={k} className="grid gap-1 py-3 sm:grid-cols-[150px_1fr] sm:gap-4">
               <dt className="font-semibold">
@@ -74,9 +74,9 @@ export default function StandardPage() {
       </section>
 
       <section className="mt-10">
-        <h2 className="text-[22px] font-bold tracking-[-0.02em]">다 쓰는 날 계산</h2>
-        <p className="mt-3 text-[15px] leading-7 text-steel">용량을 하루 사용량 추정치로 나눕니다. 아침·저녁 두 번 쓰는 기준이고 선크림은 아침 한 번입니다.</p>
-        <table className="mt-4 w-full text-[14px]">
+        <h2 className="text-[26px] font-bold tracking-[-0.02em]">다 쓰는 날 계산</h2>
+        <p className="mt-3 text-[17px] leading-7 text-steel">용량을 하루 사용량 추정치로 나눕니다. 아침·저녁 두 번 쓰는 기준이고 선크림은 아침 한 번입니다.</p>
+        <table className="mt-4 w-full text-[16px]">
           <tbody className="divide-y divide-line border-y border-line">
             {(Object.keys(dailyUse) as Category[]).map((c) => (
               <tr key={c}>
@@ -89,16 +89,16 @@ export default function StandardPage() {
       </section>
 
       <section className="mt-10">
-        <h2 className="text-[22px] font-bold tracking-[-0.02em]">나 같은 남자들의 4주 후기</h2>
-        <p className="mt-3 text-[15px] leading-7 text-steel">
+        <h2 className="text-[26px] font-bold tracking-[-0.02em]">나 같은 남자들의 4주 후기</h2>
+        <p className="mt-3 text-[17px] leading-7 text-steel">
           정함에서 루틴을 정하고 3주 넘게 쓴 사람만 후기를 남길 수 있습니다. 만족도(5점), 고민이 좋아졌는지, 다 쓰면 또 살지를 받아서 피부 타입별로 묶습니다.
           같은 피부 타입이 3명 미만이면 숫자를 보여주지 않습니다. 협찬받은 후기나 체험단 후기는 받지 않습니다.
         </p>
       </section>
 
       <section className="mt-10 rounded-2xl bg-fog p-6">
-        <h2 className="text-[16px] font-bold">한계</h2>
-        <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[14px] leading-6 text-steel">
+        <h2 className="text-[18px] font-bold">한계</h2>
+        <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[16px] leading-6 text-steel">
           <li>전성분은 함량 순서만 알려주고 정확한 농도는 알 수 없습니다. 그래서 앞쪽 10번째 안에 있는지로 강도를 가늠합니다.</li>
           <li>같은 성분이라도 사람마다 반응이 다릅니다. 새 제품은 귀 뒤나 턱선에 먼저 발라 보십시오.</li>
           <li>올리브영 인기 제품 중심이라 모든 브랜드를 다루지 않습니다.</li>

@@ -35,10 +35,10 @@ function slides(): HeroSlide[] {
         <ol className="space-y-3">
           {picked.map((p, i) => (
             <li key={p.id} className="flex items-center gap-3 rounded-2xl border border-line/80 p-2.5">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink text-[12px] font-bold text-white">{i + 1}</span>
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink text-[13.5px] font-bold text-white">{i + 1}</span>
               <ProductThumb p={p} size={46} priority={i === 0} />
               <span className="min-w-0">
-                <span className="block truncate text-[15px] font-bold">
+                <span className="block truncate text-[17px] font-bold">
                   {p.brand} {p.name}
                 </span>
                 <FitLine p={p} className="mt-0.5" />
@@ -181,16 +181,16 @@ export default function Home() {
               <br />
               루틴은 <span className="text-lemon">정함.</span>
             </h1>
-            <p className="mt-6 text-[22px] font-bold tracking-[-0.03em] text-white sm:text-[30px]">
+            <p className="mt-6 text-[26px] font-bold tracking-[-0.03em] text-white sm:text-[35px]">
               <Brand className="text-lemon" />이 정해주니까, 고민은 끝.
             </p>
 
             {/* 써 봐야 할 이유: 사진 한 장 → 결과 */}
             <div className="mt-7 max-w-xl rounded-[20px] border border-white/15 bg-white/[0.07] p-5 backdrop-blur-sm">
-              <p className="text-[18px] font-extrabold leading-snug tracking-[-0.03em] sm:text-[21px]">
+              <p className="text-[21px] font-extrabold leading-snug tracking-[-0.03em] sm:text-[21px]">
                 내 피부, 사진 한 장이면 <span className="text-lemon">숫자로 나옵니다.</span>
               </p>
-              <ul className="mt-3 grid gap-2 text-[15px] leading-6 text-white/85">
+              <ul className="mt-3 grid gap-2 text-[17px] leading-6 text-white/85">
                 <li className="flex gap-2.5">
                   <span aria-hidden="true" className="mt-0.5 font-extrabold text-lemon">✓</span>
                   <span>번들거림·붉은기·트러블 같은 <b className="text-white">보이는 고민 7가지</b>를 퍼센트로 읽습니다</span>
@@ -207,15 +207,15 @@ export default function Home() {
             </div>
 
             <div className="mt-8 grid gap-3 sm:flex">
-              <Link href="/check?scan=1" className="btn-primary group h-14 px-8 text-[16px]">
+              <Link href="/check?scan=1" className="btn-primary group h-14 px-8 text-[18px]">
                 사진으로 시작
                 <Arrow />
               </Link>
-              <Link href="/check" className="btn h-14 border-2 border-white/25 px-7 text-[16px] text-white hover:border-white">
+              <Link href="/check" className="btn h-14 border-2 border-white/25 px-7 text-[18px] text-white hover:border-white">
                 질문만으로 시작
               </Link>
             </div>
-            <p className="mt-4 text-[12.5px] text-white/55">1분 · 로그인 없이 무료입니다. 사진은 저장하지 않고, AI가 추정하는 참고값입니다.</p>
+            <p className="mt-4 text-[14px] text-white/55">1분 · 로그인 없이 무료입니다. 사진은 저장하지 않고, AI가 추정하는 참고값입니다.</p>
           </div>
 
           <div className="float-y">
@@ -226,20 +226,20 @@ export default function Home() {
 
       {/* 1분이면 무엇이 정해지는가 */}
       <section className="page py-16 sm:py-24" aria-labelledby="how-h">
-        <p className="text-[14px] font-bold text-lemon-deep">HOW IT WORKS</p>
-        <h2 id="how-h" className="mt-2 text-[28px] font-extrabold leading-tight tracking-[-0.04em] sm:text-[40px]">
+        <p className="text-[16px] font-bold text-lemon-deep">HOW IT WORKS</p>
+        <h2 id="how-h" className="mt-2 text-[33px] font-extrabold leading-tight tracking-[-0.04em] sm:text-[46px]">
           1분이면 <span className="rounded-lg bg-lemon px-2">이 3가지</span>가 정해집니다
         </h2>
         <ol className="mt-10 grid gap-5 md:grid-cols-3">
           {DECIDED.map((s) => (
             <li key={s.n} className="group relative flex flex-col overflow-hidden rounded-[24px] border border-line bg-white p-6 transition-shadow hover:shadow-[0_18px_40px_-18px_rgba(28,36,48,0.3)] sm:p-7">
               <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-lemon" />
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-ink text-[20px] font-extrabold text-lemon">{s.n}</span>
-              <p className="mt-5 text-[12.5px] font-bold text-steel">정해지는 것</p>
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-ink text-[24px] font-extrabold text-lemon">{s.n}</span>
+              <p className="mt-5 text-[14px] font-bold text-steel">정해지는 것</p>
               <h3 className="mt-1 text-[23px] font-extrabold leading-snug tracking-[-0.04em]">{s.decided}</h3>
-              <p className="mt-2 inline-flex w-fit rounded-full bg-fog px-3 py-1 text-[12.5px] font-bold text-steel">{s.how}</p>
-              <p className="mt-4 flex-1 text-[15.5px] leading-7 text-steel">{s.d}</p>
-              <Link href={s.href} className="mt-6 inline-flex items-center gap-1.5 text-[15px] font-bold text-ink underline decoration-lemon decoration-[3px] underline-offset-4">
+              <p className="mt-2 inline-flex w-fit rounded-full bg-fog px-3 py-1 text-[14px] font-bold text-steel">{s.how}</p>
+              <p className="mt-4 flex-1 text-[17.5px] leading-7 text-steel">{s.d}</p>
+              <Link href={s.href} className="mt-6 inline-flex items-center gap-1.5 text-[17px] font-bold text-ink underline decoration-lemon decoration-[3px] underline-offset-4">
                 {s.cta}
                 <Arrow />
               </Link>
@@ -251,18 +251,18 @@ export default function Home() {
       {/* 사이트 둘러보기: 상단 메뉴를 전부 풀어서 소개 */}
       <section className="border-y border-line bg-fog/60" aria-labelledby="tour-h">
         <div className="page py-16 sm:py-24">
-          <p className="text-[14px] font-bold text-lemon-deep">WHAT&rsquo;S INSIDE</p>
-          <h2 id="tour-h" className="mt-2 max-w-2xl text-[28px] font-extrabold leading-tight tracking-[-0.04em] sm:text-[40px]">
+          <p className="text-[16px] font-bold text-lemon-deep">WHAT&rsquo;S INSIDE</p>
+          <h2 id="tour-h" className="mt-2 max-w-2xl text-[33px] font-extrabold leading-tight tracking-[-0.04em] sm:text-[46px]">
             <Brand /> 안에는 이런 게 있습니다
           </h2>
-          <p className="mt-3 max-w-xl text-[16px] leading-7 text-steel">상단 메뉴에 있는 기능을 한곳에 모았습니다. 필요한 걸 눌러 바로 써 보세요.</p>
+          <p className="mt-3 max-w-xl text-[18px] leading-7 text-steel">상단 메뉴에 있는 기능을 한곳에 모았습니다. 필요한 걸 눌러 바로 써 보세요.</p>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
             {TOUR.map((g) => (
               <section key={g.title} className="rounded-[24px] border border-line bg-white p-5 sm:p-6">
                 <div className="flex items-center gap-3">
-                  <span className={`rounded-lg px-2.5 py-1 text-[13px] font-extrabold ${g.tone}`}>{g.title}</span>
-                  <p className="text-[13px] text-steel">{g.sub}</p>
+                  <span className={`rounded-lg px-2.5 py-1 text-[15px] font-extrabold ${g.tone}`}>{g.title}</span>
+                  <p className="text-[15px] text-steel">{g.sub}</p>
                 </div>
                 <ul className="mt-4 grid gap-2">
                   {g.items.map((m) => (
@@ -272,11 +272,11 @@ export default function Home() {
                           <NavIcon d={iconOf(m.href === "/check?scan=1" ? "/scan" : m.href) || CHECK_ICON} />
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="flex items-center justify-between gap-2 text-[16px] font-extrabold tracking-[-0.02em]">
+                          <span className="flex items-center justify-between gap-2 text-[18px] font-extrabold tracking-[-0.02em]">
                             {m.label}
                             <Arrow />
                           </span>
-                          <span className="mt-0.5 block text-[13.5px] leading-6 text-steel">{m.d}</span>
+                          <span className="mt-0.5 block text-[15px] leading-6 text-steel">{m.d}</span>
                         </span>
                       </Link>
                     </li>
@@ -290,8 +290,8 @@ export default function Home() {
 
       {/* 조사 근거 → 정함의 제안 */}
       <section className="page py-16 sm:py-24" aria-labelledby="survey-h">
-        <p className="text-[14px] font-bold text-lemon-deep">WHY WE BUILT IT</p>
-        <h2 id="survey-h" className="mt-2 max-w-2xl text-[28px] font-extrabold leading-tight tracking-[-0.04em] sm:text-[40px]">
+        <p className="text-[16px] font-bold text-lemon-deep">WHY WE BUILT IT</p>
+        <h2 id="survey-h" className="mt-2 max-w-2xl text-[33px] font-extrabold leading-tight tracking-[-0.04em] sm:text-[46px]">
           20대 남성에게 물어봤고,
           <br />
           <Brand />은 이렇게 답했습니다
@@ -301,13 +301,13 @@ export default function Home() {
             <article key={x.q} className="flex flex-col overflow-hidden rounded-[24px] border border-line bg-white">
               <div className="bg-fog px-6 py-6 sm:px-7">
                 <p className="text-[56px] font-extrabold leading-none tabular-nums tracking-[-0.05em]">{x.v}</p>
-                <p className="mt-3 text-[16px] font-bold leading-6">&ldquo;{x.q}&rdquo;</p>
+                <p className="mt-3 text-[18px] font-bold leading-6">&ldquo;{x.q}&rdquo;</p>
               </div>
               <div className="flex flex-1 flex-col px-6 py-6 sm:px-7">
-                <p className="text-[12.5px] font-extrabold text-lemon-deep">
+                <p className="text-[14px] font-extrabold text-lemon-deep">
                   <Brand />의 제안
                 </p>
-                <p className="mt-2 flex-1 text-[15.5px] leading-7 text-ink/85">{x.a}</p>
+                <p className="mt-2 flex-1 text-[17.5px] leading-7 text-ink/85">{x.a}</p>
                 <Link href={x.href} className="btn-dark group mt-5 h-12 w-full">
                   {x.cta}
                   <Arrow />
@@ -316,13 +316,13 @@ export default function Home() {
             </article>
           ))}
         </div>
-        <p className="mt-6 text-[12px] leading-5 text-mist">정함 자체 설문, 2026년 11월 16일부터 11월 20일(금)까지, 20대 남성 대상 편의표본, 중간 집계 기준</p>
+        <p className="mt-6 text-[13.5px] leading-5 text-mist">정함 자체 설문, 2026년 11월 16일부터 11월 20일(금)까지, 20대 남성 대상 편의표본, 중간 집계 기준</p>
       </section>
 
       {/* 차별점 */}
       <section className="border-y border-line bg-fog/60">
         <div className="page py-16 sm:py-24">
-          <h2 className="max-w-2xl text-[28px] font-extrabold leading-tight tracking-[-0.04em] sm:text-[40px]">
+          <h2 className="max-w-2xl text-[33px] font-extrabold leading-tight tracking-[-0.04em] sm:text-[46px]">
             다른 곳은 &lsquo;뭘 살지&rsquo;에서 끝납니다.
             <br />
             <Brand />은 사고 나서도 곁에 있습니다.
@@ -330,11 +330,11 @@ export default function Home() {
           <ul className="mt-10 overflow-hidden rounded-[24px] border border-line bg-white">
             {EDGE.map((x, i) => (
               <li key={x.tag} className={`grid items-center gap-4 px-5 py-6 sm:px-8 lg:grid-cols-[56px_1fr_auto] lg:gap-8 ${i > 0 ? "border-t border-line" : ""}`}>
-                <span className="hidden h-12 w-12 items-center justify-center rounded-2xl bg-lemon text-[18px] font-extrabold lg:flex">{i + 1}</span>
+                <span className="hidden h-12 w-12 items-center justify-center rounded-2xl bg-lemon text-[21px] font-extrabold lg:flex">{i + 1}</span>
                 <div>
-                  <span className="inline-block rounded-md bg-ink px-2 py-0.5 text-[11.5px] font-bold text-lemon">{x.tag}</span>
-                  <h3 className="mt-2 text-[20px] font-extrabold leading-snug tracking-[-0.03em] sm:text-[22px]">{x.t}</h3>
-                  <p className="mt-1.5 max-w-2xl text-[15.5px] leading-7 text-steel">{x.d}</p>
+                  <span className="inline-block rounded-md bg-ink px-2 py-0.5 text-[13px] font-bold text-lemon">{x.tag}</span>
+                  <h3 className="mt-2 text-[24px] font-extrabold leading-snug tracking-[-0.03em] sm:text-[26px]">{x.t}</h3>
+                  <p className="mt-1.5 max-w-2xl text-[17.5px] leading-7 text-steel">{x.d}</p>
                 </div>
                 <Link href={x.href} className="btn-ghost group h-12 justify-self-start whitespace-nowrap px-5 lg:justify-self-end">
                   {x.cta}
@@ -350,14 +350,14 @@ export default function Home() {
       <section className="bg-ink text-white">
         <div className="page grid gap-10 py-16 sm:py-24 lg:grid-cols-[1fr_1.1fr] lg:items-center">
           <div>
-            <p className="text-[14px] font-bold text-lemon">4-WEEK PLAN</p>
-            <h2 className="mt-2 text-[28px] font-extrabold leading-tight tracking-[-0.04em] sm:text-[40px]">
+            <p className="text-[16px] font-bold text-lemon">4-WEEK PLAN</p>
+            <h2 className="mt-2 text-[33px] font-extrabold leading-tight tracking-[-0.04em] sm:text-[46px]">
               루틴은 <Brand className="text-lemon" />이 정하고,
               <br />
               안 까먹게 <Brand className="text-lemon" />이 챙깁니다
             </h2>
-            <p className="mt-4 max-w-md text-[16px] leading-7 text-white/70">면접·발표 같은 날짜만 넣으면 그날에 맞춰 주차별 할 일을 챙겨 드립니다. 트러블 케어는 최소 4주는 써 봐야 알 수 있어서 4주 단위로 짰습니다.</p>
-            <Link href="/check" className="btn-primary group mt-8 h-14 px-8 text-[16px]">
+            <p className="mt-4 max-w-md text-[18px] leading-7 text-white/70">면접·발표 같은 날짜만 넣으면 그날에 맞춰 주차별 할 일을 챙겨 드립니다. 트러블 케어는 최소 4주는 써 봐야 알 수 있어서 4주 단위로 짰습니다.</p>
+            <Link href="/check" className="btn-primary group mt-8 h-14 px-8 text-[18px]">
               내 루틴 정하기
               <Arrow />
             </Link>
@@ -370,10 +370,10 @@ export default function Home() {
               ["4주", "결과 확인", "첫 주 사진과 비교"],
             ].map(([w, t, d], i) => (
               <li key={w} className="flex items-center gap-4 rounded-[16px] bg-white/[0.07] px-5 py-4" style={{ marginLeft: `${i * 10}px` }}>
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lemon text-[14px] font-extrabold text-ink">{w}</span>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lemon text-[16px] font-extrabold text-ink">{w}</span>
                 <span>
-                  <span className="block text-[16px] font-bold">{t}</span>
-                  <span className="block text-[13.5px] text-white/60">{d}</span>
+                  <span className="block text-[18px] font-bold">{t}</span>
+                  <span className="block text-[15px] text-white/60">{d}</span>
                 </span>
               </li>
             ))}
@@ -387,10 +387,10 @@ export default function Home() {
           <div aria-hidden="true" className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-white/30" />
           <div className="relative grid gap-6 sm:grid-cols-[1.4fr_1fr] sm:items-center">
             <div>
-              <h2 className="text-[26px] font-extrabold leading-tight tracking-[-0.04em] sm:text-[36px]">기본은 계속 무료입니다.</h2>
-              <p className="mt-3 max-w-lg text-[16px] leading-7 text-ink/80">진단, 추천, 비교, 루틴 체크는 무료입니다. 내 피부 기록을 계속 쌓고 싶을 때만 <Brand /> 플러스를 준비하고 있습니다. 월 1,900원(예정)입니다.</p>
+              <h2 className="text-[30px] font-extrabold leading-tight tracking-[-0.04em] sm:text-[36px]">기본은 계속 무료입니다.</h2>
+              <p className="mt-3 max-w-lg text-[18px] leading-7 text-ink/80">진단, 추천, 비교, 루틴 체크는 무료입니다. 내 피부 기록을 계속 쌓고 싶을 때만 <Brand /> 플러스를 준비하고 있습니다. 월 1,900원(예정)입니다.</p>
             </div>
-            <Link href="/plus" className="btn-dark group h-14 justify-self-start px-8 text-[16px] sm:justify-self-end">
+            <Link href="/plus" className="btn-dark group h-14 justify-self-start px-8 text-[18px] sm:justify-self-end">
               정함 플러스 보기
               <Arrow />
             </Link>
@@ -400,9 +400,9 @@ export default function Home() {
 
       {/* CTA */}
       <section className="page py-16 text-center sm:py-24">
-        <h2 className="text-[28px] font-extrabold leading-tight tracking-[-0.04em] sm:text-[40px]">비교는 <Brand />이 합니다. 사진 한 장만 찍으면 됩니다.</h2>
-        <p className="mt-3 text-[15px] text-steel">추천 기준은 모두 공개합니다. 광고비 받고 순위를 바꾸지 않습니다.</p>
-        <Link href="/check?scan=1" className="btn-dark group mt-8 h-14 px-9 text-[16px]">
+        <h2 className="text-[33px] font-extrabold leading-tight tracking-[-0.04em] sm:text-[46px]">비교는 <Brand />이 합니다. 사진 한 장만 찍으면 됩니다.</h2>
+        <p className="mt-3 text-[17px] text-steel">추천 기준은 모두 공개합니다. 광고비 받고 순위를 바꾸지 않습니다.</p>
+        <Link href="/check?scan=1" className="btn-dark group mt-8 h-14 px-9 text-[18px]">
           사진으로 시작
           <Arrow />
         </Link>

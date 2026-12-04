@@ -28,20 +28,20 @@ export default function PartnersPage() {
   return (
     <div className="page max-w-[760px] pb-16 pt-10 sm:pt-14">
       <h1 className="h1">브랜드 협업, 향후 계획을 안내합니다</h1>
-      <p className="mt-3 text-[16px] leading-7 text-steel">정함은 판매처와 브랜드에서 중립적인 추천을 지키면서 수익을 내려고 합니다. 아래는 앞으로의 계획입니다. 구매 링크에 제휴 수수료는 붙이지 않습니다.</p>
+      <p className="mt-3 text-[18px] leading-7 text-steel">정함은 판매처와 브랜드에서 중립적인 추천을 지키면서 수익을 내려고 합니다. 아래는 앞으로의 계획입니다. 구매 링크에 제휴 수수료는 붙이지 않습니다.</p>
       <ul className="mt-8 space-y-4">
         {PLANS.map((x) => (
           <li key={x.t} className="rounded-2xl border border-line p-5">
             <div className="flex items-baseline justify-between gap-3">
-              <h2 className="text-[18px] font-bold">{x.t}</h2>
-              <span className="rounded-full bg-fog px-2.5 py-0.5 text-[12px] font-semibold text-steel">{x.now}</span>
+              <h2 className="text-[21px] font-bold">{x.t}</h2>
+              <span className="rounded-full bg-fog px-2.5 py-0.5 text-[13.5px] font-semibold text-steel">{x.now}</span>
             </div>
-            <p className="mt-2 text-[15px] leading-7">{x.d}</p>
-            <p className="mt-2 text-[13.5px] text-steel">원칙: {x.rule}</p>
+            <p className="mt-2 text-[17px] leading-7">{x.d}</p>
+            <p className="mt-2 text-[15px] text-steel">원칙: {x.rule}</p>
           </li>
         ))}
       </ul>
-      <p className="mt-8 text-[14px] text-steel">
+      <p className="mt-8 text-[16px] text-steel">
         추천 점수를 어떻게 매기는지는 <Link href="/standard/" className="font-semibold text-ink underline underline-offset-4">추천 기준</Link>에 모두 공개해 두었습니다.
       </p>
     </div>

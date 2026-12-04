@@ -34,14 +34,14 @@ export default function ScanPage() {
       ) : (
         <>
           <h1 className="h1">피부 스캔, 변화를 기록합니다</h1>
-          <p className="mt-2 text-[15px] leading-7 text-steel">사진은 저장하지 않고, AI가 추정한 점수만 이 기기에 남겨 비교합니다. 루틴을 시작한 날과 2주·4주 뒤에 같은 곳에서 찍어 보십시오.</p>
+          <p className="mt-2 text-[17px] leading-7 text-steel">사진은 저장하지 않고, AI가 추정한 점수만 이 기기에 남겨 비교합니다. 루틴을 시작한 날과 2주·4주 뒤에 같은 곳에서 찍어 보십시오.</p>
           <div className="mt-8">
             <ScanCompare scans={scans} />
           </div>
-          <button type="button" onClick={() => setTaking(true)} className="btn-primary mt-6 h-12 w-full text-[15px]">다시 스캔하기</button>
+          <button type="button" onClick={() => setTaking(true)} className="btn-primary mt-6 h-12 w-full text-[17px]">다시 스캔하기</button>
           <section className="mt-10">
-            <h2 className="text-[17px] font-bold">지금까지 {scans.length}번</h2>
-            <ul className="mt-3 divide-y divide-line border-y border-line text-[14px]">
+            <h2 className="text-[19.5px] font-bold">지금까지 {scans.length}번</h2>
+            <ul className="mt-3 divide-y divide-line border-y border-line text-[16px]">
               {[...scans].reverse().map((s) => (
                 <li key={s.at} className="flex justify-between py-3">
                   <span>{s.at}</span>
@@ -51,7 +51,7 @@ export default function ScanPage() {
                 </li>
               ))}
             </ul>
-            <div className="mt-4 flex gap-4 text-[13px]">
+            <div className="mt-4 flex gap-4 text-[15px]">
               <Link href="/me/" className="font-semibold underline underline-offset-4">내 루틴으로</Link>
               <button
                 type="button"

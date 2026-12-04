@@ -106,7 +106,7 @@ export default function CounselPage() {
   return (
     <div className="page max-w-[680px] pb-10 pt-10 sm:pt-14">
       <h1 className="h1">피부 고민, 상황부터 듣겠습니다</h1>
-      <p className="mt-3 text-[15px] leading-7 text-steel">고민을 고르면 몇 가지만 탭으로 물어보고, 제품 성분까지 확인해서 지금 할 일을 정리해 드립니다. {ctxNote}</p>
+      <p className="mt-3 text-[17px] leading-7 text-steel">고민을 고르면 몇 가지만 탭으로 물어보고, 제품 성분까지 확인해서 지금 할 일을 정리해 드립니다. {ctxNote}</p>
 
       {items.length === 0 && <AiPhoto name="counsel" className="mt-6 aspect-[2/1] rounded-2xl bg-fog" />}
       {items.length === 0 && (
@@ -115,18 +115,18 @@ export default function CounselPage() {
             <svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4zM12 16.5a3.2 3.2 0 100-6.4 3.2 3.2 0 000 6.4z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-[16px] font-extrabold tracking-[-0.02em]">말로 설명하기 어렵다면, 사진으로 보여 주세요</p>
-            <p className="mt-0.5 text-[13px] leading-5 text-ink/70">고민 부위를 찍어 보내면 보이는 것을 정리해서 상담에 반영합니다. 사진은 저장하지 않습니다.</p>
+            <p className="text-[18px] font-extrabold tracking-[-0.02em]">말로 설명하기 어렵다면, 사진으로 보여 주세요</p>
+            <p className="mt-0.5 text-[15px] leading-5 text-ink/70">고민 부위를 찍어 보내면 보이는 것을 정리해서 상담에 반영합니다. 사진은 저장하지 않습니다.</p>
           </div>
-          <button type="button" onClick={() => fileRef.current?.click()} disabled={photoBusy} className="btn-dark h-11 shrink-0 px-4 text-[14px] disabled:opacity-50">{photoBusy ? "보는 중…" : "사진 보내기"}</button>
+          <button type="button" onClick={() => fileRef.current?.click()} disabled={photoBusy} className="btn-dark h-11 shrink-0 px-4 text-[16px] disabled:opacity-50">{photoBusy ? "보는 중…" : "사진 보내기"}</button>
         </div>
       )}
       {items.length === 0 && (
         <div className="mt-8">
-          <p className="text-[14px] font-semibold">많이 묻는 고민</p>
+          <p className="text-[16px] font-semibold">많이 묻는 고민</p>
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
             {STARTERS.map((s) => (
-              <button key={s} type="button" onClick={() => send(s)} className="rounded-2xl border border-line px-4 py-3.5 text-left text-[15px] font-medium hover:border-ink">{s}</button>
+              <button key={s} type="button" onClick={() => send(s)} className="rounded-2xl border border-line px-4 py-3.5 text-left text-[17px] font-medium hover:border-ink">{s}</button>
             ))}
           </div>
         </div>
@@ -139,17 +139,17 @@ export default function CounselPage() {
               <div className="flex max-w-[85%] flex-col items-end gap-1.5">
                 {/* eslint-disable-next-line @next/next/no-img-element -- 이 기기에서만 보이는 미리보기 */}
                 {it.photo && <img src={it.photo} alt="내가 보낸 고민 부위 사진" className="h-36 w-36 rounded-2xl border-2 border-ink object-cover shadow-md" />}
-                <p className="rounded-2xl rounded-br-md bg-ink px-4 py-3 text-[15px] text-white shadow-[0_6px_14px_-8px_rgba(28,36,48,0.6)]">{it.text}</p>
+                <p className="rounded-2xl rounded-br-md bg-ink px-4 py-3 text-[17px] text-white shadow-[0_6px_14px_-8px_rgba(28,36,48,0.6)]">{it.text}</p>
               </div>
             ) : it.answer ? (
               <AnswerCard a={it.answer} steps={it.steps ?? []} />
             ) : (
               <div className="max-w-[90%]">
-                <p className="rounded-2xl rounded-bl-md border border-white bg-white px-4 py-3 text-[15px] shadow-[0_6px_14px_-8px_rgba(28,36,48,0.35)]">{it.text}</p>
+                <p className="rounded-2xl rounded-bl-md border border-white bg-white px-4 py-3 text-[17px] shadow-[0_6px_14px_-8px_rgba(28,36,48,0.35)]">{it.text}</p>
                 {it.options && (
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {it.options.map((o) => (
-                      <button key={o} type="button" disabled={busy} onClick={() => send(o)} className="rounded-full border border-lemon-deep bg-lemon-wash px-3.5 py-2 text-[14px] font-medium hover:bg-lemon disabled:opacity-50">{o}</button>
+                      <button key={o} type="button" disabled={busy} onClick={() => send(o)} className="rounded-full border border-lemon-deep bg-lemon-wash px-3.5 py-2 text-[16px] font-medium hover:bg-lemon disabled:opacity-50">{o}</button>
                     ))}
                   </div>
                 )}
@@ -157,16 +157,16 @@ export default function CounselPage() {
             )}
           </li>
         ))}
-        {(busy || photoBusy) && <li className="text-[14px] font-medium text-steel">{photoBusy ? "사진을 보는 중…" : "상황을 보고 확인하는 중…"}</li>}
+        {(busy || photoBusy) && <li className="text-[16px] font-medium text-steel">{photoBusy ? "사진을 보는 중…" : "상황을 보고 확인하는 중…"}</li>}
       </ol>
-      {err && <p role="alert" className="mt-4 text-[14px] font-medium text-rose">{err}</p>}
+      {err && <p role="alert" className="mt-4 text-[16px] font-medium text-rose">{err}</p>}
       <div ref={endRef} />
 
       <input ref={fileRef} type="file" accept="image/*" className="sr-only" aria-label="고민 부위 사진 고르기" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; sendPhoto(f); }} />
       {!done && items.length > 0 && !hasPhoto && askedCount >= 2 && (
         <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl border-2 border-ink bg-lemon px-4 py-3">
-          <p className="min-w-0 flex-1 text-[14.5px] font-bold leading-6">대화가 길어졌네요. 사진으로 보여 주시면 더 정확하게 볼 수 있습니다.</p>
-          <button type="button" onClick={() => fileRef.current?.click()} disabled={photoBusy} className="btn-dark h-10 px-4 text-[14px] disabled:opacity-50">사진 보내기</button>
+          <p className="min-w-0 flex-1 text-[16.5px] font-bold leading-6">대화가 길어졌네요. 사진으로 보여 주시면 더 정확하게 볼 수 있습니다.</p>
+          <button type="button" onClick={() => fileRef.current?.click()} disabled={photoBusy} className="btn-dark h-10 px-4 text-[16px] disabled:opacity-50">사진 보내기</button>
         </div>
       )}
       {!done ? (
@@ -175,7 +175,7 @@ export default function CounselPage() {
             <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4zM12 16.5a3.2 3.2 0 100-6.4 3.2 3.2 0 000 6.4z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
           <label htmlFor="counsel-input" className="sr-only">고민이나 답 직접 쓰기</label>
-          <input id="counsel-input" value={text} onChange={(e) => setText(e.target.value)} maxLength={300} placeholder={items.length ? "보기에 없으면 직접 써도 됩니다" : "직접 쓰기, 예: 이마에 좁쌀이 많습니다"} className="h-12 min-w-0 flex-1 rounded-2xl border-2 border-line bg-white px-4 text-[15px] outline-none placeholder:text-mist focus:border-ink" />
+          <input id="counsel-input" value={text} onChange={(e) => setText(e.target.value)} maxLength={300} placeholder={items.length ? "보기에 없으면 직접 써도 됩니다" : "직접 쓰기, 예: 이마에 좁쌀이 많습니다"} className="h-12 min-w-0 flex-1 rounded-2xl border-2 border-line bg-white px-4 text-[17px] outline-none placeholder:text-mist focus:border-ink" />
           <button type="submit" disabled={busy || !text.trim()} className="btn-primary shrink-0 disabled:opacity-40">보내기</button>
         </form>
       ) : (
@@ -184,7 +184,7 @@ export default function CounselPage() {
           <Link href="/check" className="btn-primary">내 피부로 루틴 정하기</Link>
         </div>
       )}
-      <p className="mt-6 text-[12.5px] leading-5 text-mist">정함 상담은 화장품 사용에 대한 안내입니다. 진단이나 치료를 대신하지 않습니다. 대화 내용과 보낸 사진은 저장하지 않습니다.</p>
+      <p className="mt-6 text-[14px] leading-5 text-mist">정함 상담은 화장품 사용에 대한 안내입니다. 진단이나 치료를 대신하지 않습니다. 대화 내용과 보낸 사진은 저장하지 않습니다.</p>
     </div>
   );
 }
@@ -193,23 +193,23 @@ function AnswerCard({ a, steps }: { a: CounselAnswer; steps: Step[] }) {
   const [open, setOpen] = useState(false);
   return (
     <article className="rounded-2xl border border-white bg-white p-5 shadow-[0_8px_20px_-12px_rgba(28,36,48,0.4)]">
-      <p className="text-[16px] font-semibold leading-7">{a.summary}</p>
+      <p className="text-[18px] font-semibold leading-7">{a.summary}</p>
       {a.doctor.needed && (
-        <p className="mt-3 rounded-xl bg-rose-wash px-4 py-3 text-[14px] font-medium leading-6 text-rose">진료가 먼저입니다: {a.doctor.why}</p>
+        <p className="mt-3 rounded-xl bg-rose-wash px-4 py-3 text-[16px] font-medium leading-6 text-rose">진료가 먼저입니다: {a.doctor.why}</p>
       )}
       {a.causes.length > 0 && (
         <section className="mt-4">
-          <h3 className="text-[14px] font-bold">이럴 수 있습니다</h3>
-          <ul className="mt-1 list-disc space-y-1 pl-5 text-[14px] leading-6 text-steel">{a.causes.map((x) => <li key={x}>{x}</li>)}</ul>
+          <h3 className="text-[16px] font-bold">이럴 수 있습니다</h3>
+          <ul className="mt-1 list-disc space-y-1 pl-5 text-[16px] leading-6 text-steel">{a.causes.map((x) => <li key={x}>{x}</li>)}</ul>
         </section>
       )}
       <section className="mt-4">
-        <h3 className="text-[14px] font-bold">오늘부터 이렇게</h3>
-        <ol className="mt-1 list-decimal space-y-1 pl-5 text-[14px] leading-6">{a.doNow.map((x) => <li key={x}>{x}</li>)}</ol>
+        <h3 className="text-[16px] font-bold">오늘부터 이렇게</h3>
+        <ol className="mt-1 list-decimal space-y-1 pl-5 text-[16px] leading-6">{a.doNow.map((x) => <li key={x}>{x}</li>)}</ol>
       </section>
       {a.products.length > 0 && (
         <section className="mt-4">
-          <h3 className="text-[14px] font-bold">도움이 될 제품</h3>
+          <h3 className="text-[16px] font-bold">도움이 될 제품</h3>
           <ul className="mt-2 space-y-2">
             {a.products.map((p) => {
               return (
@@ -217,11 +217,11 @@ function AnswerCard({ a, steps }: { a: CounselAnswer; steps: Step[] }) {
                   <Link href={`/p/${p.id}/`} className="flex items-center gap-3 rounded-xl border border-line p-3 hover:border-ink">
                     <ProductThumb p={p.thumb} size={56} />
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[12.5px] text-steel">{p.category}, {p.brand}</span>
-                      <span className="block truncate text-[15px] font-semibold">{p.name}</span>
-                      <span className="block text-[13px] text-steel">{p.why}</span>
+                      <span className="block text-[14px] text-steel">{p.category}, {p.brand}</span>
+                      <span className="block truncate text-[17px] font-semibold">{p.name}</span>
+                      <span className="block text-[15px] text-steel">{p.why}</span>
                     </span>
-                    <span className="shrink-0 text-[14px] font-bold tabular-nums">{p.price.toLocaleString()}원</span>
+                    <span className="shrink-0 text-[16px] font-bold tabular-nums">{p.price.toLocaleString()}원</span>
                   </Link>
                 </li>
               );
@@ -229,13 +229,13 @@ function AnswerCard({ a, steps }: { a: CounselAnswer; steps: Step[] }) {
           </ul>
         </section>
       )}
-      <p className="mt-4 text-[14px] leading-6"><span className="font-bold">언제 다시 보겠습니까</span> <span className="text-steel">{a.watch}</span></p>
+      <p className="mt-4 text-[16px] leading-6"><span className="font-bold">언제 다시 보겠습니까</span> <span className="text-steel">{a.watch}</span></p>
       <ApplyToRoutine a={a} />
       {steps.length > 0 && (
         <div className="mt-4 border-t border-line pt-3">
-          <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="text-[13px] font-semibold text-steel hover:text-ink">상담 에이전트가 확인한 과정 {open ? "닫기" : "보기"}</button>
+          <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="text-[15px] font-semibold text-steel hover:text-ink">상담 에이전트가 확인한 과정 {open ? "닫기" : "보기"}</button>
           {open && (
-            <ol className="mt-2 space-y-1 text-[13px] text-steel">
+            <ol className="mt-2 space-y-1 text-[15px] text-steel">
               {steps.map((s, i) => <li key={i}>{s.kind === "policy" ? "검사" : s.kind === "tool" ? "도구" : "판단"}: {s.title}{s.detail ? ` (${s.detail})` : ""}</li>)}
             </ol>
           )}
@@ -269,7 +269,7 @@ function ApplyToRoutine({ a }: { a: CounselAnswer }) {
   if (has === null) return null;
   if (!has)
     return (
-      <div className="mt-5 rounded-xl bg-fog px-4 py-3 text-[14px]">
+      <div className="mt-5 rounded-xl bg-fog px-4 py-3 text-[16px]">
         <p className="text-steel">저장한 루틴이 아직 없습니다. 진단하고 루틴을 만들면 상담 내용을 바로 반영할 수 있습니다.</p>
         <Link href="/check/" className="mt-2 inline-block font-semibold underline underline-offset-4">진단하고 루틴 만들기</Link>
       </div>
@@ -304,7 +304,7 @@ function ApplyToRoutine({ a }: { a: CounselAnswer }) {
   };
 
   return (
-    <section className="mt-5 rounded-xl border border-lemon-deep/60 bg-lemon-wash px-4 py-4 text-[14px]" aria-labelledby="apply-h">
+    <section className="mt-5 rounded-xl border border-lemon-deep/60 bg-lemon-wash px-4 py-4 text-[16px]" aria-labelledby="apply-h">
       <h3 id="apply-h" className="font-bold">내 루틴에 반영하기</h3>
       {done ? (
         <p className="mt-2" role="status">
@@ -332,8 +332,8 @@ function ApplyToRoutine({ a }: { a: CounselAnswer }) {
               <li key={p.id} className="text-steel">{p.brand} {p.name}은(는) 이미 루틴에 있습니다.</li>
             ))}
           </ul>
-          {a.doctor.needed && changes.length > 0 && <p className="mt-2 text-[13px] text-rose">진료를 먼저 받고, 새 제품은 그다음에 더하는 걸 권합니다.</p>}
-          <button type="button" onClick={apply} disabled={busy} className="btn-primary mt-3 h-10 px-4 text-[14px] disabled:opacity-50">이 내용으로 내 루틴 업데이트</button>
+          {a.doctor.needed && changes.length > 0 && <p className="mt-2 text-[15px] text-rose">진료를 먼저 받고, 새 제품은 그다음에 더하는 걸 권합니다.</p>}
+          <button type="button" onClick={apply} disabled={busy} className="btn-primary mt-3 h-10 px-4 text-[16px] disabled:opacity-50">이 내용으로 내 루틴 업데이트</button>
         </>
       )}
     </section>

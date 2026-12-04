@@ -33,7 +33,7 @@ export default function LoginPage() {
       <div className="page max-w-[520px] py-20">
         <h1 className="h1">로그인, 되어 있습니다</h1>
         <p className="mt-3 text-steel">{user.email}</p>
-        <p className="mt-4 text-[15px] leading-7 text-steel">루틴, 체크, 피부 기록, 만족도가 계정에 저장돼서 다른 기기에서도 이어서 볼 수 있습니다.</p>
+        <p className="mt-4 text-[17px] leading-7 text-steel">루틴, 체크, 피부 기록, 만족도가 계정에 저장돼서 다른 기기에서도 이어서 볼 수 있습니다.</p>
         <form
           className="mt-8 rounded-2xl border border-line p-5"
           onSubmit={async (e) => {
@@ -44,11 +44,11 @@ export default function LoginPage() {
             setMsg(err ? { ok: false, t: err } : { ok: true, t: "비밀번호를 정했습니다. 이제 다른 브라우저에서도 이메일과 비밀번호로 바로 로그인할 수 있습니다." });
           }}
         >
-          <label htmlFor="npw" className="text-[14px] font-semibold">비밀번호 정하기 (선택)</label>
-          <p className="mt-1 text-[13px] text-steel">메일 링크가 다른 브라우저에서 열려 불편했다면, 비밀번호를 정해 두십시오.</p>
-          <input id="npw" type="password" autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} placeholder="8자 이상" className="mt-2 h-11 w-full rounded-xl border border-line px-4 text-[15px] outline-none focus:border-lemon-deep" />
-          <button type="submit" className="btn mt-2 h-10 px-4 text-[14px]">비밀번호 저장</button>
-          {msg && <p role="status" className={`mt-2 text-[13px] ${msg.ok ? "text-lemon-ink" : "text-rose"}`}>{msg.t}</p>}
+          <label htmlFor="npw" className="text-[16px] font-semibold">비밀번호 정하기 (선택)</label>
+          <p className="mt-1 text-[15px] text-steel">메일 링크가 다른 브라우저에서 열려 불편했다면, 비밀번호를 정해 두십시오.</p>
+          <input id="npw" type="password" autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} placeholder="8자 이상" className="mt-2 h-11 w-full rounded-xl border border-line px-4 text-[17px] outline-none focus:border-lemon-deep" />
+          <button type="submit" className="btn mt-2 h-10 px-4 text-[16px]">비밀번호 저장</button>
+          {msg && <p role="status" className={`mt-2 text-[15px] ${msg.ok ? "text-lemon-ink" : "text-rose"}`}>{msg.t}</p>}
         </form>
         <div className="mt-8 flex flex-wrap gap-2">
           <Link href="/me/" className="btn-primary">내 루틴</Link>
@@ -79,7 +79,7 @@ export default function LoginPage() {
   return (
     <div className="page max-w-[440px] py-16 sm:py-20">
       <h1 className="h1">로그인</h1>
-      <p className="mt-3 text-[15px] leading-7 text-steel">로그인하면 폰과 PC에서 같은 루틴을 보고, 아침·저녁 알림을 받을 수 있습니다. 이 브라우저에 있던 기록은 계정으로 옮겨집니다.</p>
+      <p className="mt-3 text-[17px] leading-7 text-steel">로그인하면 폰과 PC에서 같은 루틴을 보고, 아침·저녁 알림을 받을 수 있습니다. 이 브라우저에 있던 기록은 계정으로 옮겨집니다.</p>
 
       {GOOGLE && (<>
       <button
@@ -99,33 +99,33 @@ export default function LoginPage() {
         Google로 계속하기
       </button>
 
-      <div className="my-6 flex items-center gap-3 text-[13px] text-mist">
+      <div className="my-6 flex items-center gap-3 text-[15px] text-mist">
         <span className="h-px flex-1 bg-line" />또는<span className="h-px flex-1 bg-line" />
       </div>
       </>)}
 
       <form onSubmit={sendEmail} noValidate className={GOOGLE ? "" : "mt-8"}>
-        <label htmlFor="em" className="text-[14px] font-semibold">이메일</label>
-        <input id="em" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className="mt-2 h-12 w-full rounded-xl border border-line px-4 text-[16px] outline-none placeholder:text-mist focus:border-lemon-deep" />
+        <label htmlFor="em" className="text-[16px] font-semibold">이메일</label>
+        <input id="em" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className="mt-2 h-12 w-full rounded-xl border border-line px-4 text-[18px] outline-none placeholder:text-mist focus:border-lemon-deep" />
         <button type="submit" disabled={busy} className="btn-primary mt-3 h-12 w-full disabled:opacity-50">{busy && mode === "mail" ? "보내는 중…" : sent ? "메일 다시 받기" : "로그인 링크 받기"}</button>
       </form>
-      <button type="button" onClick={() => { setMode(mode === "mail" ? "password" : "mail"); setMsg(null); }} className="mt-4 text-[13.5px] font-semibold text-steel underline underline-offset-4 hover:text-ink">
+      <button type="button" onClick={() => { setMode(mode === "mail" ? "password" : "mail"); setMsg(null); }} className="mt-4 text-[15px] font-semibold text-steel underline underline-offset-4 hover:text-ink">
         {mode === "mail" ? "비밀번호로 로그인" : "메일 링크로 로그인"}
       </button>
       {mode === "password" && (
         <form onSubmit={loginPw} noValidate className="mt-4">
-          <label htmlFor="pw" className="text-[14px] font-semibold">비밀번호</label>
-          <input id="pw" type="password" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} className="mt-2 h-12 w-full rounded-xl border border-line px-4 text-[16px] outline-none focus:border-lemon-deep" />
+          <label htmlFor="pw" className="text-[16px] font-semibold">비밀번호</label>
+          <input id="pw" type="password" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} className="mt-2 h-12 w-full rounded-xl border border-line px-4 text-[18px] outline-none focus:border-lemon-deep" />
           <button type="submit" disabled={busy} className="btn-primary mt-3 h-12 w-full disabled:opacity-50">{busy ? "확인하는 중…" : "비밀번호로 로그인"}</button>
-          <p className="mt-2 text-[12.5px] text-mist">비밀번호는 메일 링크로 한 번 로그인한 뒤 이 페이지에서 정할 수 있습니다.</p>
+          <p className="mt-2 text-[14px] text-mist">비밀번호는 메일 링크로 한 번 로그인한 뒤 이 페이지에서 정할 수 있습니다.</p>
         </form>
       )}
       {msg && (
-        <p role="status" className={`mt-4 rounded-xl px-4 py-3 text-[14px] leading-6 ${msg.ok ? "bg-lemon-wash text-lemon-ink" : "bg-rose-wash text-rose"}`}>
+        <p role="status" className={`mt-4 rounded-xl px-4 py-3 text-[16px] leading-6 ${msg.ok ? "bg-lemon-wash text-lemon-ink" : "bg-rose-wash text-rose"}`}>
           {msg.t}
         </p>
       )}
-      <p className="mt-8 text-[12.5px] leading-5 text-mist">
+      <p className="mt-8 text-[14px] leading-5 text-mist">
         계속하면 <Link href="/privacy/" className="underline underline-offset-2">개인정보 처리방침</Link>에 동의하는 것으로 봅니다. 피부 사진은 본인만 볼 수 있게 저장됩니다.
       </p>
     </div>

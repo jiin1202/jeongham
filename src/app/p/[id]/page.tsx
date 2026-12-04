@@ -60,7 +60,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
 
   return (
     <div className="page max-w-[1040px] pb-10 pt-8 sm:pt-12">
-      <nav className="text-[13px] text-steel" aria-label="경로">
+      <nav className="text-[15px] text-steel" aria-label="경로">
         <Link href="/products/" className="hover:text-ink">제품</Link>
         <span className="mx-1.5 text-mist">/</span>
         <Link href={`/products/?c=${p.category}`} className="hover:text-ink">{categoryLabel[p.category]}</Link>
@@ -69,12 +69,12 @@ export default function ProductPage({ params }: { params: { id: string } }) {
       <header className="mt-4 grid gap-6 sm:grid-cols-[200px_1fr] sm:gap-8 lg:grid-cols-[240px_1fr_270px]">
         <ProductThumb p={p} priority className="mx-auto h-[220px] w-[220px] sm:mx-0 sm:h-[200px] sm:w-[200px] lg:h-[240px] lg:w-[240px]" />
         <div>
-          <p className="text-[13px] font-semibold text-lemon-ink">{categoryLabel[p.category]}</p>
-          <Link href={brandHref(p.brand)} className="mt-1 inline-block text-[15px] font-semibold text-steel underline-offset-4 hover:text-ink hover:underline">{p.brand} <span className="text-[13px] font-normal">브랜드 제품 모아보기</span></Link>
-          <h1 className="mt-0.5 text-[28px] font-extrabold leading-tight tracking-[-0.035em] sm:text-[34px]">{p.name}</h1>
-          {SUMMARY[p.id] && <p className="mt-2 text-[16px] leading-7 text-steel">{SUMMARY[p.id]}</p>}
+          <p className="text-[15px] font-semibold text-lemon-ink">{categoryLabel[p.category]}</p>
+          <Link href={brandHref(p.brand)} className="mt-1 inline-block text-[17px] font-semibold text-steel underline-offset-4 hover:text-ink hover:underline">{p.brand} <span className="text-[15px] font-normal">브랜드 제품 모아보기</span></Link>
+          <h1 className="mt-0.5 text-[33px] font-extrabold leading-tight tracking-[-0.035em] sm:text-[34px]">{p.name}</h1>
+          {SUMMARY[p.id] && <p className="mt-2 text-[18px] leading-7 text-steel">{SUMMARY[p.id]}</p>}
           <FitLine p={p} size="lg" className="mt-3" />
-          <div className="mt-3 flex flex-wrap gap-1.5 text-[13px]">
+          <div className="mt-3 flex flex-wrap gap-1.5 text-[15px]">
             <span className="rounded-full bg-fog px-3 py-1 text-steel">{textureLabel[p.texture]}</span>
             {p.fragranceFree && <span className="rounded-full bg-fog px-3 py-1 text-steel">향료 무첨가</span>}
             {p.forMen && <span className="rounded-full bg-fog px-3 py-1 text-steel">남성용</span>}
@@ -83,13 +83,13 @@ export default function ProductPage({ params }: { params: { id: string } }) {
           </div>
         </div>
         <div className="rounded-2xl border border-line p-5 sm:col-span-2 lg:col-span-1">
-          <p className="text-[13px] text-steel">정가 ({RESEARCH_DATE} 조회)</p>
-          <p className="mt-1 text-[26px] font-extrabold tabular-nums tracking-[-0.03em]">
+          <p className="text-[15px] text-steel">정가 ({RESEARCH_DATE} 조회)</p>
+          <p className="mt-1 text-[30px] font-extrabold tabular-nums tracking-[-0.03em]">
             {won(price)}
-            {p.priceFrom && <span className="text-[15px] font-semibold text-steel">~</span>}
+            {p.priceFrom && <span className="text-[17px] font-semibold text-steel">~</span>}
           </p>
-          {PX_BRANDS.has(p.brand) && <p className="mt-2 text-[12.5px] leading-5 text-steel">{pxNote}</p>}
-          <dl className="mt-4 space-y-1.5 text-[13.5px]">
+          {PX_BRANDS.has(p.brand) && <p className="mt-2 text-[14px] leading-5 text-steel">{pxNote}</p>}
+          <dl className="mt-4 space-y-1.5 text-[15px]">
             <div className="flex justify-between gap-3">
               <dt className="text-steel">용량</dt>
               <dd className="text-right">{p.volumeText || `${p.volume}ml`}{p.units > 1 && !/[xX×*]\s?\d|\d\s?\+\s?\d|\d\s?(개|입|ea)/i.test(p.volumeText) ? ` × ${p.units}` : ""}</dd>
@@ -115,8 +115,8 @@ export default function ProductPage({ params }: { params: { id: string } }) {
 
       <section className="mt-8 overflow-hidden rounded-3xl border border-lemon-deep/30">
         <div className="bg-lemon px-6 py-5 text-ink sm:px-8">
-          <p className="text-[13px] font-semibold text-ink/60">이런 피부에 맞습니다</p>
-          <p className="mt-1 text-[22px] font-extrabold tracking-[-0.03em] sm:text-[26px]">{fit}</p>
+          <p className="text-[15px] font-semibold text-ink/60">이런 피부에 맞습니다</p>
+          <p className="mt-1 text-[26px] font-extrabold tracking-[-0.03em] sm:text-[30px]">{fit}</p>
         </div>
         <div className="grid gap-6 bg-white px-6 py-6 sm:grid-cols-3 sm:px-8">
           {[
@@ -125,8 +125,8 @@ export default function ProductPage({ params }: { params: { id: string } }) {
             { t: "이렇게 쓰십시오", items: adv.howto, tone: "text-ink" },
           ].map((b) => (
             <div key={b.t}>
-              <h2 className={`text-[14px] font-bold ${b.tone}`}>{b.t}</h2>
-              <ul className="mt-2 space-y-1.5 text-[14px] leading-6">
+              <h2 className={`text-[16px] font-bold ${b.tone}`}>{b.t}</h2>
+              <ul className="mt-2 space-y-1.5 text-[16px] leading-6">
                 {b.items.map((x) => (
                   <li key={x} className="relative pl-3.5 before:absolute before:left-0 before:top-[0.7em] before:h-1 before:w-1 before:rounded-full before:bg-current">{x}</li>
                 ))}
@@ -142,16 +142,16 @@ export default function ProductPage({ params }: { params: { id: string } }) {
 
       {alts.length > 0 && (
         <section className="mt-12">
-          <h2 className="text-[19px] font-bold tracking-[-0.02em]">비슷한데 더 싼 것</h2>
-          <p className="mt-1 text-[13.5px] text-steel">같은 종류에 핵심 성분이 겹치고, 용량 대비 20% 이상 싼 제품입니다. 자극 가능 성분이 더 많은 건 뺐습니다.</p>
+          <h2 className="text-[22px] font-bold tracking-[-0.02em]">비슷한데 더 싼 것</h2>
+          <p className="mt-1 text-[15px] text-steel">같은 종류에 핵심 성분이 겹치고, 용량 대비 20% 이상 싼 제품입니다. 자극 가능 성분이 더 많은 건 뺐습니다.</p>
           <ul className="mt-4 grid gap-3 sm:grid-cols-3">
             {alts.map((x) => (
               <li key={x.p.id}>
                 <Link href={`/p/${x.p.id}/`} className="flex h-full flex-col rounded-2xl border border-line p-4 hover:border-ink">
-                  <span className="text-[12.5px] text-steel">{x.p.brand}</span>
+                  <span className="text-[14px] text-steel">{x.p.brand}</span>
                   <span className="font-semibold leading-snug">{x.p.name}</span>
-                  <span className="mt-2 text-[12.5px] text-steel">겹치는 성분: {x.shared.map((g) => ING_GROUPS[g].label).join(" · ")}</span>
-                  <span className="mt-auto pt-3 text-[14px] font-bold tabular-nums">{x.p.price.toLocaleString()}원 <span className="text-[12.5px] font-semibold text-lemon-ink">용량 대비 {Math.round(x.save * 100)}% 저렴</span></span>
+                  <span className="mt-2 text-[14px] text-steel">겹치는 성분: {x.shared.map((g) => ING_GROUPS[g].label).join(" · ")}</span>
+                  <span className="mt-auto pt-3 text-[16px] font-bold tabular-nums">{x.p.price.toLocaleString()}원 <span className="text-[14px] font-semibold text-lemon-ink">용량 대비 {Math.round(x.save * 100)}% 저렴</span></span>
                 </Link>
               </li>
             ))}
@@ -160,28 +160,28 @@ export default function ProductPage({ params }: { params: { id: string } }) {
       )}
 
       <section className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-fog px-5 py-4">
-        <p className="text-[14px] leading-6 text-steel">사용 전후 사진이 담긴 실제 구매자 리뷰는 올리브영에서 볼 수 있습니다. 정함은 리뷰 사진을 옮겨 오지 않습니다(작성자의 사진이기 때문입니다).</p>
-        <a href={`${oliveyoungUrl(p.goodsNo)}#review`} target="_blank" rel="noopener noreferrer" className="btn h-10 shrink-0 px-4 text-[14px]">올리브영 실제 리뷰 보기</a>
+        <p className="text-[16px] leading-6 text-steel">사용 전후 사진이 담긴 실제 구매자 리뷰는 올리브영에서 볼 수 있습니다. 정함은 리뷰 사진을 옮겨 오지 않습니다(작성자의 사진이기 때문입니다).</p>
+        <a href={`${oliveyoungUrl(p.goodsNo)}#review`} target="_blank" rel="noopener noreferrer" className="btn h-10 shrink-0 px-4 text-[16px]">올리브영 실제 리뷰 보기</a>
       </section>
 
       {pairs.length > 0 && (
         <section className="mt-12">
-          <h2 className="text-[19px] font-bold tracking-[-0.02em]">같이 쓰면 좋은 꿀조합</h2>
-          <p className="mt-1 text-[13.5px] text-steel">피부과학회·임상 연구로 확인된 성분 궁합만 골랐습니다. 광고·협찬 조합은 넣지 않습니다.</p>
+          <h2 className="text-[22px] font-bold tracking-[-0.02em]">같이 쓰면 좋은 꿀조합</h2>
+          <p className="mt-1 text-[15px] text-steel">피부과학회·임상 연구로 확인된 성분 궁합만 골랐습니다. 광고·협찬 조합은 넣지 않습니다.</p>
           <ul className="mt-5 grid gap-3 lg:grid-cols-3">
             {pairs.map((x) => (
               <li key={x.partner.id} className="flex flex-col rounded-2xl border border-line p-4">
-                <p className="text-[13px] font-bold text-lemon-ink">{x.title}</p>
+                <p className="text-[15px] font-bold text-lemon-ink">{x.title}</p>
                 <Link href={`/p/${x.partner.id}/`} className="mt-3 flex items-center gap-3 rounded-xl bg-fog/60 p-2.5 hover:bg-fog">
                   <ProductThumb p={x.partner} size={56} />
                   <span className="min-w-0">
-                    <span className="block text-[12px] text-steel">{categoryLabel[x.partner.category]}, {x.partner.brand}</span>
-                    <span className="block truncate text-[14.5px] font-semibold">{x.partner.name}</span>
+                    <span className="block text-[13.5px] text-steel">{categoryLabel[x.partner.category]}, {x.partner.brand}</span>
+                    <span className="block truncate text-[16.5px] font-semibold">{x.partner.name}</span>
                     <FitLine p={x.partner} className="mt-1" />
                   </span>
                 </Link>
-                <p className="mt-3 flex-1 text-[13.5px] leading-6 text-ink/80">{x.why}</p>
-                <a href={x.source.url} target="_blank" rel="noopener noreferrer" className="mt-3 text-[12px] text-mist underline underline-offset-2 hover:text-ink">
+                <p className="mt-3 flex-1 text-[15px] leading-6 text-ink/80">{x.why}</p>
+                <a href={x.source.url} target="_blank" rel="noopener noreferrer" className="mt-3 text-[13.5px] text-mist underline underline-offset-2 hover:text-ink">
                   근거: {x.source.title}
                 </a>
               </li>
@@ -191,47 +191,47 @@ export default function ProductPage({ params }: { params: { id: string } }) {
       )}
 
       <section className="mt-12">
-        <h2 className="text-[19px] font-bold tracking-[-0.02em]">꼭 확인할 성분</h2>
-        <p className="mt-1 text-[13.5px] text-steel">전성분 {p.ings.length}개 중 효과와 자극에 영향을 주는 것만 골랐습니다. 순서가 앞일수록 많이 들어 있습니다.</p>
+        <h2 className="text-[22px] font-bold tracking-[-0.02em]">꼭 확인할 성분</h2>
+        <p className="mt-1 text-[15px] text-steel">전성분 {p.ings.length}개 중 효과와 자극에 영향을 주는 것만 골랐습니다. 순서가 앞일수록 많이 들어 있습니다.</p>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           {benefits.slice(0, 4).map((h) => (
             <div key={h.group} className="rounded-2xl bg-lemon-wash/60 p-4">
               <p className="flex items-baseline justify-between gap-3">
-                <span className="text-[15.5px] font-bold text-lemon-ink">{GROUPS[h.group].label}</span>
-                <span className="shrink-0 text-[12px] font-semibold text-lemon-ink/70">{h.pos < 5 ? "주성분" : h.pos < 15 ? "많이 들어 있음" : "소량"}</span>
+                <span className="text-[17.5px] font-bold text-lemon-ink">{GROUPS[h.group].label}</span>
+                <span className="shrink-0 text-[13.5px] font-semibold text-lemon-ink/70">{h.pos < 5 ? "주성분" : h.pos < 15 ? "많이 들어 있음" : "소량"}</span>
               </p>
-              <p className="mt-1 text-[14px] leading-6 text-ink/80">{GROUPS[h.group].note}</p>
+              <p className="mt-1 text-[16px] leading-6 text-ink/80">{GROUPS[h.group].note}</p>
             </div>
           ))}
           {warn.map((h) => (
             <div key={h.group} className="rounded-2xl bg-amber-wash p-4">
               <p className="flex items-baseline justify-between gap-3">
-                <span className="text-[15.5px] font-bold text-amber">{GROUPS[h.group].label}</span>
-                <span className="shrink-0 text-[12px] font-semibold text-amber/80">주의</span>
+                <span className="text-[17.5px] font-bold text-amber">{GROUPS[h.group].label}</span>
+                <span className="shrink-0 text-[13.5px] font-semibold text-amber/80">주의</span>
               </p>
-              <p className="mt-1 text-[14px] leading-6 text-ink/80">{GROUPS[h.group].note}</p>
+              <p className="mt-1 text-[16px] leading-6 text-ink/80">{GROUPS[h.group].note}</p>
             </div>
           ))}
           {p.category === "sun" && p.sunFilter && (
             <div className="rounded-2xl bg-fog p-4">
-              <p className="text-[15.5px] font-bold">{p.sunFilter === "mineral" ? "무기자차" : p.sunFilter === "chemical" ? "유기자차" : "혼합자차"}</p>
-              <p className="mt-1 text-[14px] leading-6 text-ink/80">{p.sunFilter === "chemical" ? "백탁이 적고 가벼운 편이지만 눈가에 닿으면 시릴 수 있습니다." : p.sunFilter === "mineral" ? "눈 시림이 덜한 편이지만 백탁이 생길 수 있습니다." : "두 방식을 섞어 백탁과 눈 시림을 줄인 타입입니다."}</p>
+              <p className="text-[17.5px] font-bold">{p.sunFilter === "mineral" ? "무기자차" : p.sunFilter === "chemical" ? "유기자차" : "혼합자차"}</p>
+              <p className="mt-1 text-[16px] leading-6 text-ink/80">{p.sunFilter === "chemical" ? "백탁이 적고 가벼운 편이지만 눈가에 닿으면 시릴 수 있습니다." : p.sunFilter === "mineral" ? "눈 시림이 덜한 편이지만 백탁이 생길 수 있습니다." : "두 방식을 섞어 백탁과 눈 시림을 줄인 타입입니다."}</p>
             </div>
           )}
-          {benefits.length === 0 && warn.length === 0 && <p className="text-[14px] text-steel">정함 성분 사전에 있는 효능·주의 성분을 찾지 못했습니다.</p>}
+          {benefits.length === 0 && warn.length === 0 && <p className="text-[16px] text-steel">정함 성분 사전에 있는 효능·주의 성분을 찾지 못했습니다.</p>}
         </div>
         {benefits.length > 4 && (
-          <p className="mt-3 text-[13px] text-steel">그 밖에 {benefits.slice(4).map((h) => GROUPS[h.group].label).join(", ")}도 들어 있습니다.</p>
+          <p className="mt-3 text-[15px] text-steel">그 밖에 {benefits.slice(4).map((h) => GROUPS[h.group].label).join(", ")}도 들어 있습니다.</p>
         )}
 
         <details className="group mt-6 rounded-2xl border border-line">
-          <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-4 text-[14.5px] font-semibold">
+          <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-4 text-[16.5px] font-semibold">
             전성분 {p.ings.length}개 모두 보기
             <span className="text-steel transition-transform group-open:rotate-180" aria-hidden="true">⌄</span>
           </summary>
           <div className="border-t border-line px-5 py-4">
-            <p className="text-[13px] text-steel">함량이 많은 순서입니다. 1% 이하 성분은 순서가 바뀔 수 있습니다. 색이 있는 칸이 위에서 설명한 성분입니다.</p>
-            <ol className="mt-3 flex flex-wrap gap-1.5 text-[13px]">
+            <p className="text-[15px] text-steel">함량이 많은 순서입니다. 1% 이하 성분은 순서가 바뀔 수 있습니다. 색이 있는 칸이 위에서 설명한 성분입니다.</p>
+            <ol className="mt-3 flex flex-wrap gap-1.5 text-[15px]">
               {p.ings.map((ing, i) => {
                 const h = posGroup.get(i);
                 const kind = h ? GROUPS[h.group].kind : null;
@@ -247,8 +247,8 @@ export default function ProductPage({ params }: { params: { id: string } }) {
       </section>
 
       <section className="mt-12">
-        <h2 className="text-[19px] font-bold tracking-[-0.02em]">상품 정보 고시</h2>
-        <dl className="mt-4 divide-y divide-line border-y border-line text-[14px]">
+        <h2 className="text-[22px] font-bold tracking-[-0.02em]">상품 정보 고시</h2>
+        <dl className="mt-4 divide-y divide-line border-y border-line text-[16px]">
           {[
             ["사용 대상 피부", p.spec || "표기 없음"],
             ["기능성 심사", p.functional || "표기 없음"],
@@ -260,22 +260,22 @@ export default function ProductPage({ params }: { params: { id: string } }) {
             </div>
           ))}
         </dl>
-        <p className="mt-3 text-[12.5px] text-mist">올리브영 상품 상세정보의 화장품 정보 고시 내용을 {RESEARCH_DATE}에 옮겨 왔습니다.</p>
+        <p className="mt-3 text-[14px] text-mist">올리브영 상품 상세정보의 화장품 정보 고시 내용을 {RESEARCH_DATE}에 옮겨 왔습니다.</p>
       </section>
 
       {similar.length > 0 && (
         <section className="mt-12">
-          <h2 className="text-[19px] font-bold tracking-[-0.02em]">비슷한 고민의 {categoryLabel[p.category]}</h2>
+          <h2 className="text-[22px] font-bold tracking-[-0.02em]">비슷한 고민의 {categoryLabel[p.category]}</h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {similar.map((x) => (
               <li key={x.id}>
                 <Link href={`/p/${x.id}/`} className="flex items-center gap-4 rounded-2xl border border-line p-3 hover:border-ink">
                   <ProductThumb p={x} size={64} />
                   <span className="min-w-0">
-                    <span className="block text-[13px] text-steel">{x.brand}</span>
-                    <span className="block truncate text-[15px] font-semibold">{x.name}</span>
+                    <span className="block text-[15px] text-steel">{x.brand}</span>
+                    <span className="block truncate text-[17px] font-semibold">{x.name}</span>
                     <FitLine p={x} className="mt-1" />
-                    <span className="mt-1 block text-[13.5px] tabular-nums text-steel">{won(x.price)}</span>
+                    <span className="mt-1 block text-[15px] tabular-nums text-steel">{won(x.price)}</span>
                   </span>
                 </Link>
               </li>

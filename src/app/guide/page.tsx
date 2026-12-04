@@ -8,7 +8,7 @@ export default function GuideIndex() {
   return (
     <div className="page max-w-[900px] pb-10 pt-8 sm:pt-12">
       <h1 className="h1">스킨케어, 근거 있는 것만 담았습니다</h1>
-      <p className="mt-3 max-w-xl text-[15px] leading-7 text-steel">미국피부과학회(AAD)와 식약처 자료를 근거로 꼭 필요한 내용만 짧게 정리한 가이드 {guides.length}편입니다.</p>
+      <p className="mt-3 max-w-xl text-[17px] leading-7 text-steel">미국피부과학회(AAD)와 식약처 자료를 근거로 꼭 필요한 내용만 짧게 정리한 가이드 {guides.length}편입니다.</p>
       <GuideBrowser />
     </div>
   );

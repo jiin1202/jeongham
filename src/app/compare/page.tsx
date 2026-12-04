@@ -30,7 +30,7 @@ export default function ComparePage() {
     return (
       <div className="page max-w-[640px] py-16">
         <h1 className="h1">비교함, 아직 비어 있습니다</h1>
-        <p className="mt-3 text-[15px] leading-7 text-steel">제품 목록이나 상세 페이지에서 &lsquo;+비교&rsquo;를 눌러 최대 3개까지 담아 보십시오. 같은 기준으로 나란히 보여 드립니다.</p>
+        <p className="mt-3 text-[17px] leading-7 text-steel">제품 목록이나 상세 페이지에서 &lsquo;+비교&rsquo;를 눌러 최대 3개까지 담아 보십시오. 같은 기준으로 나란히 보여 드립니다.</p>
         <Link href="/products/" className="btn-primary mt-8">제품 보러 가기</Link>
       </div>
     );
@@ -46,12 +46,12 @@ export default function ComparePage() {
   const fitBest = a && items.length > 1 ? items.reduce((x, y) => ((fit(y)?.score ?? -1) > (fit(x)?.score ?? -1) ? y : x)).id : "";
   const mixedCats = new Set(items.map((p) => p.category)).size > 1;
 
-  const Badge = ({ on, t }: { on: boolean; t: string }) => (on ? <span className="ml-1.5 rounded bg-lemon px-1.5 py-0.5 text-[11px] font-bold text-ink">{t}</span> : null);
+  const Badge = ({ on, t }: { on: boolean; t: string }) => (on ? <span className="ml-1.5 rounded bg-lemon px-1.5 py-0.5 text-[12.5px] font-bold text-ink">{t}</span> : null);
   const rows: { k: string; cell: (p: Product) => React.ReactNode }[] = [
     {
       k: a ? `내 피부엔? (${skinTypeLabel[skinTypeOf(a)]})` : "내 피부엔?",
       cell: (p) => {
-        if (!a) return <Link href="/check/" className="text-[13px] font-semibold underline underline-offset-4">진단하면 알려 드립니다</Link>;
+        if (!a) return <Link href="/check/" className="text-[15px] font-semibold underline underline-offset-4">진단하면 알려 드립니다</Link>;
         const s = fit(p);
         if (!s) return <span className="text-rose">예민하다고 답해서 추천에서 뺍니다</span>;
         const good = s.score >= 30 && s.warnings.length === 0;
@@ -59,8 +59,8 @@ export default function ComparePage() {
           <span>
             <b className={good ? "text-lemon-ink" : "text-amber"}>{good ? "잘 맞는 편" : "확인할 점 있음"}</b>
             <Badge on={p.id === fitBest} t="가장 잘 맞음" />
-            {s.reasons[0] && <span className="mt-1 block text-[12.5px] text-steel">{s.reasons[0]}</span>}
-            {s.warnings[0] && <span className="mt-1 block text-[12.5px] text-amber">{s.warnings[0]}</span>}
+            {s.reasons[0] && <span className="mt-1 block text-[14px] text-steel">{s.reasons[0]}</span>}
+            {s.warnings[0] && <span className="mt-1 block text-[14px] text-amber">{s.warnings[0]}</span>}
           </span>
         );
       },
@@ -80,11 +80,11 @@ export default function ComparePage() {
   return (
     <div className="page pb-16 pt-10 sm:pt-14">
       <h1 className="h1">제품 비교, 나란히 보여 드립니다</h1>
-      <p className="mt-2 text-[15px] text-steel">같은 기준으로 나란히 놓고, 항목마다 더 나은 쪽에 노란 표시를 했습니다. 남색 선이 제품 사이의 경계입니다.</p>
-      {mixedCats && <p className="mt-3 rounded-xl bg-amber-wash px-4 py-2.5 text-[13.5px] text-amber">종류가 다른 제품이 섞여 있습니다. 같은 종류끼리 비교해야 정확합니다.</p>}
+      <p className="mt-2 text-[17px] text-steel">같은 기준으로 나란히 놓고, 항목마다 더 나은 쪽에 노란 표시를 했습니다. 남색 선이 제품 사이의 경계입니다.</p>
+      {mixedCats && <p className="mt-3 rounded-xl bg-amber-wash px-4 py-2.5 text-[15px] text-amber">종류가 다른 제품이 섞여 있습니다. 같은 종류끼리 비교해야 정확합니다.</p>}
 
       <div className="mt-6 overflow-x-auto rounded-[20px] border-2 border-ink">
-        <table className="w-full min-w-[560px] border-separate border-spacing-0 text-left text-[14px]">
+        <table className="w-full min-w-[560px] border-separate border-spacing-0 text-left text-[16px]">
           <thead>
             <tr>
               <th className="sticky left-0 z-10 w-[84px] bg-ink sm:w-[120px]" />
@@ -92,18 +92,18 @@ export default function ComparePage() {
                 <th key={p.id} className="min-w-[170px] border-l-2 border-white/25 bg-ink px-4 pb-5 pt-5 align-top font-normal text-white">
                   <Link href={`/p/${p.id}/`} className="block">
                     <ProductThumb p={p} className="h-24 w-24 !border-0" />
-                    <span className="mt-3 block text-[12.5px] font-bold text-lemon">{categoryLabel[p.category]} · {p.brand}</span>
-                    <span className="mt-0.5 block text-[18px] font-extrabold leading-snug tracking-[-0.02em] sm:text-[20px]">{p.name}</span>
+                    <span className="mt-3 block text-[14px] font-bold text-lemon">{categoryLabel[p.category]} · {p.brand}</span>
+                    <span className="mt-0.5 block text-[21px] font-extrabold leading-snug tracking-[-0.02em] sm:text-[24px]">{p.name}</span>
                   </Link>
                   <span className="mt-3 flex flex-wrap items-center gap-2">
-                    <a href={buyUrl(p.goodsNo)} target="_blank" rel="noopener noreferrer" onClick={() => track("click_buy", { id: p.id, from: "compare" })} className="rounded-lg bg-lemon px-2.5 py-1.5 text-[12px] font-bold text-ink hover:bg-lemon-deep">올리브영 ↗</a>
-                    <button type="button" onClick={() => toggleCompare(p.id)} className="text-[12px] text-white/70 underline underline-offset-2 hover:text-white">빼기</button>
+                    <a href={buyUrl(p.goodsNo)} target="_blank" rel="noopener noreferrer" onClick={() => track("click_buy", { id: p.id, from: "compare" })} className="rounded-lg bg-lemon px-2.5 py-1.5 text-[13.5px] font-bold text-ink hover:bg-lemon-deep">올리브영 ↗</a>
+                    <button type="button" onClick={() => toggleCompare(p.id)} className="text-[13.5px] text-white/70 underline underline-offset-2 hover:text-white">빼기</button>
                   </span>
                 </th>
               ))}
               {items.length < 3 && (
                 <th className="border-l-2 border-white/25 bg-ink px-4 pb-5 pt-5 align-top">
-                  <Link href={`/products/?c=${items[0].category}`} className="flex h-24 w-24 items-center justify-center rounded-2xl border-2 border-dashed border-white/40 text-[13px] font-semibold text-white/80 hover:border-lemon hover:text-lemon">+ 담기</Link>
+                  <Link href={`/products/?c=${items[0].category}`} className="flex h-24 w-24 items-center justify-center rounded-2xl border-2 border-dashed border-white/40 text-[15px] font-semibold text-white/80 hover:border-lemon hover:text-lemon">+ 담기</Link>
                 </th>
               )}
             </tr>
@@ -111,7 +111,7 @@ export default function ComparePage() {
           <tbody>
             {rows.map((r) => (
               <tr key={r.k}>
-                <th scope="row" className="sticky left-0 z-10 border-t border-line bg-fog py-3 pl-3 pr-2 align-top text-[12.5px] font-bold text-ink sm:text-[13px]">{r.k}</th>
+                <th scope="row" className="sticky left-0 z-10 border-t border-line bg-fog py-3 pl-3 pr-2 align-top text-[14px] font-bold text-ink sm:text-[15px]">{r.k}</th>
                 {items.map((p, i) => <td key={p.id} className={`border-l-2 border-t border-l-ink border-t-line px-4 py-3 align-top ${i % 2 ? "bg-[#F4F7FB]" : "bg-white"}`}>{r.cell(p)}</td>)}
                 {items.length < 3 && <td className="border-l-2 border-t border-l-ink border-t-line bg-white" />}
               </tr>
@@ -125,18 +125,18 @@ export default function ComparePage() {
         if (!alts.length) return null;
         return (
           <section key={p.id} className="mt-10">
-            <h2 className="text-[17px] font-bold">{p.name}보다 싼 대안</h2>
+            <h2 className="text-[19.5px] font-bold">{p.name}보다 싼 대안</h2>
             <ul className="mt-3 grid gap-3 sm:grid-cols-2">
               {alts.map((x) => (
                 <li key={x.p.id} className="flex items-center gap-3 rounded-2xl border border-line p-3">
                   <ProductThumb p={x.p} className="h-14 w-14" />
                   <Link href={`/p/${x.p.id}/`} className="min-w-0 flex-1">
-                    <span className="block text-[12.5px] text-steel">{x.p.brand}</span>
+                    <span className="block text-[14px] text-steel">{x.p.brand}</span>
                     <span className="block truncate font-semibold">{x.p.name}</span>
-                    <span className="block text-[12.5px] text-steel">겹치는 성분 {x.shared.map((g) => GROUPS[g].label).join(" · ")}, 용량 대비 {Math.round(x.save * 100)}% 저렴</span>
+                    <span className="block text-[14px] text-steel">겹치는 성분 {x.shared.map((g) => GROUPS[g].label).join(" · ")}, 용량 대비 {Math.round(x.save * 100)}% 저렴</span>
                   </Link>
                   {!cmp.includes(x.p.id) && cmp.length < 3 && (
-                    <button type="button" onClick={() => toggleCompare(x.p.id)} className="btn h-9 shrink-0 px-3 text-[12.5px]">+비교</button>
+                    <button type="button" onClick={() => toggleCompare(x.p.id)} className="btn h-9 shrink-0 px-3 text-[14px]">+비교</button>
                   )}
                 </li>
               ))}
@@ -145,7 +145,7 @@ export default function ComparePage() {
         );
       })}
 
-      <button type="button" onClick={() => saveCompare([])} className="mt-10 text-[13px] text-steel underline underline-offset-4 hover:text-ink">비교함 비우기</button>
+      <button type="button" onClick={() => saveCompare([])} className="mt-10 text-[15px] text-steel underline underline-offset-4 hover:text-ink">비교함 비우기</button>
     </div>
   );
 }

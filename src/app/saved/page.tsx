@@ -41,9 +41,9 @@ export default function SavedPage() {
   return (
     <div className="page max-w-[860px] pb-16 pt-10 sm:pt-14">
       <h1 className="h1">찜한 제품, 한곳에 모았습니다</h1>
-      <p className="mt-2 text-[15px] text-steel">이 기기에 저장됩니다. 같은 종류끼리 비교함에 담아 보고, 고른 건 내 루틴에 바로 넣을 수 있습니다.</p>
+      <p className="mt-2 text-[17px] text-steel">이 기기에 저장됩니다. 같은 종류끼리 비교함에 담아 보고, 고른 건 내 루틴에 바로 넣을 수 있습니다.</p>
       {msg && (
-        <p role="status" className="mt-4 rounded-xl bg-lemon-wash px-4 py-3 text-[14px]">
+        <p role="status" className="mt-4 rounded-xl bg-lemon-wash px-4 py-3 text-[16px]">
           {msg} <Link href="/me/" className="font-semibold underline underline-offset-4">내 루틴 보기</Link>
         </p>
       )}
@@ -57,7 +57,7 @@ export default function SavedPage() {
         groups.map(([cat, list]) => (
           <section key={cat} className="mt-10">
             <div className="flex items-baseline justify-between gap-3">
-              <h2 className="text-[19px] font-bold">{categoryLabel[cat]} <span className="text-[14px] font-normal text-steel">{list.length}개</span></h2>
+              <h2 className="text-[22px] font-bold">{categoryLabel[cat]} <span className="text-[16px] font-normal text-steel">{list.length}개</span></h2>
               {list.length >= 2 && (
                 <button
                   type="button"
@@ -65,7 +65,7 @@ export default function SavedPage() {
                     saveCompare(list.slice(0, 3).map((p) => p.id));
                     location.href = "/compare/";
                   }}
-                  className="text-[13.5px] font-semibold text-lemon-ink underline underline-offset-4"
+                  className="text-[15px] font-semibold text-lemon-ink underline underline-offset-4"
                 >
                   {categoryLabel[cat]}끼리 비교하기
                 </button>
@@ -81,32 +81,32 @@ export default function SavedPage() {
                       <ProductThumb p={p} className="h-20 w-20" />
                       <div className="min-w-0 flex-1">
                         <Link href={`/p/${p.id}/`} className="block">
-                          <span className="block text-[12.5px] text-steel">{p.brand}</span>
+                          <span className="block text-[14px] text-steel">{p.brand}</span>
                           <span className="block font-semibold">{p.name}</span>
                         </Link>
                         <FitLine p={p} className="mt-1.5" />
-                        <p className="mt-1.5 text-[14px] font-bold tabular-nums">{p.price.toLocaleString()}원</p>
+                        <p className="mt-1.5 text-[16px] font-bold tabular-nums">{p.price.toLocaleString()}원</p>
                         {alt && (
-                          <p className="mt-1 text-[12.5px] text-steel">
+                          <p className="mt-1 text-[14px] text-steel">
                             비슷한데 더 싼 것: <Link href={`/p/${alt.p.id}/`} className="underline underline-offset-2">{alt.p.brand} {alt.p.name}</Link> (용량 대비 {Math.round(alt.save * 100)}% 저렴)
                           </p>
                         )}
                       </div>
                     </div>
                     <div className="mt-3 flex flex-wrap gap-2">
-                      <button type="button" onClick={() => toggleCompare(p.id)} className={`btn h-9 px-3 text-[13px] ${cmp.includes(p.id) ? "bg-ink text-white" : ""}`}>{cmp.includes(p.id) ? "비교함에 담김" : "+비교"}</button>
+                      <button type="button" onClick={() => toggleCompare(p.id)} className={`btn h-9 px-3 text-[15px] ${cmp.includes(p.id) ? "bg-ink text-white" : ""}`}>{cmp.includes(p.id) ? "비교함에 담김" : "+비교"}</button>
                       {routine ? (
                         old === p.id ? (
-                          <span className="flex h-9 items-center px-2 text-[13px] text-lemon-ink">내 루틴에 있습니다</span>
+                          <span className="flex h-9 items-center px-2 text-[15px] text-lemon-ink">내 루틴에 있습니다</span>
                         ) : (
-                          <button type="button" onClick={() => putInRoutine(p)} className="btn-primary h-9 px-3 text-[13px]">
+                          <button type="button" onClick={() => putInRoutine(p)} className="btn-primary h-9 px-3 text-[15px]">
                             {old ? `루틴의 ${byId.get(old)?.name.slice(0, 12)} 대신 쓰기` : "내 루틴에 넣기"}
                           </button>
                         )
                       ) : (
-                        <Link href="/check/" className="btn h-9 px-3 text-[13px]">진단하고 루틴 만들기</Link>
+                        <Link href="/check/" className="btn h-9 px-3 text-[15px]">진단하고 루틴 만들기</Link>
                       )}
-                      <button type="button" onClick={() => toggleWish(p.id)} className="h-9 px-2 text-[13px] text-steel hover:text-rose">찜 해제</button>
+                      <button type="button" onClick={() => toggleWish(p.id)} className="h-9 px-2 text-[15px] text-steel hover:text-rose">찜 해제</button>
                     </div>
                   </li>
                 );

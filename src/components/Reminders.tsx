@@ -67,7 +67,7 @@ export default function Reminders({ items, startKey, today }: Props) {
         루틴 알림 설정
       </button>
       {open && (
-        <div className="mt-3 rounded-2xl border border-line p-5 text-[14px]">
+        <div className="mt-3 rounded-2xl border border-line p-5 text-[16px]">
           <fieldset>
             <legend className="font-bold">언제 알려드리겠습니까?</legend>
             <div className="mt-3 flex flex-wrap items-center gap-4">
@@ -90,7 +90,7 @@ export default function Reminders({ items, startKey, today }: Props) {
 
           <div role="tablist" aria-label="받는 방법" className="mt-5 inline-flex rounded-xl bg-fog p-1">
             {([["calendar", "휴대폰 캘린더"], ["push", "웹 알림"]] as const).map(([k, l]) => (
-              <button key={k} type="button" role="tab" aria-selected={how === k} onClick={() => setHow(k)} className={`rounded-lg px-3.5 py-1.5 text-[13.5px] font-semibold ${how === k ? "bg-white text-ink shadow-sm" : "text-steel"}`}>
+              <button key={k} type="button" role="tab" aria-selected={how === k} onClick={() => setHow(k)} className={`rounded-lg px-3.5 py-1.5 text-[15px] font-semibold ${how === k ? "bg-white text-ink shadow-sm" : "text-steel"}`}>
                 {l}
               </button>
             ))}
@@ -103,7 +103,7 @@ export default function Reminders({ items, startKey, today }: Props) {
                 {extra > 0 && `과 점검·재구매 날 ${extra}개`}를 캘린더에 넣습니다. 알림은 캘린더 앱이 보내서 로그인이나 알림 허용이 따로 필요 없습니다.
               </p>
               {!none && (
-                <ul className="mt-3 space-y-1 rounded-xl bg-fog px-4 py-3 text-[13px] text-steel">
+                <ul className="mt-3 space-y-1 rounded-xl bg-fog px-4 py-3 text-[15px] text-steel">
                   {t.am && <li><b className="text-ink">{label(t.am)}</b> 아침 루틴: {stepsFor(items, "am").map((x) => x.replace(/^\d+\. /, "")).join(" → ")}</li>}
                   {t.pm && <li><b className="text-ink">{label(t.pm)}</b> 저녁 루틴: {stepsFor(items, "pm").map((x) => x.replace(/^\d+\. /, "")).join(" → ")}</li>}
                 </ul>
@@ -112,21 +112,21 @@ export default function Reminders({ items, startKey, today }: Props) {
                 <p className="mt-3 text-steel">아침이나 저녁 중 하나는 골라야 일정을 만들 수 있습니다.</p>
               ) : (
                 <div className="mt-4 flex flex-wrap gap-2">
-                  <button type="button" onClick={downloadIcs} className="btn-primary h-10 px-4 text-[14px]">아이폰·삼성 캘린더에 넣기</button>
+                  <button type="button" onClick={downloadIcs} className="btn-primary h-10 px-4 text-[16px]">아이폰·삼성 캘린더에 넣기</button>
                   {routineEvs.map((e) => (
-                    <a key={e.uid} href={googleLink(e)} target="_blank" rel="noopener noreferrer" onClick={() => track("calendar_add", { via: "google", which: e.uid })} className="btn h-10 px-4 text-[14px]">
+                    <a key={e.uid} href={googleLink(e)} target="_blank" rel="noopener noreferrer" onClick={() => track("calendar_add", { via: "google", which: e.uid })} className="btn h-10 px-4 text-[16px]">
                       구글 캘린더에 {e.uid.endsWith("am") ? "아침" : "저녁"} 넣기
                     </a>
                   ))}
                 </div>
               )}
-              {done && <p role="status" className="mt-3 text-[13px] text-steel">{done}</p>}
-              <p className="mt-3 text-[12.5px] text-mist">구글 캘린더는 아침·저녁 반복 일정만 넣어집니다. 점검·재구매 날까지 넣으려면 파일로 넣어 주십시오. 루틴 제품이 바뀌면 다시 넣어 주십시오.</p>
+              {done && <p role="status" className="mt-3 text-[15px] text-steel">{done}</p>}
+              <p className="mt-3 text-[14px] text-mist">구글 캘린더는 아침·저녁 반복 일정만 넣어집니다. 점검·재구매 날까지 넣으려면 파일로 넣어 주십시오. 루틴 제품이 바뀌면 다시 넣어 주십시오.</p>
             </div>
           ) : (
             <div className="mt-4">
               <PushSettings embedded amHour={hourOf(t.am, 8)} pmHour={hourOf(t.pm, 22)} />
-              <p className="mt-3 text-[12.5px] text-mist">웹 알림은 로그인과 알림 허용이 필요하고, 브라우저·기기에 따라 늦게 오거나 안 올 수 있습니다. 확실하게 받으려면 캘린더를 추천합니다.</p>
+              <p className="mt-3 text-[14px] text-mist">웹 알림은 로그인과 알림 허용이 필요하고, 브라우저·기기에 따라 늦게 오거나 안 올 수 있습니다. 확실하게 받으려면 캘린더를 추천합니다.</p>
             </div>
           )}
         </div>

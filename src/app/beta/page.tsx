@@ -54,7 +54,7 @@ export default function BetaPage() {
   return (
     <div className="page max-w-[680px] pb-12 pt-10 sm:pt-14">
       <h1 className="h1">10분 테스트, 솔직한 의견을 부탁드립니다</h1>
-      <p className="mt-3 text-[16px] leading-7 text-steel">아래 네 가지를 순서대로 해보고, 마지막에 1분 설문만 남겨 주십시오. 이름·연락처는 받지 않고, 답은 익명으로만 모읍니다.</p>
+      <p className="mt-3 text-[18px] leading-7 text-steel">아래 네 가지를 순서대로 해보고, 마지막에 1분 설문만 남겨 주십시오. 이름·연락처는 받지 않고, 답은 익명으로만 모읍니다.</p>
 
       <ol className="mt-8 space-y-3">
         {TASKS.map((x, i) => (
@@ -62,28 +62,28 @@ export default function BetaPage() {
             <input type="checkbox" checked={!!done[x.k]} onChange={() => toggle(x.k)} aria-label={`${x.t} 완료`} className="mt-1 h-5 w-5 accent-lemon-deep" />
             <div className="min-w-0 flex-1">
               <p className="font-bold"><span className="mr-1.5 text-lemon-ink">{i + 1}</span>{x.t}</p>
-              <p className="mt-0.5 text-[14px] text-steel">{x.d}</p>
+              <p className="mt-0.5 text-[16px] text-steel">{x.d}</p>
             </div>
-            <Link href={x.href} target="_blank" className="btn h-9 shrink-0 px-3 text-[13px]">열기</Link>
+            <Link href={x.href} target="_blank" className="btn h-9 shrink-0 px-3 text-[15px]">열기</Link>
           </li>
         ))}
       </ol>
 
       <section className="mt-10" aria-labelledby="sv-h">
-        <h2 id="sv-h" className="text-[22px] font-extrabold tracking-[-0.03em]">1분 설문</h2>
+        <h2 id="sv-h" className="text-[26px] font-extrabold tracking-[-0.03em]">1분 설문</h2>
         {sent ? (
-          <p role="status" className="mt-4 rounded-2xl bg-lemon-wash px-5 py-4 text-[15px]">고맙습니다. 답이 잘 들어갔습니다.</p>
+          <p role="status" className="mt-4 rounded-2xl bg-lemon-wash px-5 py-4 text-[17px]">고맙습니다. 답이 잘 들어갔습니다.</p>
         ) : (
           <div className="mt-4 space-y-6">
             {Q.map((q, i) => (
               <fieldset key={q.k}>
-                <legend className="text-[15px] font-semibold">{i + 1}. {q.t}</legend>
+                <legend className="text-[17px] font-semibold">{i + 1}. {q.t}</legend>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {(q.type === "scale" ? SCALE : q.options).map((o, j) => {
                     const v = q.type === "scale" ? j + 1 : o;
                     const on = ans[q.k] === v;
                     return (
-                      <button key={o} type="button" aria-pressed={on} onClick={() => setAns({ ...ans, [q.k]: v })} className={`rounded-full px-3 py-1.5 text-[13.5px] font-medium ${on ? "bg-lemon text-ink" : "bg-fog text-steel hover:text-ink"}`}>
+                      <button key={o} type="button" aria-pressed={on} onClick={() => setAns({ ...ans, [q.k]: v })} className={`rounded-full px-3 py-1.5 text-[15px] font-medium ${on ? "bg-lemon text-ink" : "bg-fog text-steel hover:text-ink"}`}>
                         {o}
                       </button>
                     );
@@ -92,11 +92,11 @@ export default function BetaPage() {
               </fieldset>
             ))}
             <label className="block">
-              <span className="text-[15px] font-semibold">6. 불편했거나 바라는 점 (선택)</span>
-              <textarea value={note} onChange={(e) => setNote(e.target.value)} maxLength={200} rows={3} placeholder="개인정보는 적지 말아 주십시오." className="mt-2 w-full rounded-xl border border-line p-3 text-[14px]" />
+              <span className="text-[17px] font-semibold">6. 불편했거나 바라는 점 (선택)</span>
+              <textarea value={note} onChange={(e) => setNote(e.target.value)} maxLength={200} rows={3} placeholder="개인정보는 적지 말아 주십시오." className="mt-2 w-full rounded-xl border border-line p-3 text-[16px]" />
             </label>
             <button type="button" onClick={submit} disabled={!ready} className="btn-primary h-12 px-6 disabled:opacity-40">설문 보내기</button>
-            {!ready && <p className="text-[13px] text-mist">1~5번에 모두 답하면 보낼 수 있습니다.</p>}
+            {!ready && <p className="text-[15px] text-mist">1~5번에 모두 답하면 보낼 수 있습니다.</p>}
           </div>
         )}
       </section>

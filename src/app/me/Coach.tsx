@@ -138,11 +138,11 @@ export default function Coach({ s, logs, fb, today, update }: Props) {
     <section id="coach" aria-labelledby="coach-h" className="scroll-mt-20 mt-10 overflow-hidden rounded-3xl border border-ink/10 bg-lemon-wash">
       <div className="flex flex-wrap items-start justify-between gap-3 px-6 pt-6">
         <div>
-          <p id="coach-h" className="text-[13px] font-semibold text-lemon-ink">정함 코치{fromPush && <span className="ml-2 font-normal text-steel">알림을 보고 오셨습니다. 지금 기록으로 다시 확인했습니다.</span>}</p>
-          <p className="mt-1 text-[19px] font-bold leading-snug tracking-[-0.02em]">{busy ? "오늘 기록을 보고 판단하는 중입니다" : err ? "판단하지 못했습니다" : msg?.text}</p>
-          {err && <p className="mt-1 text-[14px] text-steel">{err}</p>}
+          <p id="coach-h" className="text-[15px] font-semibold text-lemon-ink">정함 코치{fromPush && <span className="ml-2 font-normal text-steel">알림을 보고 오셨습니다. 지금 기록으로 다시 확인했습니다.</span>}</p>
+          <p className="mt-1 text-[22px] font-bold leading-snug tracking-[-0.02em]">{busy ? "오늘 기록을 보고 판단하는 중입니다" : err ? "판단하지 못했습니다" : msg?.text}</p>
+          {err && <p className="mt-1 text-[16px] text-steel">{err}</p>}
         </div>
-        <button type="button" onClick={() => run(true)} disabled={busy} className="rounded-full border border-ink/15 bg-white px-3.5 py-1.5 text-[13px] font-medium hover:border-ink disabled:opacity-50">
+        <button type="button" onClick={() => run(true)} disabled={busy} className="rounded-full border border-ink/15 bg-white px-3.5 py-1.5 text-[15px] font-medium hover:border-ink disabled:opacity-50">
           {busy ? "판단 중…" : "다시 판단하기"}
         </button>
       </div>
@@ -153,14 +153,14 @@ export default function Coach({ s, logs, fb, today, update }: Props) {
             const k = actKey(a);
             const st = done[k];
             const p = "productId" in a ? byId.get(a.productId) : undefined;
-            const box = "rounded-2xl bg-white px-4 py-3.5 text-[14.5px] leading-6";
+            const box = "rounded-2xl bg-white px-4 py-3.5 text-[16.5px] leading-6";
             const choose = (yes: string, onYes: () => void) =>
               st ? (
-                <p className="mt-2 text-[13px] font-semibold text-steel">{st === "declined" ? "다음엔 이 제안을 하지 않겠습니다" : "적용했습니다"}</p>
+                <p className="mt-2 text-[15px] font-semibold text-steel">{st === "declined" ? "다음엔 이 제안을 하지 않겠습니다" : "적용했습니다"}</p>
               ) : (
                 <div className="mt-2.5 flex gap-2">
-                  <button type="button" onClick={onYes} className="btn-primary h-9 px-3.5 text-[13.5px]">{yes}</button>
-                  <button type="button" onClick={() => mark(a, "declined")} className="h-9 rounded-lg px-3 text-[13.5px] text-steel hover:text-ink">괜찮습니다</button>
+                  <button type="button" onClick={onYes} className="btn-primary h-9 px-3.5 text-[15px]">{yes}</button>
+                  <button type="button" onClick={() => mark(a, "declined")} className="h-9 rounded-lg px-3 text-[15px] text-steel hover:text-ink">괜찮습니다</button>
                 </div>
               );
             switch (a.type) {
@@ -191,10 +191,10 @@ export default function Coach({ s, logs, fb, today, update }: Props) {
                   <li key={k} className={box}>
                     <b>{p?.name} 재구매</b>
                     <p className="text-steel">{a.reason}</p>
-                    {st ? <p className="mt-2 text-[13px] font-semibold text-steel">확인했습니다</p> : (
+                    {st ? <p className="mt-2 text-[15px] font-semibold text-steel">확인했습니다</p> : (
                       <div className="mt-2.5 flex gap-2">
-                        <a href={p ? buyUrl(p.goodsNo) : "#"} target="_blank" rel="noopener noreferrer" onClick={() => mark(a, "done")} className="btn-primary h-9 px-3.5 text-[13.5px]">올리브영에서 보기</a>
-                        <button type="button" onClick={() => mark(a, "declined")} className="h-9 rounded-lg px-3 text-[13.5px] text-steel hover:text-ink">아직은 안 합니다</button>
+                        <a href={p ? buyUrl(p.goodsNo) : "#"} target="_blank" rel="noopener noreferrer" onClick={() => mark(a, "done")} className="btn-primary h-9 px-3.5 text-[15px]">올리브영에서 보기</a>
+                        <button type="button" onClick={() => mark(a, "declined")} className="h-9 rounded-lg px-3 text-[15px] text-steel hover:text-ink">아직은 안 합니다</button>
                       </div>
                     )}
                   </li>
@@ -211,7 +211,7 @@ export default function Coach({ s, logs, fb, today, update }: Props) {
                   <li key={k} className={box}>
                     <b>{p?.name} 4주 후기</b>
                     <p className="text-steel">써본 결과를 남기면 같은 피부 타입 남자들에게 보여줍니다.</p>
-                    {st ? null : <a href="#review" onClick={() => mark(a, "done")} className="mt-2 inline-block text-[13.5px] font-semibold underline underline-offset-4">후기 남기러 가기</a>}
+                    {st ? null : <a href="#review" onClick={() => mark(a, "done")} className="mt-2 inline-block text-[15px] font-semibold underline underline-offset-4">후기 남기러 가기</a>}
                   </li>
                 );
               default:
@@ -223,13 +223,13 @@ export default function Coach({ s, logs, fb, today, update }: Props) {
 
       {res && (
         <details className="group mt-4 border-t border-ink/10 bg-white/50 px-6 py-4">
-          <summary className="cursor-pointer list-none text-[13px] font-semibold text-steel">
+          <summary className="cursor-pointer list-none text-[15px] font-semibold text-steel">
             코치가 판단한 과정 보기 <span className="font-normal">({res.mode === "llm" ? `AI ${res.model ?? ""}` : "규칙 기반"}, {res.steps.length}단계)</span>
           </summary>
-          <ol className="mt-3 space-y-2 text-[13.5px]">
+          <ol className="mt-3 space-y-2 text-[15px]">
             {res.steps.map((st, i) => (
               <li key={i} className="grid grid-cols-[44px_1fr] gap-2">
-                <span className="text-[12px] font-bold text-lemon-ink">{STEP_LABEL[st.kind]}</span>
+                <span className="text-[13.5px] font-bold text-lemon-ink">{STEP_LABEL[st.kind]}</span>
                 <span>
                   <span className="font-medium">{st.title}</span>
                   {st.detail && <span className="block text-steel">{st.detail}</span>}

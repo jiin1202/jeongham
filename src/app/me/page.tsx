@@ -43,7 +43,7 @@ function Stars({ value, onChange, label }: { value: number; onChange: (v: number
   return (
     <div role="radiogroup" aria-label={label} className="flex gap-1">
       {[1, 2, 3, 4, 5].map((n) => (
-        <button key={n} type="button" role="radio" aria-checked={value === n} aria-label={`${n}점`} onClick={() => onChange(n)} className={`h-9 w-9 rounded-lg text-[15px] font-bold ${n <= value ? "bg-lemon-deep text-ink" : "bg-white text-mist ring-1 ring-line hover:text-ink"}`}>
+        <button key={n} type="button" role="radio" aria-checked={value === n} aria-label={`${n}점`} onClick={() => onChange(n)} className={`h-9 w-9 rounded-lg text-[17px] font-bold ${n <= value ? "bg-lemon-deep text-ink" : "bg-white text-mist ring-1 ring-line hover:text-ink"}`}>
           {n}
         </button>
       ))}
@@ -176,12 +176,12 @@ export default function MePage() {
   return (
     <div className="page max-w-[760px] pb-10 pt-10 sm:pt-14">
       {cloudEnabled && !user && (
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-fog px-5 py-4 text-[14px]">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-fog px-5 py-4 text-[16px]">
           <span>지금 기록은 이 브라우저에만 있습니다. 로그인하면 폰과 PC에서 이어서 볼 수 있습니다.</span>
           <Link href="/login/" className="font-semibold underline underline-offset-4">로그인</Link>
         </div>
       )}
-      <p className="text-[15px] text-steel">{skinTypeLabel[skinTypeOf(s.answers)]} 피부 루틴, {daysIn + 1}일째</p>
+      <p className="text-[17px] text-steel">{skinTypeLabel[skinTypeOf(s.answers)]} 피부 루틴, {daysIn + 1}일째</p>
       <h1 className="h1 mt-2">{streak > 0 ? `내 루틴, ${streak}일째 이어가는 중입니다` : "내 루틴, 오늘부터 시작합니다"}</h1>
 
       <section className="mt-8 grid grid-cols-2 gap-3">
@@ -189,8 +189,8 @@ export default function MePage() {
           const on = !!todayCheck[k];
           return (
             <button key={k} type="button" aria-pressed={on} onClick={() => toggle(k)} className={`rounded-2xl border p-5 text-left transition-colors ${on ? "border-lemon-deep bg-lemon-wash" : "border-line hover:border-ink"}`}>
-              <span className="block text-[14px] text-steel">{k === "am" ? "오늘 아침" : "오늘 저녁"}</span>
-              <span className={`mt-1 block text-[20px] font-bold ${on ? "text-lemon-ink" : ""}`}>{on ? "발랐습니다" : "아직입니다"}</span>
+              <span className="block text-[16px] text-steel">{k === "am" ? "오늘 아침" : "오늘 저녁"}</span>
+              <span className={`mt-1 block text-[24px] font-bold ${on ? "text-lemon-ink" : ""}`}>{on ? "발랐습니다" : "아직입니다"}</span>
             </button>
           );
         })}
@@ -203,7 +203,7 @@ export default function MePage() {
           return (
             <li key={k} className="text-center">
               <div className={`mx-auto h-9 w-full rounded-lg ${n === 2 ? "bg-lemon-deep" : n === 1 ? "bg-lemon-deep/40" : "bg-fog"}`} title={`${fmt(d)} ${n}/2`} />
-              <span className="mt-1 block text-[11.5px] text-mist">{"일월화수목금토"[d.getDay()]}</span>
+              <span className="mt-1 block text-[13px] text-mist">{"일월화수목금토"[d.getDay()]}</span>
             </li>
           );
         })}
@@ -217,13 +217,13 @@ export default function MePage() {
       {note && (
         <section className="mt-8 rounded-2xl border border-line p-5" aria-labelledby="note-h">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 id="note-h" className="text-[17px] font-bold">상담에서 정한 할 일</h2>
-            <span className="text-[12.5px] text-mist">{note.at.slice(5).replace("-", "월 ")}일 상담</span>
+            <h2 id="note-h" className="text-[19.5px] font-bold">상담에서 정한 할 일</h2>
+            <span className="text-[14px] text-mist">{note.at.slice(5).replace("-", "월 ")}일 상담</span>
           </div>
-          {note.doctor && <p className="mt-2 rounded-xl bg-rose-wash px-4 py-2.5 text-[14px] text-rose">진료가 먼저입니다: {note.doctor}</p>}
-          <ol className="mt-2 list-decimal space-y-1 pl-5 text-[14px] leading-6">{note.doNow.map((x) => <li key={x}>{x}</li>)}</ol>
-          <p className="mt-2 text-[13.5px] text-steel">{note.watch}</p>
-          <div className="mt-3 flex gap-3 text-[13px] font-semibold">
+          {note.doctor && <p className="mt-2 rounded-xl bg-rose-wash px-4 py-2.5 text-[16px] text-rose">진료가 먼저입니다: {note.doctor}</p>}
+          <ol className="mt-2 list-decimal space-y-1 pl-5 text-[16px] leading-6">{note.doNow.map((x) => <li key={x}>{x}</li>)}</ol>
+          <p className="mt-2 text-[15px] text-steel">{note.watch}</p>
+          <div className="mt-3 flex gap-3 text-[15px] font-semibold">
             <Link href="/counsel/" className="underline underline-offset-4">다시 상담하기</Link>
             <button type="button" onClick={() => { saveCounselNote(null); setNote(null); }} className="text-steel hover:text-ink">다 했습니다, 지우기</button>
           </div>
@@ -237,17 +237,17 @@ export default function MePage() {
       <section className="mt-14" aria-labelledby="plan-h">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 id="plan-h" className="text-[20px] font-bold tracking-[-0.02em]">4주 플랜</h2>
-            <p className="mt-1 text-[14px] text-steel">
+            <h2 id="plan-h" className="text-[24px] font-bold tracking-[-0.02em]">4주 플랜</h2>
+            <p className="mt-1 text-[16px] text-steel">
               {plan.done ? "4주를 다 채웠습니다. 써본 결과를 남겨 주십시오." : `${plan.current}주차입니다. 효과는 4주 써본 뒤에 판단합니다.`}
             </p>
           </div>
           {plan.goal ? (
-            <button type="button" onClick={() => { setGoalDraft({ date: s.goal!.date, label: s.goal!.label }); setGoalOpen((v) => !v); }} className="rounded-full bg-ink px-3.5 py-1.5 text-[13.5px] font-bold text-white">
+            <button type="button" onClick={() => { setGoalDraft({ date: s.goal!.date, label: s.goal!.label }); setGoalOpen((v) => !v); }} className="rounded-full bg-ink px-3.5 py-1.5 text-[15px] font-bold text-white">
               {plan.goal.label} {plan.goal.dLeft > 0 ? `D-${plan.goal.dLeft}` : plan.goal.dLeft === 0 ? "D-DAY" : "지났습니다"}
             </button>
           ) : (
-            <button type="button" onClick={() => setGoalOpen((v) => !v)} className="rounded-full border border-line px-3.5 py-1.5 text-[13.5px] font-medium hover:border-ink">
+            <button type="button" onClick={() => setGoalOpen((v) => !v)} className="rounded-full border border-line px-3.5 py-1.5 text-[15px] font-medium hover:border-ink">
               중요한 날 정하기
             </button>
           )}
@@ -255,25 +255,25 @@ export default function MePage() {
 
         {goalOpen && (
           <div className="mt-4 flex flex-wrap items-end gap-3 rounded-2xl bg-fog p-4">
-            <label className="text-[13px] font-semibold">
+            <label className="text-[15px] font-semibold">
               무슨 날입니까?
-              <select value={goalDraft.label} onChange={(e) => setGoalDraft({ ...goalDraft, label: e.target.value })} className="mt-1 block h-10 rounded-lg border border-line bg-white px-3 text-[14px] font-normal">
+              <select value={goalDraft.label} onChange={(e) => setGoalDraft({ ...goalDraft, label: e.target.value })} className="mt-1 block h-10 rounded-lg border border-line bg-white px-3 text-[16px] font-normal">
                 {["면접", "발표", "소개팅", "촬영", "졸업식", "여행"].map((x) => <option key={x}>{x}</option>)}
               </select>
             </label>
-            <label className="text-[13px] font-semibold">
+            <label className="text-[15px] font-semibold">
               날짜
-              <input type="date" value={goalDraft.date} min={t} onChange={(e) => setGoalDraft({ ...goalDraft, date: e.target.value })} className="mt-1 block h-10 rounded-lg border border-line bg-white px-3 text-[14px] font-normal" />
+              <input type="date" value={goalDraft.date} min={t} onChange={(e) => setGoalDraft({ ...goalDraft, date: e.target.value })} className="mt-1 block h-10 rounded-lg border border-line bg-white px-3 text-[16px] font-normal" />
             </label>
-            <button type="button" onClick={saveGoal} disabled={!goalDraft.date} className="btn-primary h-10 px-4 text-[14px] disabled:opacity-40">저장</button>
+            <button type="button" onClick={saveGoal} disabled={!goalDraft.date} className="btn-primary h-10 px-4 text-[16px] disabled:opacity-40">저장</button>
             {s.goal && (
-              <button type="button" onClick={() => { update({ ...s, goal: undefined }); setGoalOpen(false); }} className="h-10 px-2 text-[13.5px] text-steel underline underline-offset-4">지우기</button>
+              <button type="button" onClick={() => { update({ ...s, goal: undefined }); setGoalOpen(false); }} className="h-10 px-2 text-[15px] text-steel underline underline-offset-4">지우기</button>
             )}
           </div>
         )}
 
         {plan.goal?.freeze && (
-          <p className="mt-4 rounded-2xl bg-amber-wash px-5 py-4 text-[14px] leading-6">
+          <p className="mt-4 rounded-2xl bg-amber-wash px-5 py-4 text-[16px] leading-6">
             <b>{plan.goal.label}까지 일주일도 안 남았습니다.</b> 지금부터는 새 제품을 시작하지 말고, 쓰던 그대로 갑니다. 처음 쓰는 제품이 하필 그날 안 맞으면 되돌릴 시간이 없습니다.
           </p>
         )}
@@ -284,15 +284,15 @@ export default function MePage() {
             const past = w.n < plan.current || plan.done;
             return (
               <li key={w.n} className={`rounded-2xl border p-5 ${now ? "border-ink bg-lemon-wash" : "border-line"} ${!now && !past ? "opacity-60" : ""}`}>
-                <p className="text-[12.5px] font-semibold text-lemon-ink">{w.n}주차{now ? ", 지금" : ""}</p>
-                <p className="mt-0.5 text-[16px] font-bold">{w.title}</p>
-                <ul className="mt-3 space-y-1.5 text-[14px]">
+                <p className="text-[14px] font-semibold text-lemon-ink">{w.n}주차{now ? ", 지금" : ""}</p>
+                <p className="mt-0.5 text-[18px] font-bold">{w.title}</p>
+                <ul className="mt-3 space-y-1.5 text-[16px]">
                   {w.tasks.map((k) => (
                     <li key={k.text} className="flex gap-2">
                       {k.done === undefined ? (
                         <span aria-hidden className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-lemon-deep mx-[5px]" />
                       ) : (
-                        <span aria-hidden className={`mt-[3px] grid h-4 w-4 shrink-0 place-items-center rounded-[5px] text-[10px] ${k.done ? "bg-ink text-white" : "border border-mist/60"}`}>{k.done ? "✓" : ""}</span>
+                        <span aria-hidden className={`mt-[3px] grid h-4 w-4 shrink-0 place-items-center rounded-[5px] text-[12px] ${k.done ? "bg-ink text-white" : "border border-mist/60"}`}>{k.done ? "✓" : ""}</span>
                       )}
                       <span className={k.done ? "text-steel line-through decoration-mist" : ""}>
                         {k.href ? <Link href={k.href} className="underline decoration-line underline-offset-4 hover:decoration-ink">{k.text}</Link> : k.text}
@@ -301,15 +301,15 @@ export default function MePage() {
                     </li>
                   ))}
                 </ul>
-                {w.note && now && <p className="mt-3 text-[12.5px] leading-5 text-steel">{w.note}</p>}
+                {w.note && now && <p className="mt-3 text-[14px] leading-5 text-steel">{w.note}</p>}
               </li>
             );
           })}
         </ol>
       </section>
 
-      <h2 className="mt-14 text-[20px] font-bold tracking-[-0.02em]">다 쓰는 날</h2>
-      <p className="mt-1 text-[14px] text-steel">용량을 하루 사용량 추정치로 나눠 계산했습니다. 실제와 다를 수 있습니다.</p>
+      <h2 className="mt-14 text-[24px] font-bold tracking-[-0.02em]">다 쓰는 날</h2>
+      <p className="mt-1 text-[16px] text-steel">용량을 하루 사용량 추정치로 나눠 계산했습니다. 실제와 다를 수 있습니다.</p>
       <ul className="mt-5 divide-y divide-line border-y border-line">
         {items.map((p, i) => {
           const start = parse(s.start[p.id] ?? t);
@@ -325,22 +325,22 @@ export default function MePage() {
                 <div className="flex min-w-0 items-center gap-3">
                   <ProductThumb p={p} size={56} />
                   <div className="min-w-0">
-                  <p className="text-[13px] font-semibold text-lemon-ink">
+                  <p className="text-[15px] font-semibold text-lemon-ink">
                     {categoryLabel[p.category]}
-                    {pausedUntil && <span className="ml-2 rounded-full bg-amber-wash px-2 py-0.5 text-[12px] text-amber">{Number(pausedUntil.slice(5, 7))}월 {Number(pausedUntil.slice(8))}일까지 쉬는 중</span>}
+                    {pausedUntil && <span className="ml-2 rounded-full bg-amber-wash px-2 py-0.5 text-[13.5px] text-amber">{Number(pausedUntil.slice(5, 7))}월 {Number(pausedUntil.slice(8))}일까지 쉬는 중</span>}
                   </p>
-                  <Link href={`/p/${p.id}/`} className="block truncate text-[16px] font-bold hover:underline">
+                  <Link href={`/p/${p.id}/`} className="block truncate text-[18px] font-bold hover:underline">
                     <span className="text-steel">{p.brand}</span> {p.name}
                   </Link>
                   <FitLine p={p} className="mt-1" />
                   </div>
                 </div>
-                <p className={`shrink-0 text-[15px] font-bold tabular-nums ${left <= 7 ? "text-rose" : ""}`}>{left === 0 ? "다 썼을 때입니다" : `${left}일 남음`}</p>
+                <p className={`shrink-0 text-[17px] font-bold tabular-nums ${left <= 7 ? "text-rose" : ""}`}>{left === 0 ? "다 썼을 때입니다" : `${left}일 남음`}</p>
               </div>
               <div className="mt-3 h-1.5 rounded-full bg-fog">
                 <div className={`h-1.5 rounded-full ${left <= 7 ? "bg-rose" : "bg-lemon-deep"}`} style={{ width: `${pct}%` }} />
               </div>
-              <div className="mt-3 flex flex-wrap items-center gap-2 text-[13.5px]">
+              <div className="mt-3 flex flex-wrap items-center gap-2 text-[15px]">
                 <span className="mr-auto text-steel">예상 {fmt(end)}</span>
                 <button type="button" onClick={() => downloadIcs(p, new Date(end.getTime() - 3 * DAY))} className="rounded-lg border border-line px-3 py-1.5 font-medium hover:border-ink">캘린더에 알림 추가</button>
                 <a href={buyUrl(p.goodsNo)} target="_blank" rel="noopener noreferrer" onClick={() => { track("repurchase", { id: p.id }); update({ ...s, start: { ...s.start, [p.id]: t } }); }} className="rounded-lg bg-lemon px-3 py-1.5 font-medium text-ink hover:bg-lemon-deep">
@@ -349,35 +349,35 @@ export default function MePage() {
               </div>
               {daysIn >= 7 && daysIn < 21 && (
                 <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl bg-fog px-4 py-3">
-                  <span className="text-[13.5px] text-steel">써보니 어떻습니까?</span>
+                  <span className="text-[15px] text-steel">써보니 어떻습니까?</span>
                   <Stars label={`${p.name} 만족도`} value={fb[p.id]?.rating ?? 0} onChange={(v) => rateFb(p.id, v)} />
                 </div>
               )}
               {daysIn >= 21 && (
                 <div id={i === 0 ? "review" : undefined} className="mt-4 scroll-mt-24 rounded-xl bg-fog px-4 py-4">
-                  <p className="text-[14px] font-bold">{fb[p.id]?.sent ? "4주 후기를 남겼습니다" : "4주 써본 결과를 남겨 주십시오"}</p>
-                  <p className="mt-0.5 text-[12.5px] text-steel">{skinTypeLabel[skinTypeOf(s.answers)]} 피부라는 것만 같이 집계됩니다. 이름이나 연락처는 보내지 않습니다.</p>
+                  <p className="text-[16px] font-bold">{fb[p.id]?.sent ? "4주 후기를 남겼습니다" : "4주 써본 결과를 남겨 주십시오"}</p>
+                  <p className="mt-0.5 text-[14px] text-steel">{skinTypeLabel[skinTypeOf(s.answers)]} 피부라는 것만 같이 집계됩니다. 이름이나 연락처는 보내지 않습니다.</p>
                   <div className="mt-3 flex flex-wrap items-center gap-3">
-                    <span className="w-24 text-[13.5px] text-steel">만족도</span>
+                    <span className="w-24 text-[15px] text-steel">만족도</span>
                     <Stars label={`${p.name} 만족도`} value={fb[p.id]?.rating ?? 0} onChange={(v) => setReview(p.id, { rating: v })} />
                   </div>
                   <div className="mt-2 flex flex-wrap items-center gap-2">
-                    <span className="w-24 text-[13.5px] text-steel">고민은 무엇입니까?</span>
+                    <span className="w-24 text-[15px] text-steel">고민은 무엇입니까?</span>
                     {([["better", "좋아졌습니다"], ["same", "그대로입니다"], ["worse", "나빠졌습니다"]] as const).map(([v, l]) => (
-                      <button key={v} type="button" aria-pressed={fb[p.id]?.change === v} onClick={() => setReview(p.id, { change: v })} className={`h-9 rounded-lg px-3 text-[13.5px] font-medium ${fb[p.id]?.change === v ? "bg-ink text-white" : "bg-white hover:bg-lemon-wash"}`}>{l}</button>
+                      <button key={v} type="button" aria-pressed={fb[p.id]?.change === v} onClick={() => setReview(p.id, { change: v })} className={`h-9 rounded-lg px-3 text-[15px] font-medium ${fb[p.id]?.change === v ? "bg-ink text-white" : "bg-white hover:bg-lemon-wash"}`}>{l}</button>
                     ))}
                   </div>
                   <div className="mt-2 flex flex-wrap items-center gap-2">
-                    <span className="w-24 text-[13.5px] text-steel">다시 구매하시겠습니까?</span>
+                    <span className="w-24 text-[15px] text-steel">다시 구매하시겠습니까?</span>
                     {([[true, "네"], [false, "아니요"]] as const).map(([v, l]) => (
-                      <button key={l} type="button" aria-pressed={fb[p.id]?.again === v} onClick={() => setReview(p.id, { again: v })} className={`h-9 rounded-lg px-3 text-[13.5px] font-medium ${fb[p.id]?.again === v ? "bg-ink text-white" : "bg-white hover:bg-lemon-wash"}`}>{l}</button>
+                      <button key={l} type="button" aria-pressed={fb[p.id]?.again === v} onClick={() => setReview(p.id, { again: v })} className={`h-9 rounded-lg px-3 text-[15px] font-medium ${fb[p.id]?.again === v ? "bg-ink text-white" : "bg-white hover:bg-lemon-wash"}`}>{l}</button>
                     ))}
                   </div>
                   <button
                     type="button"
                     disabled={!fb[p.id]?.rating || !fb[p.id]?.change || fb[p.id]?.again === undefined}
                     onClick={() => sendReview(p.id)}
-                    className="btn-primary mt-3 h-10 px-4 text-[14px] disabled:opacity-40"
+                    className="btn-primary mt-3 h-10 px-4 text-[16px] disabled:opacity-40"
                   >
                     {fb[p.id]?.sent ? "후기 고쳐서 다시 보내기" : "후기 보내기"}
                   </button>
@@ -387,9 +387,9 @@ export default function MePage() {
           );
         })}
       </ul>
-      {daysIn < 7 && <p className="mt-3 text-[13px] text-mist">일주일 써본 뒤에 제품별 만족도를, 3주가 지나면 4주 후기를 남길 수 있습니다. 남긴 후기는 같은 피부 타입 남자들에게 보여줍니다.</p>}
+      {daysIn < 7 && <p className="mt-3 text-[15px] text-mist">일주일 써본 뒤에 제품별 만족도를, 3주가 지나면 4주 후기를 남길 수 있습니다. 남긴 후기는 같은 피부 타입 남자들에게 보여줍니다.</p>}
       {sentMsg && (
-        <p role="status" className="fixed bottom-6 left-1/2 z-40 w-[min(92vw,420px)] -translate-x-1/2 rounded-2xl bg-ink px-4 py-3 text-center text-[14px] leading-6 text-white">{sentMsg}</p>
+        <p role="status" className="fixed bottom-6 left-1/2 z-40 w-[min(92vw,420px)] -translate-x-1/2 rounded-2xl bg-ink px-4 py-3 text-center text-[16px] leading-6 text-white">{sentMsg}</p>
       )}
 
       <div className="mt-10 flex flex-wrap gap-2">
@@ -398,7 +398,7 @@ export default function MePage() {
         {!confirmReset ? (
           <button type="button" onClick={() => setConfirmReset(true)} className="btn px-4 text-steel hover:text-rose">루틴 지우기</button>
         ) : (
-          <span className="flex items-center gap-2 text-[14px]">
+          <span className="flex items-center gap-2 text-[16px]">
             체크 기록까지 지워집니다.
             <button type="button" onClick={() => { clearSaved(); setS(null); }} className="rounded-lg bg-rose px-3 py-2 font-semibold text-white">지우기</button>
             <button type="button" onClick={() => setConfirmReset(false)} className="rounded-lg px-3 py-2 text-steel">취소</button>

@@ -27,7 +27,7 @@ export default function HeroExample({ slides }: { slides: HeroSlide[] }) {
 
   return (
     <div className="relative overflow-hidden rounded-[28px] bg-white text-ink shadow-[0_28px_70px_-18px_rgba(0,0,0,0.6)]" aria-label="추천 예시">
-      <div className="flex items-center justify-between bg-lemon px-6 py-3 text-[12.5px] font-bold">
+      <div className="flex items-center justify-between bg-lemon px-6 py-3 text-[14px] font-bold">
         <span className="inline-flex items-center gap-1.5">
           <span className="h-2 w-2 animate-pulse rounded-full bg-ink" aria-hidden="true" />
           실제 엔진이 정한 루틴 예시
@@ -39,10 +39,10 @@ export default function HeroExample({ slides }: { slides: HeroSlide[] }) {
       </div>
 
       <div key={i} className="hero-swap p-6 sm:p-7">
-        <p className="text-[13px] font-bold text-steel">{s.label}</p>
+        <p className="text-[15px] font-bold text-steel">{s.label}</p>
         <div className="mt-1 flex items-end justify-between gap-4">
           <p className="text-[34px] font-extrabold tabular-nums leading-none tracking-[-0.04em]">{s.total.toLocaleString()}원</p>
-          <span className="rounded-full bg-fog px-3 py-1 text-[12px] font-bold text-steel">구매 순서대로</span>
+          <span className="rounded-full bg-fog px-3 py-1 text-[13.5px] font-bold text-steel">구매 순서대로</span>
         </div>
         <div className="mt-5">{s.list}</div>
       </div>

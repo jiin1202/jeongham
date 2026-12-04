@@ -27,7 +27,7 @@ body {
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-[14px] px-5 h-12 text-[15px] font-bold transition-colors disabled:opacity-40 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 rounded-[14px] px-5 h-12 text-[17px] font-bold transition-colors disabled:opacity-40 disabled:cursor-not-allowed;
   }
   .btn-primary {
     @apply btn bg-lemon text-ink hover:bg-lemon-deep;
@@ -65,7 +65,7 @@ body {
 /* 페이지 맨 위 제목(모든 페이지 같은 크기·굵기) */
 @layer components {
   .h1 {
-    @apply text-[30px] font-extrabold leading-[1.2] tracking-[-0.04em] sm:text-[38px];
+    @apply text-[35px] font-extrabold leading-[1.2] tracking-[-0.04em] sm:text-[38px];
   }
 }
 

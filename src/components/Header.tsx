@@ -19,7 +19,7 @@ export function Logo({ className = "" }: { className?: string }) {
         <rect width="30" height="30" rx="9" fill="#FFE347" />
         <path d="M8 15.5l4.6 4.6L22 10" fill="none" stroke="#1C2430" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <span className="text-[22px] font-extrabold leading-none tracking-[-0.05em]">정함</span>
+      <span className="text-[26px] font-extrabold leading-none tracking-[-0.05em]">정함</span>
     </span>
   );
 }
@@ -43,7 +43,7 @@ export default function Header() {
     };
   }, []);
   const on = (h: string) => (h === "/" ? path === "/" : !!path?.startsWith(h));
-  const tab = (active: boolean) => `flex items-center gap-1 rounded-lg px-3 py-2 text-[14.5px] ${active ? "font-bold text-ink" : "text-steel hover:text-ink"}`;
+  const tab = (active: boolean) => `flex items-center gap-1 rounded-lg px-3 py-2 text-[16.5px] ${active ? "font-bold text-ink" : "text-steel hover:text-ink"}`;
   return (
     <header ref={bar} className="sticky top-0 z-30 border-b border-line/70 bg-white/95 backdrop-blur">
       <div className="page flex h-14 items-center justify-between sm:h-16">
@@ -72,8 +72,8 @@ export default function Header() {
                             <Icon d={m.icon} />
                           </span>
                           <span>
-                            <span className="block text-[15px] font-bold">{m.label}</span>
-                            <span className="block text-[13px] leading-5 text-steel">{m.desc}</span>
+                            <span className="block text-[17px] font-bold">{m.label}</span>
+                            <span className="block text-[15px] leading-5 text-steel">{m.desc}</span>
                           </span>
                         </Link>
                       </li>
@@ -84,7 +84,7 @@ export default function Header() {
             ))}
             {direct.map((n) =>
               n.href === "/plus" ? (
-                <Link key={n.href} href={n.href} className={`ml-1 flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[14px] font-extrabold ${on(n.href) ? "bg-ink text-lemon" : "bg-lemon text-ink hover:bg-lemon-deep"}`}>
+                <Link key={n.href} href={n.href} className={`ml-1 flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[16px] font-extrabold ${on(n.href) ? "bg-ink text-lemon" : "bg-lemon text-ink hover:bg-lemon-deep"}`}>
                   <span aria-hidden="true">★</span>
                   {n.label}
                 </Link>
@@ -96,7 +96,7 @@ export default function Header() {
             )}
           </nav>
         </div>
-        <div className="flex items-center gap-1 text-[14px]">
+        <div className="flex items-center gap-1 text-[16px]">
           <Link href="/my" aria-label={MY_NAME} className={`flex items-center gap-1.5 rounded-full border-2 py-1 pl-1 pr-1 font-bold sm:pr-3.5 ${on("/my") ? "border-ink bg-ink text-white" : "border-line text-ink hover:border-ink"}`}>
             <Avatar src={profile.avatar} name={profile.nickname} size={28} />
             <span className="hidden max-w-[110px] truncate sm:inline">{profile.nickname ?? MY_NAME}</span>
@@ -121,7 +121,7 @@ export default function Header() {
         <div className="page max-h-[calc(100vh-56px)] overflow-y-auto border-t border-line/70 pb-5 pt-3 sm:hidden">
           {GROUPS.map((g) => (
             <section key={g.id} className="mb-3">
-              <h2 className="px-1 pb-1.5 text-[12px] font-bold text-mist">{g.label}</h2>
+              <h2 className="px-1 pb-1.5 text-[13.5px] font-bold text-mist">{g.label}</h2>
               <ul className="grid gap-1">
                 {g.items.map((m) => (
                   <li key={m.href}>
@@ -130,8 +130,8 @@ export default function Header() {
                         <Icon d={m.icon} />
                       </span>
                       <span>
-                        <span className="block text-[15.5px] font-bold leading-tight">{m.label}</span>
-                        <span className="block text-[12.5px] text-steel">{m.desc}</span>
+                        <span className="block text-[17.5px] font-bold leading-tight">{m.label}</span>
+                        <span className="block text-[14px] text-steel">{m.desc}</span>
                       </span>
                     </Link>
                   </li>
@@ -140,11 +140,11 @@ export default function Header() {
             </section>
           ))}
           <section>
-            <h2 className="px-1 pb-1.5 text-[12px] font-bold text-mist">바로가기</h2>
+            <h2 className="px-1 pb-1.5 text-[13.5px] font-bold text-mist">바로가기</h2>
             <ul className="grid grid-cols-2 gap-2">
               {[home, { href: "/my", label: MY_NAME, desc: "", icon: "M12 12a4 4 0 100-8 4 4 0 000 8zM5 20a7 7 0 0114 0" }, ...direct, ...(cloudEnabled ? [{ href: "/login", label: user ? "계정" : "로그인", desc: "", icon: "M12 12a4 4 0 100-8 4 4 0 000 8zM5 20a7 7 0 0114 0" }] : [])].map((n) => (
                 <li key={n.href}>
-                  <Link href={n.href} className={`flex items-center gap-2 rounded-xl border-2 px-3 py-3 text-[15px] font-bold ${n.href === "/plus" ? "border-lemon-deep bg-lemon" : on(n.href) ? "border-ink" : "border-line"}`}>
+                  <Link href={n.href} className={`flex items-center gap-2 rounded-xl border-2 px-3 py-3 text-[17px] font-bold ${n.href === "/plus" ? "border-lemon-deep bg-lemon" : on(n.href) ? "border-ink" : "border-line"}`}>
                     <Icon d={n.icon} className="shrink-0" />
                     {n.label}
                   </Link>

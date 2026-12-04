@@ -32,14 +32,14 @@ function Dist({ title, data, label }: { title: string; data: Record<string, numb
   const total = rows.reduce((s, [, v]) => s + v, 0) || 1;
   return (
     <div className="rounded-2xl border border-line p-5">
-      <h3 className="text-[15px] font-bold">{title}</h3>
+      <h3 className="text-[17px] font-bold">{title}</h3>
       {rows.length === 0 ? (
-        <p className="mt-3 text-[13px] text-mist">아직 데이터가 없습니다.</p>
+        <p className="mt-3 text-[15px] text-mist">아직 데이터가 없습니다.</p>
       ) : (
         <ul className="mt-4 space-y-2.5">
           {rows.map(([k, v]) => (
             <li key={k}>
-              <div className="flex justify-between text-[13.5px]">
+              <div className="flex justify-between text-[15px]">
                 <span>{label(k)}</span>
                 <span className="tabular-nums text-steel">{v} ({Math.round((v / total) * 100)}%)</span>
               </div>
@@ -83,13 +83,13 @@ function SummaryMaker() {
   };
   return (
     <section className="mt-12" aria-labelledby="sum-h">
-      <h2 id="sum-h" className="text-[20px] font-extrabold tracking-[-0.03em]">제품 한 줄 요약</h2>
-      <p className="mt-1 text-[13px] text-steel">성분 분석 데이터만 근거로 GPT가 쓰고, 치료·미백·최상급 같은 표현이 들어가면 버립니다.</p>
+      <h2 id="sum-h" className="text-[24px] font-extrabold tracking-[-0.03em]">제품 한 줄 요약</h2>
+      <p className="mt-1 text-[15px] text-steel">성분 분석 데이터만 근거로 GPT가 쓰고, 치료·미백·최상급 같은 표현이 들어가면 버립니다.</p>
       <div className="mt-3 flex flex-wrap gap-2">
-        <button type="button" onClick={() => run(true)} className="btn-primary h-10 px-4 text-[14px]">빠진 것만 만들기</button>
-        <button type="button" onClick={() => run(false)} className="btn h-10 px-4 text-[14px]">전부 다시 만들기</button>
+        <button type="button" onClick={() => run(true)} className="btn-primary h-10 px-4 text-[16px]">빠진 것만 만들기</button>
+        <button type="button" onClick={() => run(false)} className="btn h-10 px-4 text-[16px]">전부 다시 만들기</button>
       </div>
-      {state && <p role="status" className="mt-2 text-[13px] text-steel">{state.done}/{state.total} 진행, 사용 {state.ok}개, 버림 {state.dropped}개{state.err ? `, 오류: ${state.err}` : ""}</p>}
+      {state && <p role="status" className="mt-2 text-[15px] text-steel">{state.done}/{state.total} 진행, 사용 {state.ok}개, 버림 {state.dropped}개{state.err ? `, 오류: ${state.err}` : ""}</p>}
     </section>
   );
 }
@@ -121,9 +121,9 @@ function ImageMaker() {
   };
   return (
     <section className="mt-12" aria-labelledby="img-h">
-      <h2 id="img-h" className="text-[20px] font-extrabold tracking-[-0.03em]">사이트 이미지 만들기</h2>
-      <p className="mt-1 text-[13px] text-steel">OpenAI 이미지 모델로 만들고 사이트에 바로 반영됩니다. 실존 브랜드·로고·글자, 효과를 보여주는 비포·애프터는 만들지 않습니다. 사이트에는 “AI로 만든 이미지”로 표시됩니다.</p>
-      <label className="mt-3 flex items-center gap-2 text-[13.5px]">
+      <h2 id="img-h" className="text-[24px] font-extrabold tracking-[-0.03em]">사이트 이미지 만들기</h2>
+      <p className="mt-1 text-[15px] text-steel">OpenAI 이미지 모델로 만들고 사이트에 바로 반영됩니다. 실존 브랜드·로고·글자, 효과를 보여주는 비포·애프터는 만들지 않습니다. 사이트에는 “AI로 만든 이미지”로 표시됩니다.</p>
+      <label className="mt-3 flex items-center gap-2 text-[15px]">
         품질
         <select value={quality} onChange={(e) => setQuality(e.target.value)} className="rounded-lg border border-line px-2 py-1">
           <option value="low">낮음(약 $0.01)</option>
@@ -135,15 +135,15 @@ function ImageMaker() {
         {VISUALS.map((v) => (
           <li key={v.name} className="rounded-2xl border border-line p-4">
             <div className="flex items-baseline justify-between gap-2">
-              <b className="text-[14.5px]">{v.where}</b>
-              <span className="text-[12px] text-mist">{v.name} · {v.size}</span>
+              <b className="text-[16.5px]">{v.where}</b>
+              <span className="text-[13.5px] text-mist">{v.name} · {v.size}</span>
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element -- 방금 만든 이미지 미리보기 */}
             <img src={ver[v.name] ?? mediaUrl(v.name)} alt="" className="mt-2 aspect-[3/2] w-full rounded-xl bg-fog object-cover" onError={(e) => (e.currentTarget.style.visibility = "hidden")} onLoad={(e) => (e.currentTarget.style.visibility = "visible")} />
-            <textarea value={prompts[v.name]} onChange={(e) => setPrompts({ ...prompts, [v.name]: e.target.value })} rows={3} className="mt-2 w-full rounded-lg border border-line p-2 text-[12px]" />
+            <textarea value={prompts[v.name]} onChange={(e) => setPrompts({ ...prompts, [v.name]: e.target.value })} rows={3} className="mt-2 w-full rounded-lg border border-line p-2 text-[13.5px]" />
             <div className="mt-2 flex items-center gap-3">
-              <button type="button" disabled={!!busy} onClick={() => make(v.name, v.size)} className="btn-primary h-9 px-3 text-[13px] disabled:opacity-50">{busy === v.name ? "만드는 중" : "만들기"}</button>
-              {msg[v.name] && <span role="status" className="text-[12.5px] text-steel">{msg[v.name]}</span>}
+              <button type="button" disabled={!!busy} onClick={() => make(v.name, v.size)} className="btn-primary h-9 px-3 text-[15px] disabled:opacity-50">{busy === v.name ? "만드는 중" : "만들기"}</button>
+              {msg[v.name] && <span role="status" className="text-[14px] text-steel">{msg[v.name]}</span>}
             </div>
           </li>
         ))}
@@ -159,7 +159,7 @@ function CounselStats() {
   useEffect(() => {
     supabase?.rpc("counsel_stats_summary").then(({ data, error }) => (error ? setErr(true) : setC(data as CS)));
   }, []);
-  if (err) return <p className="mt-10 text-[13px] text-steel">고민 상담 통계를 불러오지 못했습니다.</p>;
+  if (err) return <p className="mt-10 text-[15px] text-steel">고민 상담 통계를 불러오지 못했습니다.</p>;
   if (!c) return null;
   const pct = (x: number | null) => (x == null ? "-" : `${Math.round(x * 100)}%`);
   // gpt-5.4-mini 단가: 입력 $0.75, 출력 $4.50 / 100만 토큰
@@ -177,17 +177,17 @@ function CounselStats() {
   const cons = Object.entries(c.concerns).sort((a, b) => b[1] - a[1]);
   return (
     <section className="mt-12" aria-labelledby="cs-h">
-      <h2 id="cs-h" className="text-[20px] font-extrabold tracking-[-0.03em]">고민 상담</h2>
-      <p className="mt-1 text-[13px] text-steel">대화 내용과 사용자 정보는 저장하지 않고, 숫자와 고민 분류만 익명으로 모읍니다.</p>
+      <h2 id="cs-h" className="text-[24px] font-extrabold tracking-[-0.03em]">고민 상담</h2>
+      <p className="mt-1 text-[15px] text-steel">대화 내용과 사용자 정보는 저장하지 않고, 숫자와 고민 분류만 익명으로 모읍니다.</p>
       <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {rows.map(([k, v]) => (
           <div key={k} className="rounded-2xl border border-line p-4">
-            <dt className="text-[12.5px] text-steel">{k}</dt>
-            <dd className="mt-1 text-[18px] font-bold tabular-nums">{v}</dd>
+            <dt className="text-[14px] text-steel">{k}</dt>
+            <dd className="mt-1 text-[21px] font-bold tabular-nums">{v}</dd>
           </div>
         ))}
       </dl>
-      {cons.length > 0 && <p className="mt-3 text-[13.5px] text-steel">많이 나온 고민: {cons.map(([k, n]) => `${CONCERN_KO[k] ?? k} ${n}`).join(", ")}</p>}
+      {cons.length > 0 && <p className="mt-3 text-[15px] text-steel">많이 나온 고민: {cons.map(([k, n]) => `${CONCERN_KO[k] ?? k} ${n}`).join(", ")}</p>}
     </section>
   );
 }
@@ -219,13 +219,13 @@ function AutoRunTest() {
   };
   return (
     <section className="mt-10 rounded-2xl border border-line p-5">
-      <h2 className="text-[17px] font-bold tracking-[-0.02em]">코치 자율 실행 시험</h2>
-      <p className="mt-1 text-[13.5px] text-steel">매일 저녁 8시에 도는 것과 같은 판단을 지금 내 계정에만 돌려봅니다. 이미 보낸 이유도 다시 판단합니다.</p>
+      <h2 className="text-[19.5px] font-bold tracking-[-0.02em]">코치 자율 실행 시험</h2>
+      <p className="mt-1 text-[15px] text-steel">매일 저녁 8시에 도는 것과 같은 판단을 지금 내 계정에만 돌려봅니다. 이미 보낸 이유도 다시 판단합니다.</p>
       <div className="mt-4 flex flex-wrap gap-2">
-        <button type="button" disabled={!!busy} onClick={() => run(true)} className="rounded-full border border-line px-4 py-2 text-[14px] font-semibold disabled:opacity-50">{busy === "dry" ? "판단하는 중…" : "판단만 해보기"}</button>
-        <button type="button" disabled={!!busy} onClick={() => run(false)} className="rounded-full bg-ink px-4 py-2 text-[14px] font-semibold text-white disabled:opacity-50">{busy === "send" ? "보내는 중…" : "나에게 알림 보내기"}</button>
+        <button type="button" disabled={!!busy} onClick={() => run(true)} className="rounded-full border border-line px-4 py-2 text-[16px] font-semibold disabled:opacity-50">{busy === "dry" ? "판단하는 중…" : "판단만 해보기"}</button>
+        <button type="button" disabled={!!busy} onClick={() => run(false)} className="rounded-full bg-ink px-4 py-2 text-[16px] font-semibold text-white disabled:opacity-50">{busy === "send" ? "보내는 중…" : "나에게 알림 보내기"}</button>
       </div>
-      {out && <p className="mt-4 whitespace-pre-line rounded-xl bg-fog p-4 text-[13.5px]">{out}</p>}
+      {out && <p className="mt-4 whitespace-pre-line rounded-xl bg-fog p-4 text-[15px]">{out}</p>}
     </section>
   );
 }
@@ -279,7 +279,7 @@ export default function AdminPage() {
   if (!local && ready && !user) {
     return (
       <div className="page max-w-[520px] py-20">
-        <h1 className="text-[28px] font-extrabold tracking-[-0.035em]">운영자 대시보드</h1>
+        <h1 className="text-[33px] font-extrabold tracking-[-0.035em]">운영자 대시보드</h1>
         <p className="mt-3 text-steel">운영자 계정으로 로그인해 주십시오.</p>
         <Link href="/login/" className="btn-primary mt-6">로그인</Link>
       </div>
@@ -305,8 +305,8 @@ export default function AdminPage() {
   return (
     <div className="page pb-10 pt-10 sm:pt-14">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h1 className="text-[30px] font-extrabold tracking-[-0.035em]">운영자 대시보드</h1>
-        {local && <span className="rounded-full bg-amber-wash px-3 py-1 text-[13px] font-semibold text-amber">로컬 모드: 이 브라우저 기록만 보입니다</span>}
+        <h1 className="text-[35px] font-extrabold tracking-[-0.035em]">운영자 대시보드</h1>
+        {local && <span className="rounded-full bg-amber-wash px-3 py-1 text-[15px] font-semibold text-amber">로컬 모드: 이 브라우저 기록만 보입니다</span>}
       </div>
 
       <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -317,8 +317,8 @@ export default function AdminPage() {
           ["14일 체크율", s.checkRate == null ? "–" : `${Math.round(s.checkRate * 100)}%`],
         ].map(([k, v]) => (
           <div key={k as string} className="rounded-2xl bg-fog p-5">
-            <dt className="text-[13px] text-steel">{k}</dt>
-            <dd className="mt-1 text-[28px] font-extrabold tabular-nums tracking-[-0.03em]">{v}</dd>
+            <dt className="text-[15px] text-steel">{k}</dt>
+            <dd className="mt-1 text-[33px] font-extrabold tabular-nums tracking-[-0.03em]">{v}</dd>
           </div>
         ))}
       </dl>
@@ -329,12 +329,12 @@ export default function AdminPage() {
       {!local && <AutoRunTest />}
 
       <section className="mt-10">
-        <h2 className="text-[19px] font-bold tracking-[-0.02em]">이용 흐름</h2>
+        <h2 className="text-[22px] font-bold tracking-[-0.02em]">이용 흐름</h2>
         <ol className="mt-4 space-y-3">
           {funnel.map((f) => {
             const v = e[f.k] ?? 0;
             return (
-              <li key={f.k} className="grid grid-cols-[96px_1fr_64px] items-center gap-3 text-[14px]">
+              <li key={f.k} className="grid grid-cols-[96px_1fr_64px] items-center gap-3 text-[16px]">
                 <span>{f.label}</span>
                 <div className="h-3 rounded-full bg-fog">
                   <div className="h-3 rounded-full bg-ink" style={{ width: `${Math.min(100, (v / top) * 100)}%` }} />
@@ -344,12 +344,12 @@ export default function AdminPage() {
             );
           })}
         </ol>
-        <p className="mt-3 text-[12.5px] text-mist">이벤트 횟수 기준입니다. 체크·구매 클릭은 한 사람이 여러 번 할 수 있습니다.</p>
+        <p className="mt-3 text-[14px] text-mist">이벤트 횟수 기준입니다. 체크·구매 클릭은 한 사람이 여러 번 할 수 있습니다.</p>
       </section>
 
       {s.daily.length > 0 && (
         <section className="mt-10">
-          <h2 className="text-[19px] font-bold tracking-[-0.02em]">최근 30일 진단</h2>
+          <h2 className="text-[22px] font-bold tracking-[-0.02em]">최근 30일 진단</h2>
           <div className="mt-4 flex h-28 items-end gap-1">
             {s.daily.map((d) => {
               const m = Math.max(...s.daily.map((x) => x.n));
@@ -373,11 +373,11 @@ export default function AdminPage() {
           { t: "만족도", rows: s.ratings.map((x) => ({ id: x.id, v: `${Number(x.avg).toFixed(1)}점 (${x.n})` })) },
         ].map((b) => (
           <div key={b.t}>
-            <h2 className="text-[16px] font-bold">{b.t}</h2>
+            <h2 className="text-[18px] font-bold">{b.t}</h2>
             {b.rows.length === 0 ? (
-              <p className="mt-3 text-[13px] text-mist">아직 데이터가 없습니다.</p>
+              <p className="mt-3 text-[15px] text-mist">아직 데이터가 없습니다.</p>
             ) : (
-              <ol className="mt-3 divide-y divide-line border-y border-line text-[13.5px]">
+              <ol className="mt-3 divide-y divide-line border-y border-line text-[15px]">
                 {b.rows.map((r, i) => (
                   <li key={r.id + i} className="flex justify-between gap-3 py-2.5">
                     <Link href={`/p/${r.id}/`} className="truncate hover:underline">{name(r.id)}</Link>

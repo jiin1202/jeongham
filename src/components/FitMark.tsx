@@ -27,13 +27,13 @@ export function useFitMarks() {
 export default function FitMarkButtons({ id }: { id: string }) {
   const { marks, set } = useFitMarks();
   const cur = marks[id];
-  const base = "flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border-2 text-[14.5px] font-bold transition-colors";
+  const base = "flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border-2 text-[16.5px] font-bold transition-colors";
   return (
     <div className="rounded-2xl border border-line bg-white p-4">
-      <p className="text-[14px] font-extrabold">
-        써 본 적 있나요? <span className="ml-1 rounded-full bg-lemon px-2 py-0.5 align-middle text-[11px] font-extrabold">내 기록</span>
+      <p className="text-[16px] font-extrabold">
+        써 본 적 있나요? <span className="ml-1 rounded-full bg-lemon px-2 py-0.5 align-middle text-[12.5px] font-extrabold">내 기록</span>
       </p>
-      <p className="mt-0.5 text-[12.5px] text-steel">기록해 두면 제품 목록의 &lsquo;나와 맞는 제품·안 맞는 제품&rsquo;에 모이고, 새 제품을 볼 때 참고합니다.</p>
+      <p className="mt-0.5 text-[14px] text-steel">기록해 두면 제품 목록의 &lsquo;나와 맞는 제품·안 맞는 제품&rsquo;에 모이고, 새 제품을 볼 때 참고합니다.</p>
       <div className="mt-3 flex gap-2">
         <button type="button" aria-pressed={cur === "good"} onClick={() => set(id, cur === "good" ? null : "good")} className={`${base} ${cur === "good" ? "border-tag-green-dot bg-tag-green-dot text-white" : "border-line hover:border-tag-green-dot"}`}>
           <span aria-hidden="true">👍</span> 나와 맞아요
