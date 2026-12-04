@@ -31,6 +31,7 @@ const home: Item = { href: "/", label: "홈", desc: "처음 화면", icon: "M4 1
 const direct: Item[] = [
   { href: "/guide", label: "가이드", desc: "근거 있는 스킨케어 정보", icon: "M5 4h10a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h10" },
   { href: "/me", label: "내 루틴", desc: "4주 루틴과 오늘 할 일", icon: "M4 12h4l3-7 3 14 3-7h3" },
+  { href: "/plus", label: "플러스", desc: "더 꼼꼼한 관리 기능(준비 중)", icon: "M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" },
 ];
 
 function Icon({ d, className = "" }: { d: string; className?: string }) {

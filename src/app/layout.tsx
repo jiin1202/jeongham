@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "정함", statusBarStyle: "default" },
   icons: { icon: "/icon.svg", apple: "/apple-touch-icon.png" },
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://jeongham.vercel.app"),
-  openGraph: { title: "정함 – 비교는 끝, 루틴은 정함", description: "사진 한 장과 질문 3개면 맞는 루틴이 정해집니다.", locale: "ko_KR", type: "website" },
+  openGraph: { title: "정함 – 비교는 끝, 루틴은 정함", description: "고민은 그만, 정함이 정해드립니다.", locale: "ko_KR", type: "website" },
 };
 
 export const viewport: Viewport = { themeColor: "#ffffff" };

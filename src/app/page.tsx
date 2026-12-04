@@ -18,15 +18,15 @@ export default function Home() {
       <section className="bg-ink text-white">
         <div className="page grid grid-cols-[minmax(0,1fr)] gap-12 pb-16 pt-12 sm:pt-20 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:pb-24">
           <div>
-            <p className="text-[14px] font-bold text-lemon">비교는 끝. 루틴은 정함.</p>
-            <h1 className="mt-4 text-[42px] font-extrabold leading-[1.1] tracking-[-0.05em] sm:text-[64px]">
-              사진 한 장이면
+            <h1 className="text-[60px] font-extrabold leading-[1.08] tracking-[-0.05em] sm:text-[96px]">
+              비교는 끝.
               <br />
-              오늘 밤 바를 것까지
-              <br />
-              <span className="text-lemon">정해집니다.</span>
+              루틴은 <span className="text-lemon">정함.</span>
             </h1>
-            <p className="mt-6 max-w-md text-[16px] leading-7 text-white/70">
+            <p className="mt-6 text-[22px] font-bold tracking-[-0.03em] text-white sm:text-[30px]">
+              <span className="text-lemon">정함</span>이 정해주니까, 고민은 끝.
+            </p>
+            <p className="mt-4 max-w-md text-[16px] leading-7 text-white/70">
               보이는 고민은 사진으로, 나머지는 질문 3개로. 올리브영 {products.length}개 제품 중 내 피부와 예산에 맞는 루틴을 하나로 정합니다.
             </p>
             <div className="mt-9 grid gap-3 sm:flex">
@@ -68,14 +68,14 @@ export default function Home() {
         </h2>
         <ol className="mt-10 grid gap-8 sm:grid-cols-3">
           {[
-            { t: "찍고, 3개만 답합니다", d: "사진은 보이는 고민을 보고, 질문은 피부 느낌·고민·예산만 뭅니다. 더 정확하게 하고 싶으면 마지막에 5개를 더 답합니다." },
-            { t: "대신 비교합니다", d: "전성분에서 고민에 맞는 성분과 자극 성분을 찾아 단계마다 하나씩만 고릅니다." },
-            { t: "산 뒤 4주를 챙깁니다", d: "매일 체크하면 AI 코치가 먼저 말을 걸고, 2주 뒤 다시 찍으면 뭐가 줄었는지 비교합니다." },
+            { t: "사진 한 장이면, 피부 타입 확인 끝", d: "얼굴만 찍으면 번들거림·붉은기·트러블을 읽고 질문을 미리 채워 줍니다." },
+            { t: "비교는 정함이 합니다", d: "제품 939개 전성분을 대신 읽고, 단계마다 딱 하나만 골라 줍니다." },
+            { t: "안 까먹게 정함이 챙깁니다", d: "며칠 빠지면 먼저 말을 걸고, 2주 뒤 다시 찍으면 뭐가 달라졌는지 보여 줍니다." },
           ].map((s, i) => (
             <li key={s.t}>
               <span className="text-[44px] font-extrabold leading-none tracking-[-0.05em] text-lemon-deep">{i + 1}</span>
-              <h3 className="mt-3 text-[19px] font-bold tracking-[-0.02em]">{s.t}</h3>
-              <p className="mt-2 text-[15px] leading-7 text-steel">{s.d}</p>
+              <h3 className="mt-3 text-[22px] font-extrabold leading-snug tracking-[-0.03em]">{s.t}</h3>
+              <p className="mt-2 text-[16px] leading-7 text-steel">{s.d}</p>
             </li>
           ))}
         </ol>
@@ -85,19 +85,20 @@ export default function Home() {
       <section className="border-y border-line bg-fog/60">
         <div className="page py-16 sm:py-24">
           <h2 className="max-w-2xl text-[28px] font-extrabold leading-tight tracking-[-0.04em] sm:text-[38px]">
-            보통 &lsquo;뭘 살지&rsquo;에서 끝납니다.
+            다른 곳은 &lsquo;뭘 살지&rsquo;에서 끝납니다.
             <br />
-            정함은 산 뒤 4주까지 합니다.
+            정함은 사고 나서도 곁에 있습니다.
           </h2>
           <ul className="mt-10 divide-y divide-line border-y border-line bg-white">
             {[
-              { t: "어디서 사든 중립", d: "구매 링크에 수수료를 붙이지 않습니다. 비슷한데 더 싼 제품이 있으면 같이 보여줍니다." },
-              { t: "지금 쓰는 것부터", d: "쓰는 제품과 순서를 검사해서 바꿀 것만 바꿉니다. 멀쩡한 걸 다 버리라고 하지 않습니다." },
-              { t: "20~30대 남자 기준", d: "면도한 날 관리, 최소 단계 루틴, 하루 3분. 화장대를 채우라는 얘기는 안 합니다." },
+              { t: "귀찮아서 빠지면, 정함이 먼저 연락합니다", d: "며칠 건너뛰면 가볍게 다시 시작하게 알려 주고, 따가우면 쉬라고 말해 줍니다. 먼저 연락은 로그인한 사용자에게만 갑니다." },
+              { t: "광고비로 순위를 바꾸지 않습니다", d: "구매 링크에 수수료를 붙이지 않고, 비슷한데 더 싼 제품이 있으면 같이 보여 줍니다. 추천은 내 피부로만 정합니다." },
+              { t: "멀쩡한 건 버리지 않아도 됩니다", d: "지금 쓰는 제품부터 검사해서 바꿀 것만 바꿉니다. 화장대를 새로 채울 필요가 없습니다." },
+              { t: "남자 피부, 하루 3분 기준", d: "면도한 날 관리, 최소 단계 루틴. 20대 남자가 실제로 할 수 있는 만큼만 정합니다." },
             ].map((x) => (
-              <li key={x.t} className="grid gap-1 px-5 py-5 sm:grid-cols-[220px_1fr] sm:gap-8 sm:px-7">
-                <h3 className="text-[17px] font-bold tracking-[-0.02em]">{x.t}</h3>
-                <p className="text-[15px] leading-7 text-steel">{x.d}</p>
+              <li key={x.t} className="grid gap-1 px-5 py-5 sm:grid-cols-[340px_1fr] sm:gap-10 sm:px-8">
+                <h3 className="text-[20px] font-extrabold leading-snug tracking-[-0.03em]">{x.t}</h3>
+                <p className="text-[16px] leading-7 text-steel">{x.d}</p>
               </li>
             ))}
           </ul>
@@ -106,7 +107,7 @@ export default function Home() {
 
       {/* 조사 근거 */}
       <section className="page py-16 sm:py-24">
-        <p className="text-[14px] font-bold text-steel">20대 남성에게 물어봤습니다</p>
+        <p className="text-[24px] font-extrabold tracking-[-0.03em] sm:text-[32px]">20대 남성에게 물어봤습니다</p>
         <div className="mt-6 grid gap-8 sm:grid-cols-3">
           {[
             { v: "48%", d: "제품이 너무 많아 비교가 어렵다" },
@@ -127,13 +128,13 @@ export default function Home() {
         <div className="page grid gap-10 py-16 sm:py-24 lg:grid-cols-[1fr_1.1fr] lg:items-center">
           <div>
             <h2 className="text-[28px] font-extrabold leading-tight tracking-[-0.04em] sm:text-[38px]">
-              면접까지 4주 남았다면,
+              루틴은 정함이 정하고,
               <br />
-              지금 시작하면 딱 맞습니다
+              안 까먹게 <span className="text-lemon">정함이 해줍니다</span>
             </h2>
-            <p className="mt-4 max-w-md text-[16px] leading-7 text-white/70">트러블 케어는 최소 4주는 써봐야 알 수 있습니다. 날짜만 넣으면 그날에 맞춰 주차별 할 일을 챙겨드립니다.</p>
+            <p className="mt-4 max-w-md text-[16px] leading-7 text-white/70">면접·발표 같은 날짜만 넣으면 그날에 맞춰 주차별 할 일을 챙겨 드립니다. 트러블 케어는 최소 4주는 써 봐야 알 수 있어서 4주 단위로 짰습니다.</p>
             <Link href="/check" className="btn-primary mt-8 h-14 px-8 text-[16px]">
-              4주 루틴 정하기
+              내 루틴 정하기
             </Link>
           </div>
           <ol className="grid gap-2">
@@ -155,9 +156,22 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 무료·플러스 */}
+      <section className="page py-16 sm:py-20">
+        <div className="grid gap-6 rounded-[24px] bg-fog p-7 sm:grid-cols-[1.4fr_1fr] sm:items-center sm:p-10">
+          <div>
+            <h2 className="text-[26px] font-extrabold leading-tight tracking-[-0.04em] sm:text-[34px]">기본은 계속 무료입니다.</h2>
+            <p className="mt-3 max-w-lg text-[16px] leading-7 text-steel">진단, 추천, 비교, 루틴 체크는 무료입니다. 4주 변화 리포트처럼 더 꼼꼼히 챙기고 싶을 때만 정함 플러스를 준비하고 있습니다.</p>
+          </div>
+          <Link href="/plus" className="btn-dark h-14 justify-self-start px-8 text-[16px] sm:justify-self-end">
+            정함 플러스 보기
+          </Link>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="page py-16 text-center sm:py-24">
-        <h2 className="text-[28px] font-extrabold leading-tight tracking-[-0.04em] sm:text-[38px]">비교는 그만하고, 정하십시오.</h2>
+        <h2 className="text-[28px] font-extrabold leading-tight tracking-[-0.04em] sm:text-[38px]">비교는 정함이 합니다. 사진 한 장만 찍으면 됩니다.</h2>
         <p className="mt-3 text-[15px] text-steel">추천 기준은 모두 공개합니다. 광고비 받고 순위를 바꾸지 않습니다.</p>
         <Link href="/check?scan=1" className="btn-dark mt-8 h-14 px-9 text-[16px]">
           사진으로 시작
