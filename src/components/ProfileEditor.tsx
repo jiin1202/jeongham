@@ -48,9 +48,9 @@ export default function ProfileEditor({ initial, onClose }: { initial: Profile; 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const nick = nickname.trim();
-    if (user && nick && (nick.length < 2 || nick.length > 12)) return setErr("닉네임은 2~12자로 정해 주십시오.");
+    if (nick && (nick.length < 2 || nick.length > 12)) return setErr("닉네임은 2~12자로 정해 주십시오.");
     saveProfile({
-      nickname: user ? nick || undefined : initial.nickname,
+      nickname: nick || undefined,
       bio: bio.trim() || undefined,
       age: age || undefined,
       skinType: skin,
@@ -91,13 +91,11 @@ export default function ProfileEditor({ initial, onClose }: { initial: Profile; 
         {/* 닉네임 */}
         <div>
           <label htmlFor="pf-nick" className={label}>닉네임</label>
-          {user ? (
-            <input id="pf-nick" value={nickname} onChange={(e) => setNickname(e.target.value)} maxLength={12} placeholder="2~12자, 예: 번들거리는곰" className="mt-2 h-12 w-full max-w-sm rounded-xl border-2 border-line px-4 text-[15px] outline-none focus:border-ink" />
-          ) : (
-            <div className="mt-2 flex flex-wrap items-center gap-3 rounded-xl bg-fog px-4 py-3 text-[14px]">
-              <span className="text-steel">닉네임은 로그인하면 정할 수 있습니다.</span>
-              {cloudEnabled && <Link href="/login" className="rounded-full bg-lemon px-3 py-1.5 text-[13px] font-extrabold">로그인하기 ›</Link>}
-            </div>
+          <input id="pf-nick" value={nickname} onChange={(e) => setNickname(e.target.value)} maxLength={12} placeholder="2~12자, 예: 번들거리는곰" className="mt-2 h-12 w-full max-w-sm rounded-xl border-2 border-line px-4 text-[15px] outline-none focus:border-ink" />
+          {!user && cloudEnabled && (
+            <p className="mt-1.5 text-[12.5px] text-steel">
+              지금은 이 기기에만 저장됩니다. <Link href="/login" className="font-bold text-ink underline underline-offset-4">로그인</Link>하면 다른 기기에서도 같은 닉네임을 씁니다.
+            </p>
           )}
         </div>
 

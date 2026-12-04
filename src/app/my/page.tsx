@@ -119,7 +119,7 @@ export default function MyPage() {
             <div className="min-w-0 flex-1">
               <p className="text-[13px] font-bold text-lemon">{MY_NAME}</p>
               <h1 className="mt-0.5 truncate text-[26px] font-extrabold leading-tight tracking-[-0.04em] sm:text-[34px]">
-                {ready ? (nick ?? (user ? "닉네임을 정해 주세요" : type ? `${type} 피부` : "프로필을 만들어 보세요")) : "\u00a0"}
+                {ready ? (nick ?? "닉네임을 정해 주세요") : "\u00a0"}
               </h1>
               {profile.bio ? (
                 <p className="mt-1.5 text-[15px] leading-6 text-white/85">&ldquo;{profile.bio}&rdquo;</p>
@@ -167,7 +167,7 @@ export default function MyPage() {
             )}
             <Link href="/check?scan=1" className="btn h-11 border-2 border-white/30 px-5 text-[14px] text-white hover:border-white">{a ? "진단 다시 하기" : "사진으로 진단하기"}</Link>
             {cloudEnabled && !user && (
-              <Link href="/login" className="inline-flex h-11 items-center rounded-full bg-white/12 px-4 text-[13.5px] font-bold hover:bg-white/20">로그인하고 닉네임·기록 이어 쓰기 ›</Link>
+              <Link href="/login" className="inline-flex h-11 items-center rounded-full bg-white/12 px-4 text-[13.5px] font-bold hover:bg-white/20">로그인하고 기록 이어 쓰기 ›</Link>
             )}
           </div>
           <p className="relative mt-4 text-[12.5px] text-white/50">{user ? "로그인됨 · 기록이 기기 사이에 이어집니다" : "이 기기에 저장됨 · 로그인하면 다른 기기에서도 이어집니다"}</p>
