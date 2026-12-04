@@ -144,7 +144,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
         <section className="mt-12">
           <h2 className="text-[22px] font-bold tracking-[-0.02em]">비슷한데 더 싼 것</h2>
           <p className="mt-1 text-[15px] text-steel">같은 종류에 핵심 성분이 겹치고, 용량 대비 20% 이상 싼 제품입니다. 자극 가능 성분이 더 많은 건 뺐습니다.</p>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+          <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
             {alts.map((x) => (
               <li key={x.p.id}>
                 <Link href={`/p/${x.p.id}/`} className="flex h-full flex-col rounded-2xl border border-line p-4 hover:border-ink">
@@ -168,7 +168,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
         <section className="mt-12">
           <h2 className="text-[22px] font-bold tracking-[-0.02em]">같이 쓰면 좋은 꿀조합</h2>
           <p className="mt-1 text-[15px] text-steel">피부과학회·임상 연구로 확인된 성분 궁합만 골랐습니다. 광고·협찬 조합은 넣지 않습니다.</p>
-          <ul className="mt-5 grid gap-3 lg:grid-cols-3">
+          <ul className="mt-5 grid grid-cols-1 gap-3 lg:grid-cols-3">
             {pairs.map((x) => (
               <li key={x.partner.id} className="flex flex-col rounded-2xl border border-line p-4">
                 <p className="text-[15px] font-bold text-lemon-ink">{x.title}</p>
@@ -266,7 +266,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
       {similar.length > 0 && (
         <section className="mt-12">
           <h2 className="text-[22px] font-bold tracking-[-0.02em]">비슷한 고민의 {categoryLabel[p.category]}</h2>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+          <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {similar.map((x) => (
               <li key={x.id}>
                 <Link href={`/p/${x.id}/`} className="flex items-center gap-4 rounded-2xl border border-line p-3 hover:border-ink">

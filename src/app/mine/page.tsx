@@ -38,8 +38,8 @@ export default function MinePage() {
   const color = { good: "text-lemon-ink bg-lemon-wash", caution: "text-amber bg-amber-wash", bad: "text-rose bg-rose-wash" } as const;
 
   return (
-    <div className="page grid gap-12 pb-10 pt-10 sm:pt-14 lg:grid-cols-[1fr_1fr]">
-      <section>
+    <div className="page grid grid-cols-1 gap-12 pb-10 pt-10 sm:pt-14 lg:grid-cols-[1fr_1fr]">
+      <section className="min-w-0">
         <h1 className="h1">쓰는 제품, 맞게 쓰는지 확인합니다</h1>
         <p className="mt-3 text-[17px] leading-7 text-steel">
           쓰는 제품을 고르면 피부 타입과 맞는지, 같이 쓰면 자극이 겹치는지 알려 드립니다.
@@ -114,7 +114,7 @@ export default function MinePage() {
         </ul>
       </section>
 
-      <section className="lg:pt-2">
+      <section className="min-w-0 lg:pt-2">
         <div className="lg:sticky lg:top-24">
           <h2 className="text-[24px] font-bold tracking-[-0.02em]">검사 결과 {mine.length > 0 && <span className="text-steel">({mine.length}개)</span>}</h2>
           {mine.length === 0 ? (

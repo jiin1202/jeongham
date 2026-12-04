@@ -126,7 +126,7 @@ export default function ComparePage() {
         return (
           <section key={p.id} className="mt-10">
             <h2 className="text-[19.5px] font-bold">{p.name}보다 싼 대안</h2>
-            <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+            <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {alts.map((x) => (
                 <li key={x.p.id} className="flex items-center gap-3 rounded-2xl border border-line p-3">
                   <ProductThumb p={x.p} className="h-14 w-14" />
