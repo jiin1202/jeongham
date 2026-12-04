@@ -132,7 +132,7 @@ export default function ComparePage() {
                   <ProductThumb p={x.p} className="h-14 w-14" />
                   <Link href={`/p/${x.p.id}/`} className="min-w-0 flex-1">
                     <span className="block text-[14px] text-steel">{x.p.brand}</span>
-                    <span className="block truncate font-semibold">{x.p.name}</span>
+                    <span className="block truncate text-[18px] font-extrabold">{x.p.name}</span>
                     <span className="block text-[14px] text-steel">겹치는 성분 {x.shared.map((g) => GROUPS[g].label).join(" · ")}, 용량 대비 {Math.round(x.save * 100)}% 저렴</span>
                   </Link>
                   {!cmp.includes(x.p.id) && cmp.length < 3 && (

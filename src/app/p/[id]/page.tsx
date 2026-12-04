@@ -149,7 +149,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
               <li key={x.p.id}>
                 <Link href={`/p/${x.p.id}/`} className="flex h-full flex-col rounded-2xl border border-line p-4 hover:border-ink">
                   <span className="text-[14px] text-steel">{x.p.brand}</span>
-                  <span className="font-semibold leading-snug">{x.p.name}</span>
+                  <span className="text-[18px] font-extrabold leading-snug">{x.p.name}</span>
                   <span className="mt-2 text-[14px] text-steel">겹치는 성분: {x.shared.map((g) => ING_GROUPS[g].label).join(" · ")}</span>
                   <span className="mt-auto pt-3 text-[16px] font-bold tabular-nums">{x.p.price.toLocaleString()}원 <span className="text-[14px] font-semibold text-lemon-ink">용량 대비 {Math.round(x.save * 100)}% 저렴</span></span>
                 </Link>
@@ -176,7 +176,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
                   <ProductThumb p={x.partner} size={56} />
                   <span className="min-w-0">
                     <span className="block text-[13.5px] text-steel">{categoryLabel[x.partner.category]}, {x.partner.brand}</span>
-                    <span className="block truncate text-[16.5px] font-semibold">{x.partner.name}</span>
+                    <span className="block truncate text-[19px] font-extrabold">{x.partner.name}</span>
                     <FitLine p={x.partner} className="mt-1" />
                   </span>
                 </Link>
@@ -273,7 +273,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
                   <ProductThumb p={x} size={64} />
                   <span className="min-w-0">
                     <span className="block text-[15px] text-steel">{x.brand}</span>
-                    <span className="block truncate text-[17px] font-semibold">{x.name}</span>
+                    <span className="block truncate text-[19px] font-extrabold">{x.name}</span>
                     <FitLine p={x} className="mt-1" />
                     <span className="mt-1 block text-[15px] tabular-nums text-steel">{won(x.price)}</span>
                   </span>
