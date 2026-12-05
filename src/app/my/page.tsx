@@ -117,17 +117,17 @@ export default function MyPage() {
           <div className="relative flex items-start gap-4 sm:gap-5">
             <Avatar src={profile.avatar} name={nick} size={84} className="!rounded-[26px] ring-4 ring-lemon" />
             <div className="min-w-0 flex-1">
-              <p className="text-[15px] font-bold text-lemon">{MY_NAME}</p>
+              <p className="text-[17px] font-bold text-lemon">{MY_NAME}</p>
               <h1 className="mt-0.5 truncate text-[30px] font-extrabold leading-tight tracking-[-0.04em] sm:text-[34px]">
                 {ready ? (nick ?? "닉네임을 정해 주세요") : "\u00a0"}
               </h1>
               {profile.bio ? (
-                <p className="mt-1.5 text-[17px] leading-6 text-white/85">&ldquo;{profile.bio}&rdquo;</p>
+                <p className="mt-1.5 text-[19px] leading-7 text-white/85">&ldquo;{profile.bio}&rdquo;</p>
               ) : (
-                ready && <p className="mt-1.5 text-[16px] text-white/55">요즘 피부 고민을 한 줄로 남겨 보세요</p>
+                ready && <p className="mt-1.5 text-[18px] text-white/55">요즘 피부 고민을 한 줄로 남겨 보세요</p>
               )}
             </div>
-            <button type="button" onClick={() => setEditing(!editing)} aria-expanded={editing} className="hidden shrink-0 rounded-full bg-lemon px-4 py-2 text-[15px] font-extrabold text-ink hover:bg-lemon-deep sm:block">
+            <button type="button" onClick={() => setEditing(!editing)} aria-expanded={editing} className="hidden shrink-0 rounded-full bg-lemon px-4 py-2 text-[17px] font-extrabold text-ink hover:bg-lemon-deep sm:block">
               {editing ? "닫기" : "수정하기"}
             </button>
           </div>
@@ -135,8 +135,8 @@ export default function MyPage() {
           {ready && (
             <div className="relative mt-6 grid gap-5 sm:grid-cols-2">
               <div>
-                <p className="text-[14px] font-bold text-white/60">기본 정보</p>
-                <div className="mt-2 flex flex-wrap gap-1.5 text-[15px] font-bold">
+                <p className="text-[16px] font-bold text-white/60">기본 정보</p>
+                <div className="mt-2 flex flex-wrap gap-1.5 text-[18px] font-bold">
                   <span className="rounded-full bg-white/12 px-3 py-1">{profile.age ?? "나이대 미입력"}</span>
                   <span className="rounded-full bg-white/12 px-3 py-1">{type ? (type === SKIN_UNKNOWN ? type : `${type} 피부`) : "피부 타입 미입력"}</span>
                   {a?.shave && <span className="rounded-full bg-white/12 px-3 py-1">{SHAVE[a.shave]}</span>}
@@ -144,14 +144,14 @@ export default function MyPage() {
                 </div>
               </div>
               <div>
-                <p className="text-[14px] font-bold text-white/60">지금 걱정되는 것</p>
+                <p className="text-[16px] font-bold text-white/60">지금 걱정되는 것</p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {concerns.length ? (
                     concerns.map((c) => (
-                      <span key={c} className={`rounded-full px-3 py-1 text-[15px] font-bold ${HUE[CONCERN_HUE[c]].chip}`}>{concernLabel[c]}</span>
+                      <span key={c} className={`rounded-full px-3 py-1 text-[17px] font-bold ${HUE[CONCERN_HUE[c]].chip}`}>{concernLabel[c]}</span>
                     ))
                   ) : (
-                    <span className="text-[16px] text-white/55">아직 없습니다</span>
+                    <span className="text-[18px] text-white/55">아직 없습니다</span>
                   )}
                 </div>
               </div>
@@ -159,18 +159,18 @@ export default function MyPage() {
           )}
 
           <div className="relative mt-6 flex flex-wrap items-center gap-2">
-            <button type="button" onClick={() => setEditing(!editing)} aria-expanded={editing} className="btn-primary h-11 px-5 text-[16px] sm:hidden">
+            <button type="button" onClick={() => setEditing(!editing)} aria-expanded={editing} className="btn-primary h-11 px-5 text-[17px] sm:hidden">
               {editing ? "닫기" : noProfile ? "프로필 만들기" : "수정하기"}
             </button>
             {ready && noProfile && (
               <button type="button" onClick={() => setEditing(true)} className="btn-primary hidden h-11 px-5 text-[16px] sm:inline-flex">프로필 만들기</button>
             )}
-            <Link href="/check?scan=1" className="btn h-11 border-2 border-white/30 px-5 text-[16px] text-white hover:border-white">{a ? "진단 다시 하기" : "사진으로 진단하기"}</Link>
+            <Link href="/check?scan=1" className="btn h-11 border-2 border-white/30 px-5 text-[18px] text-white hover:border-white">{a ? "진단 다시 하기" : "사진으로 진단하기"}</Link>
             {cloudEnabled && !user && (
-              <Link href="/login" className="inline-flex h-11 items-center rounded-full bg-white/12 px-4 text-[15px] font-bold hover:bg-white/20">로그인하고 기록 이어 쓰기 ›</Link>
+              <Link href="/login" className="inline-flex h-11 items-center rounded-full bg-white/12 px-4 text-[16px] font-bold hover:bg-white/20">로그인하고 기록 이어 쓰기 ›</Link>
             )}
           </div>
-          <p className="relative mt-4 text-[14px] text-white/50">{user ? "로그인됨 · 기록이 기기 사이에 이어집니다" : "이 기기에 저장됨 · 로그인하면 다른 기기에서도 이어집니다"}</p>
+          <p className="relative mt-4 text-[16px] text-white/50">{user ? "로그인됨 · 기록이 기기 사이에 이어집니다" : "이 기기에 저장됨 · 로그인하면 다른 기기에서도 이어집니다"}</p>
         </section>
 
         {editing && <ProfileEditor initial={profile} onClose={() => setEditing(false)} />}
@@ -180,8 +180,8 @@ export default function MyPage() {
           {tiles.map((t) => (
             <li key={t.label}>
               <Link href={t.href} className="block rounded-2xl border-2 border-ink bg-lemon px-4 py-4 transition-transform hover:-translate-y-0.5">
-                <span className="block text-[35px] font-extrabold leading-none tabular-nums tracking-[-0.04em]">{ready ? t.n : "-"}</span>
-                <span className="mt-1.5 block text-[15px] font-bold">{t.label}</span>
+                <span className="block text-[40px] font-extrabold leading-none tabular-nums tracking-[-0.04em]">{ready ? t.n : "-"}</span>
+                <span className="mt-1.5 block text-[17px] font-bold">{t.label}</span>
               </Link>
             </li>
           ))}
