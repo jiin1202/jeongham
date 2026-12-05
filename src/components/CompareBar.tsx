@@ -13,7 +13,7 @@ export default function CompareBar() {
   // 담거나 다른 화면으로 가면 잠깐 보여 주고, 몇 초 뒤 자연스럽게 사라진다(영구 고정하지 않는다)
   useEffect(() => {
     setShow(true);
-    const t = setTimeout(() => setShow(false), 5000);
+    const t = setTimeout(() => setShow(false), 10000);
     return () => clearTimeout(t);
   }, [cmp.length, path]);
   if (!cmp.length || path?.startsWith("/compare") || !show) return null;

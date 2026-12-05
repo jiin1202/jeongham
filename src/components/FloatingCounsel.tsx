@@ -10,9 +10,9 @@ export default function FloatingCounsel() {
     <Link
       href="/counsel/"
       aria-label="내 고민 상담하기"
-      className="fixed bottom-20 right-4 z-30 flex items-center gap-1.5 whitespace-nowrap rounded-full bg-ink px-4 py-3 text-[15px] font-bold text-white shadow-[0_10px_30px_-10px_rgba(0,0,0,0.55)] transition-transform hover:-translate-y-0.5 lg:bottom-6 lg:right-6"
+      className="fixed bottom-20 right-4 z-30 flex items-center gap-2 whitespace-nowrap rounded-full bg-ink px-6 py-4 text-[18px] font-bold text-white shadow-[0_10px_30px_-10px_rgba(0,0,0,0.55)] transition-transform hover:-translate-y-0.5 lg:bottom-6 lg:right-6"
     >
-      <span aria-hidden="true">💬</span> 고민 상담
+      <span aria-hidden="true" className="text-[22px]">💬</span> 고민 상담
     </Link>
   );
 }
