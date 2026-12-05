@@ -27,7 +27,7 @@ export function useFitMarks() {
 export default function FitMarkButtons({ id }: { id: string }) {
   const { marks, set } = useFitMarks();
   const cur = marks[id];
-  const base = "flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border-2 text-[16.5px] font-bold transition-colors";
+  const base = "flex h-11 min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-xl border-2 px-1 text-[15px] font-bold transition-colors";
   return (
     <div className="rounded-2xl border border-line bg-white p-4">
       <p className="text-[16px] font-extrabold">

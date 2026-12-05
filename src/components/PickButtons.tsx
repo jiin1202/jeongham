@@ -47,10 +47,10 @@ export default function PickButtons({ id, size = "sm" }: { id: string; size?: "s
   if (size === "lg") {
     return (
       <div className="grid grid-cols-2 gap-2">
-        <button type="button" aria-pressed={w} onClick={() => toggleWish(id)} className={`btn h-11 text-[16px] ${w ? "bg-lemon-wash text-lemon-ink" : "border border-line hover:border-ink"}`}>
+        <button type="button" aria-pressed={w} onClick={() => toggleWish(id)} className={`btn h-11 whitespace-nowrap px-2 text-[15px] ${w ? "bg-lemon-wash text-lemon-ink" : "border border-line hover:border-ink"}`}>
           {w ? "♥ 찜함" : "♡ 찜하기"}
         </button>
-        <button type="button" aria-pressed={c} onClick={() => setFull(!toggleCompare(id))} className={`btn h-11 text-[16px] ${c ? "bg-ink text-white" : "border border-line hover:border-ink"}`}>
+        <button type="button" aria-pressed={c} onClick={() => setFull(!toggleCompare(id))} className={`btn h-11 whitespace-nowrap px-2 text-[15px] ${c ? "bg-ink text-white" : "border border-line hover:border-ink"}`}>
           {c ? "비교함에 담김" : "비교함 담기"}
         </button>
         {full && <p role="status" className="col-span-2 text-[14px] text-amber">비교함은 {COMPARE_MAX}개까지입니다. 하나를 빼고 담아 주십시오.</p>}
