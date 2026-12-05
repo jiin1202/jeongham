@@ -3,6 +3,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import CompareBar from "@/components/CompareBar";
 import Footer from "@/components/Footer";
+import FloatingCounsel from "@/components/FloatingCounsel";
 import { AuthProvider } from "@/lib/auth";
 import CloudSync from "@/components/CloudSync";
 
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main>{children}</main>
           <Footer />
           <CompareBar />
+          <FloatingCounsel />
           <CloudSync />
         </AuthProvider>
       </body>

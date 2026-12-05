@@ -1,5 +1,6 @@
 "use client";
 // 화면 아래 비교함 바: 담은 제품이 있으면 어디서든 보인다.
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLists } from "./PickButtons";
@@ -8,7 +9,14 @@ import { COMPARE_MAX, saveCompare } from "@/lib/store";
 export default function CompareBar() {
   const { cmp } = useLists();
   const path = usePathname();
-  if (!cmp.length || path?.startsWith("/compare")) return null;
+  const [show, setShow] = useState(true);
+  // 담거나 다른 화면으로 가면 잠깐 보여 주고, 몇 초 뒤 자연스럽게 사라진다(영구 고정하지 않는다)
+  useEffect(() => {
+    setShow(true);
+    const t = setTimeout(() => setShow(false), 5000);
+    return () => clearTimeout(t);
+  }, [cmp.length, path]);
+  if (!cmp.length || path?.startsWith("/compare") || !show) return null;
   return (
     <>
     {/* 바가 마지막 내용을 가리지 않게 같은 높이만큼 비워 둔다 */}
