@@ -29,6 +29,34 @@ const STEP_PLAN: Record<NonNullable<Answers["steps"]>, Category[]> = {
   full: ["cleanser", "toner", "serum", "moisturizer", "sun"],
 };
 
+/**
+ * 메이크업 지우는 용도(1차 세안) 제품인지. 루틴의 세안 단계는 매일 쓰는 폼·젤·크림 클렌저로만 고른다.
+ * 예전엔 지성에 '클렌징티슈', 건성에 '클렌징오일'이 1순위로 나왔다(12/7 발견).
+ * '젤 투 워터'는 물로 씻는 젤 클렌저라 뺀다. 제품 목록·검색에서는 그대로 보인다.
+ */
+export function isMakeupRemover(p: Product) {
+  if (p.category !== "cleanser" || /젤\s?투\s?워터/.test(p.name)) return false;
+  return /티슈|오일|밤|밀크|미셀라|클렌징\s?워터/.test(p.name);
+}
+
+/**
+ * 조합을 찾을 때 단계별 후보: 점수 상위 6개 + (상위 20개 안에서) 가장 싼 4개.
+ * 상위 6개만 보면 저예산(5만 원)에서 예산 안 조합을 못 찾는 경우가 많았다(12/7).
+ */
+const TOP_BY_SCORE = 6;
+const CHEAP_POOL = 20;
+const CHEAP_EXTRA = 4;
+function stepCandidates(list: Pick[]): Pick[] {
+  const sorted = [...list].sort((x, y) => y.score - x.score);
+  const top = sorted.slice(0, TOP_BY_SCORE);
+  const cheap = sorted
+    .slice(TOP_BY_SCORE, CHEAP_POOL)
+    .sort((x, y) => x.product.price - y.product.price)
+    .slice(0, CHEAP_EXTRA);
+  return [...top, ...cheap];
+}
+const isExfoliant = (p: Product) => p.activeStrong.some((x) => x === "aha" || x === "bha");
+
 export function isSensitive(a: Answers) {
   return a.sensitive === "often" || a.concerns.includes("redness");
 }
@@ -183,7 +211,7 @@ function buildFor(a: Answers, plan: NonNullable<Answers["steps"]>): Routine {
   let excluded = 0;
   const perStep: Pick[][] = steps.map((cat) => {
     const list: Pick[] = [];
-    for (const p of products.filter((x) => x.category === cat)) {
+    for (const p of products.filter((x) => x.category === cat && !isMakeupRemover(x))) {
       const r = scoreProduct(p, a);
       if (!r) {
         excluded++;
@@ -191,7 +219,7 @@ function buildFor(a: Answers, plan: NonNullable<Answers["steps"]>): Routine {
       }
       list.push({ product: p, ...r });
     }
-    return list.sort((x, y) => y.score - x.score).slice(0, 6);
+    return stepCandidates(list);
   });
   const candidates = products.filter((p) => steps.includes(p.category)).length;
 
@@ -199,7 +227,8 @@ function buildFor(a: Answers, plan: NonNullable<Answers["steps"]>): Routine {
   let bestScore = -Infinity;
   let soft: Pick[] | null = null;
   let softScore = -Infinity;
-  const walk = (i: number, acc: Pick[], total: number, score: number, actives: number) => {
+  // flags: 1 = 레티노이드 있음, 2 = 각질 케어(AHA·BHA) 있음(세안제 포함). 둘이 같은 루틴에 들어가지 않게 한다.
+  const walk = (i: number, acc: Pick[], total: number, score: number, actives: number, flags: number) => {
     if (i === perStep.length) {
       if (total <= budget && score > bestScore) {
         bestScore = score;
@@ -215,12 +244,14 @@ function buildFor(a: Answers, plan: NonNullable<Answers["steps"]>): Routine {
     for (const pick of perStep[i]) {
       const act = pick.product.activeStrong.length > 0 && pick.product.category !== "cleanser" ? 1 : 0;
       if (actives + act > 1) continue; // 남기는 단계의 강한 활성 성분은 1개까지
+      const f = flags | (pick.product.activeStrong.includes("retinoid") ? 1 : 0) | (isExfoliant(pick.product) ? 2 : 0);
+      if (f === 3) continue; // 레티노이드 + 각질 케어는 입문 루틴에서 함께 추천하지 않는다
       acc.push(pick);
-      walk(i + 1, acc, total + pick.product.price, score + pick.score, actives + act);
+      walk(i + 1, acc, total + pick.product.price, score + pick.score, actives + act, f);
       acc.pop();
     }
   };
-  walk(0, [], 0, 0, 0);
+  walk(0, [], 0, 0, 0, 0);
 
   const picks: Pick[] = (best ?? soft ?? []) as Pick[];
   const total = picks.reduce((s, p) => s + p.product.price, 0);
