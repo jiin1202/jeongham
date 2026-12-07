@@ -209,9 +209,11 @@ function buildFor(a: Answers, plan: NonNullable<Answers["steps"]>): Routine {
   const budget = a.budget ?? 999999;
 
   let excluded = 0;
+  // 레티노이드는 탄력·잔주름 고민을 고른 사람에게만(입문 루틴에 부담, 12/7 사용자 결정)
+  const allowRetinoid = a.concerns.includes("aging");
   const perStep: Pick[][] = steps.map((cat) => {
     const list: Pick[] = [];
-    for (const p of products.filter((x) => x.category === cat && !isMakeupRemover(x))) {
+    for (const p of products.filter((x) => x.category === cat && !isMakeupRemover(x) && (allowRetinoid || !x.activeStrong.includes("retinoid")))) {
       const r = scoreProduct(p, a);
       if (!r) {
         excluded++;
