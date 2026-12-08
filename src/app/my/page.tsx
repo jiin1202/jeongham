@@ -24,7 +24,7 @@ const SENS: Record<string, string> = { often: "자주 따가움", sometimes: "�
 
 function Card({ title, action, children, className = "" }: { title: string; action?: { href: string; label: string }; children: React.ReactNode; className?: string }) {
   return (
-    <section className={`rounded-[24px] border-2 border-ink bg-white p-5 shadow-[4px_4px_0_0_#1C2430] sm:p-6 ${className}`}>
+    <section className={`rounded-[24px] border border-line bg-white p-5 sm:p-6 ${className}`}>
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-[22px] font-extrabold tracking-[-0.03em]">{title}</h2>
         {action && (
@@ -179,7 +179,7 @@ export default function MyPage() {
         <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {tiles.map((t) => (
             <li key={t.label}>
-              <Link href={t.href} className="block rounded-2xl border-2 border-ink bg-lemon px-4 py-4 transition-transform hover:-translate-y-0.5">
+              <Link href={t.href} className="block rounded-2xl bg-lemon px-4 py-4 transition-colors hover:bg-lemon-deep">
                 <span className="block text-[40px] font-extrabold leading-none tabular-nums tracking-[-0.04em]">{ready ? t.n : "-"}</span>
                 <span className="mt-1.5 block text-[17px] font-bold">{t.label}</span>
               </Link>

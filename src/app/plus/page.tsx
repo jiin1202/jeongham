@@ -18,7 +18,6 @@ export default function PlusPage() {
   return (
     <div>
       <section className="relative overflow-hidden bg-ink text-white">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-[420px] w-[420px] rounded-full bg-lemon/15 blur-3xl" />
         <div className="page relative pb-14 pt-12 sm:pb-20 sm:pt-20">
           <p className="inline-flex items-center gap-2 rounded-full bg-lemon px-3 py-1 text-[15px] font-extrabold text-ink">
             <Brand /> 플러스 · 준비 중

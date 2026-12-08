@@ -8,9 +8,7 @@ export default function GuideCover({ slug, className = "", big = false }: { slug
   if (!m) return null;
   return (
     <div className={`relative overflow-hidden ${HUE[m.hue].chip} ${className}`}>
-      <span aria-hidden="true" className={`absolute inset-0 flex items-center justify-center ${big ? "text-[88px]" : "text-[56px]"}`}>{m.emoji}</span>
-      <span aria-hidden="true" className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-white/40" />
-      <span aria-hidden="true" className="absolute -bottom-8 -left-8 h-28 w-28 rounded-full bg-white/30" />
+      <span aria-hidden="true" className={`absolute inset-0 flex items-center justify-center ${big ? "text-[72px]" : "text-[44px]"}`}>{m.emoji}</span>
       {m.local ? <AiPhoto name={slug} src={`/guide/${slug}.webp`} alt={m.local} className="absolute inset-0 h-full w-full" /> : m.photo && <AiPhoto name={m.photo} imgClassName="object-[50%_18%]" className="absolute inset-0 h-full w-full" />}
     </div>
   );

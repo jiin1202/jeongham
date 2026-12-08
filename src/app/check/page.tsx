@@ -179,7 +179,7 @@ export default function CheckPage() {
           <p className="mt-3 text-[17px] leading-7 text-steel">지금 답으로도 충분히 정할 수 있습니다. 예민한 정도, 면도, 쓰는 제품까지 알려주면 더 잘 맞춥니다.</p>
           <div className="mt-8 grid gap-3">
             <button type="button" onClick={() => { track("quick_done"); finish(a); }} className="btn-primary h-14 text-[18px]">바로 결과 보기</button>
-            <button type="button" onClick={goDetail} className="rounded-[14px] border-2 border-ink bg-white px-5 py-4 text-left transition-colors hover:bg-fog">
+            <button type="button" onClick={goDetail} className="rounded-[16px] bg-fog px-5 py-4 text-left transition-colors hover:bg-line/60">
               <span className="block text-[18px] font-bold">더 정확하게 (질문 5~6개 더, 약 40초)</span>
               <span className="mt-1 block text-[15px] text-steel">유분·수분 구분 · 예민도 · 면도 · 지금 쓰는 제품 · 루틴 단계 · 선크림 취향</span>
             </button>

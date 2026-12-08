@@ -156,7 +156,7 @@ function ResultInner() {
       {answers.tight === "yes" && <p className="mt-4 text-[16px] leading-6 text-steel">번들거리지만 속은 당기는 타입이라 수분 보습 성분을 더 반영했습니다.</p>}
       {answers.shine === "yes" && answers.feel === "tight" && <p className="mt-4 text-[16px] leading-6 text-steel">당기면서 이마·코에는 유분이 올라오는 타입이라 복합성으로 보았습니다.</p>}
       {!shared && answers.sensitive === undefined && (
-        <Link href="/check?detail=1" className="mt-6 flex items-center justify-between gap-3 rounded-[14px] border-2 border-ink px-5 py-4 hover:bg-fog">
+        <Link href="/check?detail=1" className="mt-6 flex items-center justify-between gap-3 rounded-[16px] bg-fog px-5 py-4 transition-colors hover:bg-line/60">
           <span>
             <span className="block text-[17px] font-bold">더 정확하게 맞추기</span>
             <span className="block text-[15px] text-steel">질문 5~6개 더, 약 40초. 지금 루틴은 빠른 답 기준입니다.</span>
@@ -236,7 +236,7 @@ function ResultInner() {
               <div className="flex gap-4">
                 <Link href={`/p/${p.id}/`} className="relative shrink-0 self-start" aria-label={`${p.brand} ${p.name} 성분 보기`}>
                   <ProductThumb p={p} className="h-[88px] w-[88px] sm:h-[120px] sm:w-[120px]" priority={idx < 2} />
-                  <span className="absolute -left-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full bg-lemon text-[15px] font-bold text-ink ring-2 ring-white">
+                  <span className="absolute -left-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full bg-ink text-[14px] font-bold text-white ring-2 ring-white">
                     {idx + 1}
                   </span>
                 </Link>
@@ -345,7 +345,7 @@ function ResultInner() {
             <ol className="mt-4 space-y-3">
               {order.map((o) => (
                 <li key={o.pick.product.id} className={`flex gap-3 ${o.withinBudget || budget >= 999999 ? "" : "opacity-60"}`}>
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-lemon text-[14px] font-bold">{o.order}</span>
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-bold text-white">{o.order}</span>
                   <div className="min-w-0 flex-1">
                     <p className="flex flex-wrap items-baseline justify-between gap-x-3 text-[16px]">
                       <span className="font-semibold">{categoryLabel[o.pick.product.category]} <span className="font-normal text-steel">{o.pick.product.brand} {o.pick.product.name}</span></span>
@@ -451,14 +451,14 @@ function ResultInner() {
         </section>
       )}
 
-      <div className="sticky bottom-4 z-20 mt-10 flex flex-wrap gap-2 rounded-2xl border border-line bg-white/95 p-3 shadow-[0_10px_30px_-12px_rgba(28,36,48,0.3)] backdrop-blur">
-        <button type="button" onClick={save} className="btn-lemon flex-1">
+      <div className="sticky bottom-3 z-20 mt-10 flex gap-2 rounded-[20px] border border-line bg-white/95 p-2 shadow-[0_12px_32px_-14px_rgba(28,36,48,0.35)] backdrop-blur">
+        <button type="button" onClick={save} className="btn-primary min-w-0 flex-1 whitespace-nowrap px-3">
           이 루틴으로 정함
         </button>
-        <button type="button" onClick={share} className="btn-ghost">
+        <button type="button" onClick={share} className="btn-ghost h-12 px-3.5 text-[16px]">
           공유
         </button>
-        <Link href="/check" className="btn-ghost">
+        <Link href="/check" className="btn-ghost h-12 whitespace-nowrap px-3.5 text-[16px]">
           다시 진단
         </Link>
       </div>

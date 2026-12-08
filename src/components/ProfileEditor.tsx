@@ -66,7 +66,7 @@ export default function ProfileEditor({ initial, onClose }: { initial: Profile; 
   const chip = (on: boolean) => `rounded-full border-2 px-3.5 py-2 text-[16px] font-bold transition-colors ${on ? "border-ink bg-lemon text-ink" : "border-line bg-white text-steel hover:border-ink hover:text-ink"}`;
 
   return (
-    <form onSubmit={submit} className="mt-5 rounded-[24px] border-2 border-ink bg-white p-5 shadow-[4px_4px_0_0_#1C2430] sm:p-7" aria-label="프로필 수정">
+    <form onSubmit={submit} className="mt-5 rounded-[24px] border border-line bg-white p-5 sm:p-7" aria-label="프로필 수정">
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-[24px] font-extrabold tracking-[-0.03em]">프로필 수정하기</h2>
         <button type="button" onClick={onClose} className="rounded-full bg-fog px-3 py-1.5 text-[15px] font-bold hover:bg-line">닫기</button>

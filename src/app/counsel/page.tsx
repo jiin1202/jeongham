@@ -110,7 +110,7 @@ export default function CounselPage() {
 
       {items.length === 0 && <AiPhoto name="counsel" className="mt-6 aspect-[2/1] rounded-2xl bg-fog" />}
       {items.length === 0 && (
-        <div className="mt-6 flex items-center gap-4 rounded-2xl border-2 border-ink bg-lemon p-4 sm:p-5">
+        <div className="mt-6 grid grid-cols-[auto_1fr] items-start gap-x-4 gap-y-3 rounded-[20px] bg-lemon p-4 sm:flex sm:items-center sm:p-5">
           <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-ink text-lemon" aria-hidden="true">
             <svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4zM12 16.5a3.2 3.2 0 100-6.4 3.2 3.2 0 000 6.4z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </span>
@@ -118,7 +118,7 @@ export default function CounselPage() {
             <p className="text-[18px] font-extrabold tracking-[-0.02em]">말로 설명하기 어렵다면, 사진으로 보여 주세요</p>
             <p className="mt-0.5 text-[15px] leading-5 text-ink/70">고민 부위를 찍어 보내면 보이는 것을 정리해서 상담에 반영합니다. 사진은 저장하지 않습니다.</p>
           </div>
-          <button type="button" onClick={() => fileRef.current?.click()} disabled={photoBusy} className="btn-dark h-11 shrink-0 px-4 text-[16px] disabled:opacity-50">{photoBusy ? "보는 중…" : "사진 보내기"}</button>
+          <button type="button" onClick={() => fileRef.current?.click()} disabled={photoBusy} className="btn-dark col-span-2 h-11 shrink-0 px-4 text-[16px] disabled:opacity-50">{photoBusy ? "보는 중…" : "사진 보내기"}</button>
         </div>
       )}
       {items.length === 0 && (
@@ -138,7 +138,7 @@ export default function CounselPage() {
             {it.role === "user" ? (
               <div className="flex max-w-[85%] flex-col items-end gap-1.5">
                 {/* eslint-disable-next-line @next/next/no-img-element -- 이 기기에서만 보이는 미리보기 */}
-                {it.photo && <img src={it.photo} alt="내가 보낸 고민 부위 사진" className="h-36 w-36 rounded-2xl border-2 border-ink object-cover shadow-md" />}
+                {it.photo && <img src={it.photo} alt="내가 보낸 고민 부위 사진" className="h-36 w-36 rounded-2xl object-cover" />}
                 <p className="rounded-2xl rounded-br-md bg-ink px-4 py-3 text-[17px] text-white shadow-[0_6px_14px_-8px_rgba(28,36,48,0.6)]">{it.text}</p>
               </div>
             ) : it.answer ? (
@@ -164,7 +164,7 @@ export default function CounselPage() {
 
       <input ref={fileRef} type="file" accept="image/*" className="sr-only" aria-label="고민 부위 사진 고르기" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; sendPhoto(f); }} />
       {!done && items.length > 0 && !hasPhoto && askedCount >= 2 && (
-        <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl border-2 border-ink bg-lemon px-4 py-3">
+        <div className="mt-4 flex flex-wrap items-center gap-3 rounded-[20px] bg-lemon px-4 py-3">
           <p className="min-w-0 flex-1 text-[16.5px] font-bold leading-6">대화가 길어졌네요. 사진으로 보여 주시면 더 정확하게 볼 수 있습니다.</p>
           <button type="button" onClick={() => fileRef.current?.click()} disabled={photoBusy} className="btn-dark h-10 px-4 text-[16px] disabled:opacity-50">사진 보내기</button>
         </div>

@@ -1,11 +1,11 @@
 "use client";
-// 어디서든 고민 상담으로 갈 수 있는 떠 있는 버튼. 상담 화면과 운영자 화면에서는 숨긴다.
+// 어디서든 고민 상담으로 갈 수 있는 떠 있는 버튼. 상담·진단·결과·로그인·운영자 화면에서는 숨긴다(선택지를 가리지 않게).
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 export default function FloatingCounsel() {
   const path = usePathname();
-  if (path?.startsWith("/counsel") || path?.startsWith("/admin")) return null;
+  if (["/counsel", "/admin", "/check", "/login", "/result"].some((h) => path?.startsWith(h))) return null;
   return (
     <Link
       href="/counsel/"

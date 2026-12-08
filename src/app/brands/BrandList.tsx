@@ -25,8 +25,6 @@ function initial(name: string) {
   if (/[a-z]/i.test(name[0])) return name[0].toUpperCase();
   return "#";
 }
-const TILES = ["bg-[#FFF1A8]", "bg-[#D9F0E4]", "bg-[#DEEBFA]", "bg-[#FCE3D8]", "bg-[#EAE3F7]", "bg-[#EFE9DD]"];
-const tile = (name: string) => TILES[Array.from(name).reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 0) % TILES.length];
 const won = (n: number) => `${(Math.round(n / 100) / 100).toLocaleString()}만 원`;
 
 export default function BrandList({ brands }: { brands: Row[] }) {
@@ -59,13 +57,13 @@ export default function BrandList({ brands }: { brands: Row[] }) {
     return Array.from(m, ([title, items]) => ({ title, items }));
   }, [list, sort]);
 
-  const chip = (on: boolean) => `shrink-0 rounded-full px-3.5 py-2 text-[15px] font-semibold transition-colors ${on ? "bg-lemon text-ink ring-1 ring-lemon-deep" : "bg-fog text-steel hover:text-ink"}`;
+  const chip = (on: boolean) => `shrink-0 rounded-full px-3.5 py-2 text-[15px] font-semibold transition-colors ${on ? "bg-ink text-white" : "bg-fog text-steel hover:text-ink"}`;
 
   return (
     <>
       <div className="relative mt-6">
         <label htmlFor="bq" className="sr-only">브랜드 검색</label>
-        <input id="bq" value={q} onChange={(e) => setQ(e.target.value)} placeholder="브랜드 이름으로 검색  예) 닥터지" className="h-14 w-full max-w-xl rounded-[14px] border-2 border-ink bg-white px-5 text-[18px] outline-none placeholder:text-mist" />
+        <input id="bq" value={q} onChange={(e) => setQ(e.target.value)} placeholder="브랜드 이름으로 검색  예) 닥터지" className="h-14 w-full max-w-xl rounded-[14px] border border-line bg-fog/60 px-5 text-[18px] outline-none transition-colors placeholder:text-mist focus:border-ink focus:bg-white" />
       </div>
 
       <div className="-mx-5 mt-4 overflow-x-auto px-5 sm:mx-0 sm:px-0" role="group" aria-label="제품 종류">
@@ -107,28 +105,24 @@ export default function BrandList({ brands }: { brands: Row[] }) {
           <section key={s.title || "all"} id={s.title ? `i-${s.title}` : undefined} className="mt-7 scroll-mt-24">
             {s.title && (
               <h2 className="mb-3 flex items-center gap-3">
-                <span className="flex h-9 min-w-9 items-center justify-center rounded-xl bg-ink px-2 text-[17px] font-extrabold text-lemon">{s.title}</span>
+                <span className="text-[22px] font-extrabold">{s.title}</span>
                 <span className="h-px flex-1 bg-line" aria-hidden="true" />
               </h2>
             )}
-            <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 xl:grid-cols-5">
+            <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 xl:grid-cols-5">
               {s.items.map((b) => (
                 <li key={b.name}>
-                  <Link href={brandHref(b.name)} className="group flex h-full flex-col gap-3 rounded-2xl border border-line bg-white p-3.5 shadow-[0_1px_0_rgba(28,36,48,0.04)] transition-all hover:-translate-y-0.5 hover:border-ink hover:shadow-[0_12px_26px_-14px_rgba(28,36,48,0.35)]">
-                    <span className="flex items-center gap-3">
-                      <span aria-hidden="true" className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-[19.5px] font-extrabold text-ink ${tile(b.name)}`}>
-                        {Array.from(b.name)[0]}
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block truncate text-[18px] font-extrabold tracking-[-0.03em]">{b.name}</span>
-                        <span className="block text-[13.5px] tabular-nums text-steel">제품 {b.count}개</span>
-                      </span>
+                  <Link href={brandHref(b.name)} className="group flex h-full flex-col rounded-2xl bg-fog/70 px-4 py-3.5 transition-colors hover:bg-fog">
+                    <span className="block truncate text-[18px] font-extrabold tracking-[-0.03em] group-hover:underline group-hover:decoration-lemon-deep group-hover:decoration-[3px] group-hover:underline-offset-4">{b.name}</span>
+                    <span className="mt-1 block text-[14px] tabular-nums text-steel">
+                      {b.count}개 · 평균 {won(b.avgPrice)}
                     </span>
-                    <span className="text-[13.5px] tabular-nums text-steel">평균 <b className="text-ink">{won(b.avgPrice)}</b></span>
-                    <span className="mt-auto flex flex-wrap gap-1 text-[12.5px] font-bold">
-                      {b.px && <span className="rounded bg-tag-green-bg px-1.5 py-0.5 text-tag-green-fg">PX 판매</span>}
-                      {b.forMen > 0 && <span className="rounded bg-ink px-1.5 py-0.5 text-lemon">남성용 {b.forMen}</span>}
-                    </span>
+                    {(b.px || b.forMen > 0) && (
+                      <span className="mt-2 flex flex-wrap gap-1 text-[12.5px] font-bold">
+                        {b.px && <span className="rounded bg-white px-1.5 py-0.5 text-tag-green-fg">PX 판매</span>}
+                        {b.forMen > 0 && <span className="rounded bg-white px-1.5 py-0.5 text-ink">남성용 {b.forMen}</span>}
+                      </span>
+                    )}
                   </Link>
                 </li>
               ))}

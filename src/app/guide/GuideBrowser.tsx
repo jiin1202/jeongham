@@ -35,16 +35,16 @@ export default function GuideBrowser() {
         </Link>
       )}
 
-      <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+      <ul className="mt-6 grid gap-5 sm:mt-4 sm:grid-cols-2 sm:gap-4">
         {rest.map((g) => (
           <li key={g.slug}>
-            <Link href={`/guide/${g.slug}/`} className="group flex h-full flex-col overflow-hidden rounded-[20px] border border-line bg-white transition-colors hover:border-ink">
-              <GuideCover slug={g.slug} className="aspect-[16/9]" />
-              <span className="flex flex-1 flex-col p-5">
+            <Link href={`/guide/${g.slug}/`} className="group flex h-full gap-4 bg-white sm:flex-col sm:gap-0 sm:overflow-hidden sm:rounded-[20px] sm:border sm:border-line sm:transition-colors sm:hover:border-ink">
+              <GuideCover slug={g.slug} className="h-24 w-24 shrink-0 rounded-2xl sm:aspect-[16/9] sm:h-auto sm:w-auto sm:rounded-none" />
+              <span className="flex min-w-0 flex-1 flex-col sm:p-5">
                 <Tag slug={g.slug} />
-                <span className="mt-2.5 text-[21px] font-bold leading-snug tracking-[-0.025em] group-hover:underline">{g.title}</span>
-                <span className="mt-1.5 text-[16px] leading-6 text-steel">{g.summary}</span>
-                <span className="mt-auto pt-3 text-[14px] text-mist">{g.minutes}분 읽기</span>
+                <span className="mt-1.5 text-[18.5px] font-bold leading-snug tracking-[-0.025em] group-hover:underline sm:mt-2.5 sm:text-[21px]">{g.title}</span>
+                <span className="mt-1 line-clamp-2 text-[15px] leading-6 text-steel sm:line-clamp-none sm:text-[16px]">{g.summary}</span>
+                <span className="mt-auto pt-1.5 text-[13.5px] text-mist sm:pt-3">{g.minutes}분 읽기</span>
               </span>
             </Link>
           </li>

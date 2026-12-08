@@ -192,9 +192,10 @@ export default function MePage() {
         {(["am", "pm"] as const).map((k) => {
           const on = !!todayCheck[k];
           return (
-            <button key={k} type="button" aria-pressed={on} onClick={() => toggle(k)} className={`rounded-2xl border p-5 text-left transition-colors ${on ? "border-lemon-deep bg-lemon-wash" : "border-line hover:border-ink"}`}>
-              <span className="block text-[16px] text-steel">{k === "am" ? "오늘 아침" : "오늘 저녁"}</span>
-              <span className={`mt-1 block text-[24px] font-bold ${on ? "text-lemon-ink" : ""}`}>{on ? "발랐습니다" : "아직입니다"}</span>
+            <button key={k} type="button" aria-pressed={on} onClick={() => toggle(k)} className={`relative rounded-[20px] p-5 text-left transition-colors ${on ? "bg-ink text-white" : "bg-fog hover:bg-line/70"}`}>
+              <span className={`block text-[15.5px] ${on ? "text-white/60" : "text-steel"}`}>{k === "am" ? "오늘 아침" : "오늘 저녁"}</span>
+              <span className="mt-1 block text-[23px] font-extrabold tracking-[-0.03em]">{on ? "발랐습니다" : "눌러서 체크"}</span>
+              <span aria-hidden="true" className={`absolute right-4 top-4 grid h-7 w-7 place-items-center rounded-full text-[15px] font-bold ${on ? "bg-lemon text-ink" : "border-2 border-mist/50"}`}>{on ? "✓" : ""}</span>
             </button>
           );
         })}
@@ -287,7 +288,7 @@ export default function MePage() {
             const now = w.n === plan.current && !plan.done;
             const past = w.n < plan.current || plan.done;
             return (
-              <li key={w.n} className={`rounded-2xl border p-5 ${now ? "border-ink bg-lemon-wash" : "border-line"} ${!now && !past ? "opacity-60" : ""}`}>
+              <li key={w.n} className={`rounded-2xl border p-5 ${now ? "border-ink" : "border-line"} ${!now && !past ? "opacity-60" : ""}`}>
                 <p className="text-[14px] font-semibold text-lemon-ink">{w.n}주차{now ? ", 지금" : ""}</p>
                 <p className="mt-0.5 text-[18px] font-bold">{w.title}</p>
                 <ul className="mt-3 space-y-1.5 text-[16px]">
@@ -347,7 +348,7 @@ export default function MePage() {
               <div className="mt-3 flex flex-wrap items-center gap-2 text-[15px]">
                 <span className="mr-auto text-steel">예상 {fmt(end)}</span>
                 <button type="button" onClick={() => downloadIcs(p, new Date(end.getTime() - 3 * DAY))} className="rounded-lg border border-line px-3 py-1.5 font-medium hover:border-ink">캘린더에 알림 추가</button>
-                <a href={buyUrl(p.goodsNo)} target="_blank" rel="noopener noreferrer" onClick={() => { track("repurchase", { id: p.id }); update({ ...s, start: { ...s.start, [p.id]: t } }); }} className="rounded-lg bg-lemon px-3 py-1.5 font-medium text-ink hover:bg-lemon-deep">
+                <a href={buyUrl(p.goodsNo)} target="_blank" rel="noopener noreferrer" onClick={() => { track("repurchase", { id: p.id }); update({ ...s, start: { ...s.start, [p.id]: t } }); }} className="rounded-lg border border-line px-3 py-1.5 font-medium hover:border-ink">
                   다 썼습니다, 재구매
                 </a>
               </div>

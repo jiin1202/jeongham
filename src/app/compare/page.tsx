@@ -83,7 +83,7 @@ export default function ComparePage() {
       <p className="mt-2 text-[17px] text-steel">같은 기준으로 나란히 놓고, 항목마다 더 나은 쪽에 노란 표시를 했습니다. 남색 선이 제품 사이의 경계입니다.</p>
       {mixedCats && <p className="mt-3 rounded-xl bg-amber-wash px-4 py-2.5 text-[15px] text-amber">종류가 다른 제품이 섞여 있습니다. 같은 종류끼리 비교해야 정확합니다.</p>}
 
-      <div className="mt-6 overflow-x-auto rounded-[20px] border-2 border-ink">
+      <div className="mt-6 overflow-x-auto rounded-[20px] border border-line">
         <table className="w-full min-w-[560px] border-separate border-spacing-0 text-left text-[16px]">
           <thead>
             <tr>

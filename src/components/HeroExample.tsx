@@ -26,25 +26,22 @@ export default function HeroExample({ slides }: { slides: HeroSlide[] }) {
   const pct = Math.round(((PERIOD_MS / 1000 - left) / (PERIOD_MS / 1000)) * 100);
 
   return (
-    <div className="relative overflow-hidden rounded-[28px] bg-white text-ink shadow-[0_28px_70px_-18px_rgba(0,0,0,0.6)]" aria-label="추천 예시">
-      <div className="flex items-center justify-between bg-lemon px-6 py-3 text-[14px] font-bold">
-        <span className="inline-flex items-center gap-1.5">
-          <span className="h-2 w-2 animate-pulse rounded-full bg-ink" aria-hidden="true" />
-          실제 엔진이 정한 루틴 예시
-        </span>
-        <span className="tabular-nums text-ink/70">{left}초 뒤 다른 피부로 바뀝니다</span>
+    <div className="overflow-hidden rounded-[24px] bg-white text-ink" aria-label="추천 예시">
+      <div className="flex items-center justify-between gap-3 border-b border-line px-6 pb-3 pt-4 text-[13.5px]">
+        <span className="font-bold">실제 엔진이 정한 루틴 예시</span>
+        <span className="tabular-nums text-mist">{left}초 뒤 다른 피부</span>
       </div>
-      <div className="h-1 bg-lemon/40" aria-hidden="true">
-        <div className="h-full bg-ink transition-[width] duration-1000 ease-linear" style={{ width: `${pct}%` }} />
+      <div className="h-0.5 bg-fog" aria-hidden="true">
+        <div className="h-full bg-lemon-deep transition-[width] duration-1000 ease-linear" style={{ width: `${pct}%` }} />
       </div>
 
-      <div key={i} className="hero-swap p-6 sm:p-7">
-        <p className="text-[15px] font-bold text-steel">{s.label}</p>
-        <div className="mt-1 flex items-end justify-between gap-4">
-          <p className="text-[34px] font-extrabold tabular-nums leading-none tracking-[-0.04em]">{s.total.toLocaleString()}원</p>
-          <span className="rounded-full bg-fog px-3 py-1 text-[13.5px] font-bold text-steel">구매 순서대로</span>
-        </div>
-        <div className="mt-5">{s.list}</div>
+      <div key={i} className="hero-swap px-6 pb-6 pt-5">
+        <p className="text-[14.5px] font-semibold text-steel">{s.label}</p>
+        <p className="mt-1.5 text-[34px] font-extrabold tabular-nums leading-none tracking-[-0.04em]">
+          {s.total.toLocaleString()}
+          <span className="ml-0.5 text-[22px]">원</span>
+        </p>
+        <div className="mt-4">{s.list}</div>
       </div>
     </div>
   );
