@@ -72,7 +72,7 @@ async function judgeOnce(key: string, image: string): Promise<{ one: One | null;
     }).catch((e) => ({ ok: false, status: 0, json: async () => ({ error: { message: String(e) } }) }) as unknown as Response);
     const j = await r.json().catch(() => ({}));
     if (!r.ok) {
-      lastErr = `${model} ${r.status}`;
+      lastErr = `${model} ${r.status} ${(j as { error?: { code?: string } }).error?.code ?? ""}`.trim();
       continue;
     }
     let s: ScanResult;
