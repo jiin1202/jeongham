@@ -182,7 +182,7 @@ export default function ScanStep({ onDone, onSkip, mode = "check", last }: Props
       </p>
 
       <div className="mt-6 grid gap-5">
-        <figure className="relative mx-auto w-full max-w-[300px] overflow-hidden rounded-[22px] bg-fog">
+        <figure className="relative mx-auto w-full max-w-[460px] overflow-hidden rounded-[22px] bg-fog">
           {/* eslint-disable-next-line @next/next/no-img-element -- 정적 안내 사진(public) */}
           <img src="/example/scan-guide.webp" alt="이렇게 찍으면 좋은 예시: 밝은 곳에서 정면, 이마가 보이는 맨얼굴" className="aspect-[4/5] w-full object-cover object-[50%_30%]" />
           <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-4 pb-3 pt-10 text-white">
@@ -222,14 +222,14 @@ export default function ScanStep({ onDone, onSkip, mode = "check", last }: Props
 
       {cam ? (
         <div className="mt-5">
-          <div className="relative mx-auto aspect-[3/4] w-full max-w-[360px] overflow-hidden rounded-2xl bg-ink">
+          <div className="relative mx-auto aspect-[3/4] w-full max-w-[460px] overflow-hidden rounded-2xl bg-ink">
             <video ref={video} playsInline muted className="h-full w-full -scale-x-100 object-cover" aria-label="카메라 미리보기" />
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
               <div className="h-[70%] w-[58%] rounded-[50%] border-2 border-dashed border-white/80" />
             </div>
             <p className="pointer-events-none absolute inset-x-0 bottom-3 text-center text-[15px] text-white drop-shadow">얼굴을 점선 안에 맞추고, 밝은 쪽을 보십시오</p>
           </div>
-          <div className="mx-auto mt-3 grid max-w-[360px] grid-cols-2 gap-2.5">
+          <div className="mx-auto mt-3 grid max-w-[460px] grid-cols-2 gap-2.5">
             <button type="button" onClick={snap} className="btn-primary h-13 py-3.5 text-[18px]">촬영</button>
             <button type="button" onClick={stopCam} className="btn h-13 py-3.5 text-[17px]">취소</button>
           </div>
